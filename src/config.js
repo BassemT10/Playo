@@ -14,5 +14,8 @@ window.ZK_CONFIG = {
   payLinks: { plus_monthly: '__PAY__', plus_yearly: '__PAY__', premium_monthly: '__PAY__', premium_yearly: '__PAY__', pass_room20: '__PAY__', pass_allcats: '__PAY__', pass_editor: '__PAY__' },
   // Google AdMob banner ids (app only), from your AdMob account
   admob: { android: { banner: '__ADMOB_ANDROID_BANNER__' }, ios: { banner: '__ADMOB_IOS_BANNER__' } },
+  // Voice chat (friends rooms): network helpers. STUN is free; add a TURN server (e.g. Metered or Cloudflare)
+  // so players on strict networks can also connect: { urls: 'turn:...', username: '...', credential: '...' }
+  voiceIce: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }],
   apkUrl: 'https://github.com/BassemT10/Playo/releases/latest/download/playo.apk'
 };

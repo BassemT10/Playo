@@ -31,11 +31,12 @@ const head = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-
 <meta name="description" content="ذاكرة، أسئلة، سودوكو وخداع: العب وحدك أو مع أصدقائك">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}input{-webkit-user-select:text;user-select:text}img{max-width:100%}[hidden]{display:none!important}</style>
-<script src="config.js"></script><script src="supabase.js"></script><script src="net.js"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="net.js"></script><script src="voice.js"></script>
 </head><body>`;
 fs.writeFileSync(path.join(www, 'index.html'), head + game + '</body></html>');
 fs.copyFileSync(path.join(root, 'src', 'config.js'), path.join(www, 'config.js'));
 fs.copyFileSync(path.join(root, 'src', 'net-supabase.js'), path.join(www, 'net.js'));
+fs.copyFileSync(path.join(root, 'src', 'voice.js'), path.join(www, 'voice.js'));
 fs.copyFileSync(nm('@supabase/supabase-js/dist/umd/supabase.js'), path.join(www, 'supabase.js'));
 fs.copyFileSync(nm('xlsx/dist/xlsx.full.min.js'), path.join(www, 'xlsx.js'));
 fs.copyFileSync(nm('qrcode-generator/qrcode.js'), path.join(www, 'qrcode.js'));

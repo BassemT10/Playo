@@ -16,6 +16,7 @@
     auth: { persistSession: false, autoRefreshToken: false },
     realtime: { params: { eventsPerSecond: 40 } }
   });
+  window.ZK_SB = sb;   // shared with voice.js (voice chat signalling)
   var tab = Math.random().toString(36).slice(2, 12);
   var ver = Date.now();
   var TRACK_GAP = 10500;         // ≥ 10.5 s between Presence updates → never more than 3 per 30 s

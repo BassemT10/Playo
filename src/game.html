@@ -305,6 +305,14 @@ table.lb tr:last-child td{border-bottom:0}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(var(--ad-h) + 24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;animation:up .25s;max-width:calc(100% - 32px);text-align:center}
 
+/* voice chat bar */
+.vbar{position:fixed;z-index:12;inset-inline-end:12px;bottom:calc(var(--ad-h) + 14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(23,34,58,.94);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vbar button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:40px;height:40px;padding:0 8px;border-radius:999px;border:0;background:var(--surface2);color:var(--muted);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.vbar button .ic{width:20px;height:20px}
+.vbar button.on{background:var(--good,#3ECF8E);color:#08131F}
+.vbar button.off{color:var(--bad,#FF6B6B)}
+.vbar button.talk{box-shadow:0 0 0 3px rgba(62,207,142,.55)}
+.avatar.v-speak{box-shadow:0 0 0 3px var(--good,#3ECF8E);transition:box-shadow .12s}
 /* ad slot */
 #ad{position:fixed;left:0;right:0;bottom:0;z-index:5;height:calc(var(--ad-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center}
 .ad-inner{width:320px;max-width:100%;height:50px;border:1px dashed #3A4C70;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:12px;letter-spacing:.03em}
@@ -750,7 +758,17 @@ const L=()=>settings.lang==='en'?1:0;
 
 /* ========= i18n ========= */
 const STR={
-app:['Rijo','Rijo'],tagline:['ذاكرة، أسئلة، ورق وتحديات','Memory, quiz, cards & challenges'],
+app:['Rijo','Rijo'],
+vc_hint:['🎤 الدردشة الصوتية متاحة في هذه الغرفة — اضغط الميكروفون لتتكلم','🎤 Voice chat is on in this room — tap the mic to talk'],
+vc_micOn:['افتح الميكروفون','Turn mic on'],vc_micOff:['أغلق الميكروفون','Turn mic off'],
+vc_spkOn:['تم تشغيل أصوات اللاعبين','Players\' voices on'],vc_spkOff:['تم كتم أصوات اللاعبين','Players\' voices muted'],
+vc_denied:['اسمح للتطبيق باستخدام الميكروفون من إعدادات المتصفح أو الهاتف','Allow microphone access in your browser or phone settings'],
+vc_nomic:['تعذّر تشغيل الميكروفون على هذا الجهاز','Could not start the microphone on this device'],
+vc_people:['الدردشة الصوتية','Voice chat'],vc_title:['الدردشة الصوتية','Voice chat'],
+vc_about:['الصوت يصل فقط إلى اللاعبين في هذه الغرفة. يمكنك كتم أي لاعب عندك.','Only players in this room can hear you. You can mute anyone on your side.'],
+vc_live:['الميكروفون مفتوح','Mic on'],vc_quiet:['الميكروفون مغلق','Mic off'],vc_connecting:['جارٍ الاتصال…','Connecting…'],
+vc_mute:['كتم','Mute'],vc_unmute:['إلغاء الكتم','Unmute'],vc_alone:['لا يوجد لاعبون آخرون بعد','No other players yet'],vc_close:['إغلاق','Close'],
+tagline:['ذاكرة، أسئلة، ورق وتحديات','Memory, quiz, cards & challenges'],
 play:['العب الآن','Play now'],games:['الألعاب','Games'],allGames:['كل الألعاب','All games'],
 friends:['الأصدقاء','Friends'],playFriends:['مع الأصدقاء','With friends'],playFriendsD:['أنشئ غرفة وادعُ حتى 3','Make a room, invite up to 3'],
 playOnline:['أونلاين','Online'],playOnlineD:['لاعبون من كل مكان','Players from anywhere'],
@@ -1101,6 +1119,10 @@ const STONE_COLORS=['red','blue','green','yellow','violet'];
 
 /* ========= icons & art ========= */
 const IC={
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+micoff:'<path d="M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 5 2.2M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/>',
+vol:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
+voloff:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/>',
 gear:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
 bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
 trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
@@ -1706,10 +1728,10 @@ NET.join=async function(code,asHost,cfg,autoReady){
   nr.onPeers(ch=>NET.onPeers(ch),()=>{});
   setTimeout(()=>{if(NET.nr!==nr)return;const all=NET.players(),h=all.find(x=>x.host),cap=(h&&h.lobby&&h.lobby.cap)||4,list=all.filter(x=>!(x.host&&x.tv));const i=list.findIndex(x=>x.pid===NET.pid);if(i>=cap){toast(t('roomFullT'));NET.leave();if(current==='lobby')go('home')}},2500);
   return true};
-NET.leave=async function(){const nr=NET.nr;NET.nr=null;NET.code=null;NET.isHost=false;NET.peers=[];NET.game=null;NET.autoStart=null;NET.waiters.forEach(w=>w.res('OUT'));NET.waiters=[];if(nr){try{await nr.leave()}catch(e){}}};
+NET.leave=async function(){const nr=NET.nr;NET.nr=null;NET.code=null;NET.isHost=false;NET.peers=[];NET.game=null;NET.autoStart=null;NET.waiters.forEach(w=>w.res('OUT'));NET.waiters=[];voiceSync();if(nr){try{await nr.leave()}catch(e){}}};
 NET.set=patch=>{if(NET.nr)NET.nr.presence(patch).catch(()=>{})};
 NET.onPeers=function(ch){
-  NET.peers=ch.peers;const list=NET.players();const now=Date.now();
+  NET.peers=ch.peers;const list=NET.players();const now=Date.now();voiceSync();
   const g=NET.game;
   list.forEach(x=>{if(g&&x.acts&&x.acts.gid===g.gid&&Array.isArray(x.acts.a)&&x.acts.a.length>(NET.cache[x.pid]||[]).length)NET.cache[x.pid]=x.acts.a.slice();
     if(g&&x.res&&x.res.gid===g.gid)NET.res[x.pid]=x.res});
@@ -1751,6 +1773,49 @@ NET.pump=function(){const now=Date.now();NET.waiters=NET.waiters.filter(w=>{
   if(NET.waiters.length&&!NET._iv)NET._iv=setInterval(()=>{NET.pump();if(!NET.waiters.length){clearInterval(NET._iv);NET._iv=0}},1000)};
 const nextAct=p=>new Promise(res=>{NET.waiters.push({kind:'act',pid:p.pid,res});NET.pump()});
 const waitRes=p=>new Promise(res=>{NET.waiters.push({kind:'res',pid:p.pid,res});NET.pump()});
+/* ========= voice chat: friends rooms only (not online matches with strangers, not TV rooms) =========
+   The audio itself is handled by voice.js (window.RijoVoice); this part decides when it is on and draws the
+   small floating bar: microphone (off until the player turns it on), speaker, and the list of players. */
+const VC={el:null,on:false,hinted:{},pos:store.get('vpos',null),drag:null};
+function voiceCfg(){const h=NET.host();return(NET.isHost?NET.lobbyCfg:(h&&h.lobby))||NET.lobbyCfg}
+function voiceSync(){const RV=window.RijoVoice;if(!RV)return;const c=voiceCfg();
+  const on=!!(NET.nr&&NET.code&&c&&c.voice&&!c.tv&&RV.supported());
+  if(on){RV.enter('zk-'+NET.code.toLowerCase(),NET.pid);RV.setPeers(NET.players().filter(x=>!(x.host&&x.tv)).map(x=>x.pid));voiceBar(true);
+    if(!VC.hinted[NET.code]){VC.hinted[NET.code]=1;setTimeout(()=>{if(VC.on)toast(t('vc_hint'))},1200)}}
+  else{if(VC.on)RV.leave();voiceBar(false)}}
+function voiceBar(show){
+  if(!show){if(VC.el)VC.el.hidden=true;VC.on=false;return}
+  VC.on=true;
+  if(!VC.el){const d=document.createElement('div');d.id='vbar';d.className='vbar';d.innerHTML=`<button data-v="mic"></button><button data-v="spk"></button><button data-v="ppl" class="vb-ppl"></button>`;document.body.appendChild(d);VC.el=d;
+    if(VC.pos)voicePlace(VC.pos.x,VC.pos.y);
+    d.addEventListener('pointerdown',e=>{VC.drag={x:e.clientX,y:e.clientY,r:d.getBoundingClientRect(),moved:false}});
+    addEventListener('pointermove',e=>{const g=VC.drag;if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.moved&&Math.hypot(dx,dy)<8)return;g.moved=true;voicePlace(g.r.left+dx,g.r.top+dy)});
+    addEventListener('pointerup',()=>{const g=VC.drag;VC.drag=null;if(g&&g.moved){const r=d.getBoundingClientRect();VC.pos={x:r.left,y:r.top};store.set('vpos',VC.pos);d._noClick=Date.now()}});
+    addEventListener('resize',()=>{if(VC.pos)voicePlace(VC.pos.x,VC.pos.y)});
+    d.addEventListener('click',e=>{if(d._noClick&&Date.now()-d._noClick<300)return;const b=e.target.closest('[data-v]');if(!b)return;const RV=window.RijoVoice,s=RV.state();
+      if(b.dataset.v==='mic'){sfx('tap');RV.setMic(!s.micOn).catch(err=>{toast(err&&err.name==='NotAllowedError'?t('vc_denied'):t('vc_nomic'))})}
+      else if(b.dataset.v==='spk'){sfx('tap');RV.setSpeaker(!s.spkOn);toast(s.spkOn?t('vc_spkOff'):t('vc_spkOn'))}
+      else voicePeople()});
+    window.RijoVoice.onChange(voiceDraw)}
+  VC.el.hidden=false;voiceDraw(window.RijoVoice.state())}
+function voicePlace(x,y){const d=VC.el;if(!d)return;const w=d.offsetWidth||150,h=d.offsetHeight||48;
+  x=Math.max(6,Math.min(innerWidth-w-6,x));y=Math.max(6,Math.min(innerHeight-h-6,y));
+  d.style.left=x+'px';d.style.top=y+'px';d.style.right='auto';d.style.bottom='auto';d.style.insetInlineEnd='auto'}
+function voiceDraw(s){const d=VC.el;if(!d||!s)return;
+  const conn=s.peers.filter(p=>p.state==='connected').length;
+  const m=d.querySelector('[data-v=mic]'),k=d.querySelector('[data-v=spk]'),p=d.querySelector('[data-v=ppl]');
+  m.className=(s.micOn?'on':'')+(s.meSpeaking?' talk':'');m.innerHTML=ic(s.micOn?'mic':'micoff');m.setAttribute('aria-label',s.micOn?t('vc_micOff'):t('vc_micOn'));
+  k.className=s.spkOn?'':'off';k.innerHTML=ic(s.spkOn?'vol':'voloff');k.setAttribute('aria-label',s.spkOn?t('vc_spkOff'):t('vc_spkOn'));
+  p.className='vb-ppl'+(s.peers.some(x=>x.speaking)?' talk':'');p.innerHTML=`${ic('users')}<span class="tnum">${conn}/${s.peers.length}</span>`;p.setAttribute('aria-label',t('vc_people'));
+  if(VC.drawList)VC.drawList(s)}
+function voicePeople(){const RV=window.RijoVoice;
+  modal(`<h3 style="margin-bottom:6px">${ic('mic')} ${t('vc_title')}</h3><p class="small muted" style="margin-bottom:12px">${t('vc_about')}</p><div class="stack" id="vlist" style="gap:8px"></div><button class="btn block" style="margin-top:14px" data-ok>${t('vc_close')}</button>`,(m,close)=>{
+    const pres=()=>{const o={};NET.players().forEach(x=>{o[x.pid]=x});return o};
+    VC.drawList=s=>{const box=m.querySelector('#vlist');if(!box||!document.body.contains(box)){VC.drawList=null;return}const P0=pres();
+      box.innerHTML=s.peers.length?s.peers.map(p=>{const x=P0[p.pid]||{};const st=p.state==='connected'?(p.mic?`<span class="small" style="color:var(--good)">${ic('mic')} ${t('vc_live')}</span>`:`<span class="small muted">${ic('micoff')} ${t('vc_quiet')}</span>`):`<span class="small muted">${t('vc_connecting')}</span>`;
+        return`<div class="row between" style="gap:10px"><div class="row" style="gap:10px;min-width:0"><div class="avatar sm ${p.speaking?'v-speak':''}">${esc(x.av||'🙂')}</div><div style="min-width:0"><b>${esc(x.nm||'?')}</b><br>${st}</div></div><button class="btn sm ${p.muted?'primary':'ghost'}" data-vm="${esc(p.pid)}">${p.muted?t('vc_unmute'):t('vc_mute')}</button></div>`}).join(''):`<p class="small muted">${t('vc_alone')}</p>`};
+    VC.drawList(RV.state());
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-vm]');if(b){const pid=b.dataset.vm,pp=RV.state().peers.find(x=>x.pid===pid);RV.mutePeer(pid,!(pp&&pp.muted));return}if(e.target.closest('[data-ok]')){VC.drawList=null;close()}})})}
 const newCode=()=>[...Array(6)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
 const roomLink=c=>ART_URL+'#r-'+c;
 let pendingJoin=null;
@@ -2066,7 +2131,7 @@ SCREENS.setup=function(p){
       const cfg={game:g.id,diffIdx:st.diff,mode:st.mode,opts:{set:st.set,cats:st.cats,qts:st.qts,names:st.names.slice(0,st.count-1),size:st.size,uqs,teams:st.tnames.slice(0,st.teams).map((x,i)=>x.trim()||t('fd_teamN',i+1)),frounds:st.frounds,fsrc:st.fsrc}};
       if(st.mode==='tv'){$('#go').disabled=true;const ok=await NET.readyP;if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{cats:st.cats,qts:st.qts,uqs},tv:true,cap:roomCap(g.id)})){go('lobby',{});return}$('#go').disabled=false;noLiveModal();return}
       if(st.mode==='friends'){$('#go').disabled=true;const ok=await NET.readyP;
-        if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{set:st.set,cats:st.cats,qts:st.qts,uqs},cap:roomCap(g.id)})){go('lobby',{});return}
+        if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{set:st.set,cats:st.cats,qts:st.qts,uqs},cap:roomCap(g.id),voice:true})){go('lobby',{});return}
         go('lobby',{cfg,demo:true,invite:st.invite})}
       else if(st.mode==='online'){cfg.opts.uqs=null;go('match',{cfg})}else startMatch(cfg)};
   };render();
@@ -2096,7 +2161,7 @@ SCREENS.lobby=function(p){
   <div class="panel"><div class="row between" style="margin-bottom:10px"><h3>${t('players')} ${list.length}/${cap}</h3><span class="small muted">${t('playersReady',readyN,list.length)}</span></div><div class="slots ${cap>4?'many':''}">
     ${[...Array(cap<=4?cap:Math.min(cap,list.length+1))].map((_,i)=>{const s=list[i];if(!s)return`<div class="slot empty">${ic('plus')} ${t('emptySeat')}</div>`;
       const lbl=s.host?`<span class="st host">${t('host')}</span>`:s.rdy?`<span class="st ready">${t('readyS')}</span>`:`<span class="st wait">${t('notReady')}</span>`;
-      return`<div class="slot"><div class="avatar sm">${esc(s.av||'🙂')}</div><div class="grow"><b>${esc(s.nm||'?')} ${s.cc?flag(s.cc):''}${s.pid===NET.pid?` <span class="small muted">(${t('youTag')})</span>`:''}</b>${lbl}</div>${NET.isHost&&s.pid!==NET.pid?`<button class="kick" data-kick="${esc(s.pid)}" aria-label="×">${ic('x')}</button>`:''}</div>`}).join('')}</div></div>
+      return`<div class="slot"><div class="avatar sm" data-vpid="${esc(s.pid)}">${esc(s.av||'🙂')}</div><div class="grow"><b>${esc(s.nm||'?')} ${s.cc?flag(s.cc):''}${s.pid===NET.pid?` <span class="small muted">(${t('youTag')})</span>`:''}</b>${lbl}</div>${NET.isHost&&s.pid!==NET.pid?`<button class="kick" data-kick="${esc(s.pid)}" aria-label="×">${ic('x')}</button>`:''}</div>`}).join('')}</div></div>
   <div class="panel stack" style="gap:10px"><div class="row between"><h3>${t('g_'+g.id)}</h3><span class="small muted">${dlabel(g.diffs[cfg.diffIdx]||g.diffs[g.def])}</span></div>
     ${NET.isHost?`<div class="chips">${GAMES.filter(x=>x.ready&&gameOn(x)&&(x.modes||['friends']).includes('friends')).map(x=>`<button class="chip ${x.id===g.id?'on':''}" data-lg="${x.id}">${t('g_'+x.id)}${gameLocked(x)?lockTag():''}</button>`).join('')}</div>
       <div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${cfg.diffIdx===i?'on':''}" data-ld="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div>`:`<p class="small muted">${t('hostPicks')}</p>`}</div>
@@ -2114,7 +2179,7 @@ SCREENS.lobby=function(p){
   const ns=$('#nshare');if(ns)ns.onclick=()=>nativeShare(`${t('app')} · ${t('g_'+g.id)} — ${t('roomCode')}: ${code}`,link);
   $('#leave').onclick=()=>{NET.leave();go('home')};
   $$('[data-kick]').forEach(b=>b.onclick=()=>{const host0=NET.players().find(x=>x.pid===NET.pid)||{};const k=(host0.kick||[]).concat(b.dataset.kick).slice(-12);NET.set({kick:k})});
-  $$('[data-lg]').forEach(b=>b.onclick=()=>{const ng=GAME(b.dataset.lg);if(gameLocked(ng)){needPrem();return}NET.lobbyCfg={game:ng.id,diffIdx:diffLocked(ng,ng.diffs[ng.def])?Math.max(0,ng.diffs.findIndex(d=>!diffLocked(ng,d))):ng.def,opts:{cats:(cfg.opts||{}).cats||[]},cap:roomCap(ng.id)};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
+  $$('[data-lg]').forEach(b=>b.onclick=()=>{const ng=GAME(b.dataset.lg);if(gameLocked(ng)){needPrem();return}NET.lobbyCfg={game:ng.id,diffIdx:diffLocked(ng,ng.diffs[ng.def])?Math.max(0,ng.diffs.findIndex(d=>!diffLocked(ng,d))):ng.def,opts:{cats:(cfg.opts||{}).cats||[]},cap:roomCap(ng.id),voice:cfg.voice};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   $$('[data-ld]').forEach(b=>b.onclick=()=>{if(diffLocked(g,g.diffs[+b.dataset.ld])){needPrem();return}NET.lobbyCfg={...cfg,diffIdx:+b.dataset.ld};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   const st=$('#start');if(st)st.onclick=()=>{sfx('tap');NET.hostStart()};
   $$('[data-f4t]').forEach(b=>b.onclick=()=>{NET.lobbyCfg={...cfg,opts:{...(cfg.opts||{}),f4t:b.dataset.f4t}};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
