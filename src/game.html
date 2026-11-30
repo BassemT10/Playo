@@ -305,6 +305,37 @@ table.lb tr:last-child td{border-bottom:0}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
 .toast{position:fixed;left:50%;bottom:calc(var(--ad-h) + 24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;animation:up .25s;max-width:calc(100% - 32px);text-align:center}
 
+/* UNO family */
+.uc.uw{background:conic-gradient(#E5393B 0 25%,#2F6FE0 0 50%,#2EA44F 0 75%,#F2C200 0)}
+.uc.uw.dk{background:conic-gradient(#E0428F 0 25%,#11A8A0 0 50%,#F57C1F 0 75%,#7B3FE4 0)}
+.uc.uw b{color:#222}
+.uc.dk{border-color:#111}
+.uc.l2 b{font-size:calc(var(--w)*.38)}.uc.l3 b{font-size:calc(var(--w)*.3)}
+.uc.big{--w:64px}
+.uc.drawn{outline:3px dashed #FFD23F;outline-offset:2px}
+.un-mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px}
+.un-pile{width:58px;height:86px;border-radius:10px;border:3px solid #fff;background:repeating-linear-gradient(45deg,#1b1b1b 0 6px,#2a2a2a 6px 12px);color:#fff;font-weight:800;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;box-shadow:0 4px 0 #0008;cursor:default}
+.un-pile.dk{border-color:#111;background:repeating-linear-gradient(45deg,#3a1b4a 0 6px,#2a1236 6px 12px)}
+.un-pile.ok{cursor:pointer;box-shadow:0 0 0 3px var(--accent),0 0 18px var(--accent)}
+.un-pile span{background:rgba(0,0,0,.6);border-radius:8px;padding:0 6px;font-size:12px}
+.un-meta{display:flex;flex-direction:column;align-items:center;gap:6px}
+.un-col{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
+.un-col.any{background:conic-gradient(#E5393B 0 25%,#2F6FE0 0 50%,#2EA44F 0 75%,#F2C200 0)}
+.un-dir{font-size:22px;line-height:1;color:#fff}
+.un-pend{background:#FF5E5B;color:#fff;font-weight:800;border-radius:999px;padding:1px 8px;font-size:13px}
+.un-side{font-size:10px;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:1px 5px}
+.un-uno{font-style:normal;color:#FFD23F;font-weight:800}
+.f4s.un-out{opacity:.45}
+.un-ev{font-size:12px;white-space:normal;text-align:center;max-width:96%}
+.un-btns{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:34px}
+.un-unob.on{background:#FFD23F;color:#2B1900}
+.un-cols{display:flex;justify-content:center;gap:12px}
+.un-cb{width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--uc);cursor:pointer}
+.un-tos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.un-hands .f4-hand+.f4-hand{margin-top:-18px}
+.un-backs{text-align:center;margin:4px 0 0}
+.un-backs span{display:inline-flex;align-items:center;gap:2px;margin:0 6px}
+.un-backs i{display:inline-block;width:7px;height:11px;border-radius:2px}
 /* voice chat bar */
 .vbar{position:fixed;z-index:12;inset-inline-end:12px;bottom:calc(var(--ad-h) + 14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(23,34,58,.94);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.35);touch-action:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .vbar button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:40px;height:40px;padding:0 8px;border-radius:999px;border:0;background:var(--surface2);color:var(--muted);font:inherit;font-weight:700;font-size:13px;cursor:pointer}
@@ -687,7 +718,7 @@ body.tvm .fd-q,body:has(.fd-grid) .fd-q{font-size:clamp(20px,2.4vw,40px)}
 .tv-end{max-width:900px;margin:0 auto;padding:24px 16px;text-align:center}.tv-ranks{display:grid;gap:12px;margin:20px 0}.tv-end .tv-next{margin:0 auto}
 .tv-rank{display:grid;text-align:start;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;background:var(--surface);border-radius:16px;padding:14px 20px;font-size:24px;font-weight:800}.tv-rank.first{outline:3px solid var(--accent)}
 .tvm .game .gboard{font-size:1.15em}
-.adm-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;opacity:.7;padding:6px;margin:0 auto;text-decoration:underline;cursor:pointer}.f4{display:flex;flex-direction:column;gap:6px;max-width:560px;margin:0 auto}
+.adm-link{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;opacity:.7;padding:6px;margin:0 auto;text-decoration:underline;cursor:pointer}.f4{display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px;margin:0 auto;box-sizing:border-box}
 .f4-info{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:0 4px}.f4-tr{display:inline-flex;align-items:center;gap:5px}
 .f4-table{position:relative;height:clamp(260px,36vh,360px);border-radius:22px;background:radial-gradient(ellipse at center,#1f6b46 0%,#134a31 72%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.08),inset 0 6px 30px rgba(0,0,0,.35)}
 .f4s{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(10,16,30,.75);padding:4px 9px 4px 5px;border-radius:14px;font-size:12px;line-height:1.25;border:2px solid transparent;z-index:2}
@@ -768,6 +799,7 @@ vc_people:['الدردشة الصوتية','Voice chat'],vc_title:['الدردش
 vc_about:['الصوت يصل فقط إلى اللاعبين في هذه الغرفة. يمكنك كتم أي لاعب عندك.','Only players in this room can hear you. You can mute anyone on your side.'],
 vc_live:['الميكروفون مفتوح','Mic on'],vc_quiet:['الميكروفون مغلق','Mic off'],vc_connecting:['جارٍ الاتصال…','Connecting…'],
 vc_mute:['كتم','Mute'],vc_unmute:['إلغاء الكتم','Unmute'],vc_alone:['لا يوجد لاعبون آخرون بعد','No other players yet'],vc_close:['إغلاق','Close'],
+vc_lobby:['الدردشة الصوتية مفعّلة: اضغط زر الميكروفون في الشريط العائم لتتكلم','Voice chat is on: tap the mic on the floating bar to talk'],vc_noSupport:['هذا المتصفح لا يدعم الدردشة الصوتية، افتح الرابط في Chrome أو Safari أو في التطبيق','This browser can\'t do voice chat: open the link in Chrome, Safari or the app'],vc_listen:['هذا المتصفح يسمح بالاستماع فقط، افتح الرابط في Chrome أو Safari لتتكلم','This browser can only listen: open the link in Chrome or Safari to talk'],
 tagline:['ذاكرة، أسئلة، ورق وتحديات','Memory, quiz, cards & challenges'],
 play:['العب الآن','Play now'],games:['الألعاب','Games'],allGames:['كل الألعاب','All games'],
 friends:['الأصدقاء','Friends'],playFriends:['مع الأصدقاء','With friends'],playFriendsD:['أنشئ غرفة وادعُ حتى 3','Make a room, invite up to 3'],
@@ -1019,6 +1051,21 @@ mem_tvPlay:['كل لاعب يلعب على هاتفه الآن','Everyone is pla
 sec_maps:['خرائط','Maps'],sec_mapsD:['ضع دبوسك، والأقرب يأخذ النقطة','Drop your pin, closest wins'],
 sec_spy:['الجاسوس','The Spy'],sec_spyD:['واحد منكم لا يعرف الكلمة… اكشفوه','One of you doesn\'t know the word… find them'],
 sec_cards:['ورق','Cards'],sec_cardsD:['400 بأوراق الأونو، مع أصدقائك أو ضد الكمبيوتر','400 with UNO cards, with friends or vs the computer'],
+g_uno:['أونو','UNO'],g_unoD:['طابق اللون أو الرقم، وأول من ينهي أوراقه يفوز','Match colour or number, first to empty their hand wins'],
+g_unom:['أونو لا ترحم','UNO No Mercy'],g_unomD:['تكديس السحب، +6 و+10، والـ25 ورقة تُخرجك من اللعبة','Stacked draws, +6 and +10, and 25 cards knocks you out'],
+g_unof:['أونو فليب','UNO Flip'],g_unofD:['ورقة الفليب تقلب كل الأوراق إلى الجهة الداكنة الأقسى','The Flip card turns every card to the tougher dark side'],
+r_uno:[['من 2 إلى 4 لاعبين: ضد الكمبيوتر، أو مع أصدقائك، أو أونلاين. المقاعد الفارغة يأخذها الكمبيوتر حسب حجم الطاولة الذي تختاره.','108 أوراق: أرقام 0–9 بأربعة ألوان، ⊘ توقيف الدور، ⇄ عكس الاتجاه، +2، والجوكر (★) و+4. لكل لاعب 7 أوراق.','العب ورقة من نفس اللون أو نفس الرقم أو الرمز، أو جوكراً تختار معه اللون.','إذا لم تستطع اللعب اسحب ورقة؛ إن كانت تصلح يمكنك رميها أو الاحتفاظ بها.','+2: اللاعب التالي يسحب ورقتين ويخسر دوره. +4: يسحب أربعاً ويخسر دوره، وأنت تختار اللون.','عندما تبقى معك ورقتان اضغط زر UNO! قبل رمي الأولى، وإلا تسحب ورقتين عقوبة.','أول لاعب ينهي أوراقه يفوز ويأخذ نقاط أوراق الباقين (الرقم بقيمته، الرموز 20، الجوكر 50).'],['2 to 4 players: against the computer, with friends or online. Empty seats go to computer players up to the table size you pick.','108 cards: 0–9 in four colours, ⊘ skip, ⇄ reverse, +2, wild (★) and wild +4. Everyone gets 7.','Play a card of the same colour or the same number or symbol, or a wild and pick the colour.','If you cannot play, draw one; if it fits you may play it or keep it.','+2: the next player draws two and loses the turn. +4: draws four and loses the turn, and you pick the colour.','With two cards left, tap UNO! before you play, or you draw two as a penalty.','First to empty their hand wins and scores the others\' cards (numbers at face value, symbols 20, wilds 50).']],
+r_unom:[['أونو لا ترحم: نفس فكرة الأونو مع أوراق أقسى (164 ورقة).','أوراق السحب تتكدّس: إذا رُميت عليك +2 أو +4 أو +6 أو +10 يمكنك رمي ورقة سحب بنفس القيمة أو أكبر لتمرير المجموع للتالي، وإلا تسحب المجموع كله وتخسر دورك.','إذا لم تستطع اللعب تسحب حتى تأتيك ورقة تصلح.','0: كل اللاعبين يمررون أوراقهم للاعب التالي في اتجاه اللعب. 7: تبادل أوراقك مع لاعب تختاره.','✖ ارمِ كل أوراقك من نفس اللون. ⊘⊘ تخطَّ الجميع والعب مرة أخرى. ⇄+4 عكس الاتجاه مع +4. 🎯 روليت الألوان: التالي يختار لوناً ويسحب حتى يظهر.','من يصل إلى 25 ورقة يخرج من اللعبة. يفوز أول من ينهي أوراقه أو آخر من يبقى.'],['UNO No Mercy: the same idea with much harsher cards (164).','Draw cards stack: when +2, +4, +6 or +10 lands on you, play a draw card of the same or higher value to pass the total on, or draw it all and lose the turn.','If you cannot play you keep drawing until a card fits.','0: everyone passes their hand to the next player in play order. 7: swap hands with a player you choose.','✖ discard all your cards of that colour. ⊘⊘ skip everyone and play again. ⇄+4 reverse and +4. 🎯 colour roulette: the next player names a colour and draws until it shows.','Anyone reaching 25 cards is out. First to empty their hand, or the last one standing, wins.']],
+r_unof:[['أونو فليب: لكل ورقة وجهان، فاتح وداكن (112 ورقة). نبدأ بالجهة الفاتحة.','الجهة الفاتحة: أحمر وأصفر وأخضر وأزرق، فيها +1 و⊘ و⇄ و⟲ فليب، والجوكر و+2.','ورقة ⟲ فليب تقلب كل الأوراق (يدك والكومة) إلى الجهة الأخرى.','الجهة الداكنة: وردي وفيروزي وبرتقالي وبنفسجي، فيها +5 و⊘⊘ تخطي الجميع و⇄ و⟲، والجوكر و🎯 الذي يجعل التالي يسحب حتى يظهر اللون الذي تختاره.','ترى تحت الطاولة ألوان الوجه الآخر لأوراق خصومك، فاحسب متى تقلب.','زر UNO! والعقوبة والفوز مثل الأونو العادي.'],['UNO Flip: every card has a light and a dark side (112 cards). Play starts on the light side.','Light side: red, yellow, green, blue with +1, ⊘, ⇄, ⟲ flip, wild and wild +2.','A ⟲ flip card turns every card (hands and piles) to the other side.','Dark side: pink, teal, orange, purple with +5, ⊘⊘ skip everyone, ⇄, ⟲, wild and 🎯 wild draw colour: the next player draws until your colour shows.','Under the table you see the other side of your opponents\' cards, so time your flips.','UNO!, the penalty and winning work as in classic UNO.']],
+un_p2:['ضد لاعب واحد','1 opponent'],un_p3:['3 لاعبين','3 players'],un_p4:['4 لاعبين','4 players'],un_players:['{0} لاعبين','{0} players'],
+un_draw:['اسحب','Draw'],un_take:['اسحب {0}','Draw {0}'],un_keep:['احتفظ بها','Keep it'],un_yourTurn:['دورك: اختر ورقة أو اسحب','Your turn: pick a card or draw'],
+un_drawnQ:['سحبت ورقة تصلح: ارمِها أو احتفظ بها','You drew a playable card: play it or keep it'],un_stackQ:['عليك +{0}: ارمِ ورقة سحب أو اسحبها كلها','+{0} on you: stack a draw card or take them all'],
+un_pickCol:['اختر اللون','Pick a colour'],un_pickTo:['مع من تتبادل الأوراق؟','Swap hands with whom?'],un_pickRoul:['روليت: اختر لوناً، وستسحب حتى يظهر','Roulette: name a colour, you draw until it shows'],un_waitRoul:['{0} يختار لون الروليت…','{0} is picking the roulette colour…'],
+un_drew:['{0} سحب ورقة','{0} drew a card'],un_drewN:['{0} سحب {1} أوراق','{0} drew {1} cards'],un_took:['{0} سحب {1}','{0} drew {1}'],un_passed:['{0} احتفظ بالورقة','{0} kept the card'],un_roul:['{0} سحب {1} في الروليت','{0} drew {1} in the roulette'],
+un_pen:['{0} نسي UNO! (+2)','{0} forgot UNO! (+2)'],un_da:['{0} رمى {1} أوراق من اللون','{0} discarded {1} of the colour'],un_rot:['الأوراق دارت على الجميع','Hands passed around'],un_swap:['{0} تبادل الأوراق مع {1}','{0} swapped hands with {1}'],un_out:['{0} خرج (25 ورقة)','{0} is out (25 cards)'],
+un_drewY:['سحبت ورقة','You drew a card'],un_drewNY:['سحبت {0} أوراق','You drew {0} cards'],un_tookY:['سحبت {0}','You drew {0}'],un_passedY:['احتفظت بالورقة','You kept the card'],un_roulY:['سحبت {0} في الروليت','You drew {0} in the roulette'],
+un_penY:['نسيت UNO! (+2)','You forgot UNO! (+2)'],un_daY:['رميت {0} أوراق من اللون','You discarded {0} of the colour'],un_swapY:['تبادلت الأوراق مع {0}','You swapped hands with {0}'],un_swapMe:['{0} أخذ أوراقك وأعطاك أوراقه','{0} swapped hands with you'],un_outY:['خرجت (25 ورقة)','You are out (25 cards)'],
+un_youWin:['فزت! 🎉','You win! 🎉'],un_wins:['{0} فاز','{0} wins'],un_youOut:['خرجت من اللعبة، تابع حتى النهاية','You are out, watch to the end'],un_light:['فاتح','Light'],un_dark:['داكن','Dark'],un_backs:['الوجه الآخر لأوراقهم:','Their other side:'],
 g_c400:['400 بورق الأونو','400 (UNO cards)'],g_c400D:['اطلب أكلاتك، الأحمر حكم، وأول فريق إلى 41 يفوز','Bid your tricks, red is trump, first team to 41 wins'],
 r_c400:[['4 لاعبين في فريقين: أنت وشريكك المقابل لك ضد اللاعبَين على جانبيك. العب ضد الكمبيوتر، أو مع أصدقائك كل واحد من بيته، أو أونلاين مع لاعبين آخرين. المقاعد الفارغة يأخذها الكمبيوتر.','52 ورقة أونو بأربعة ألوان (أحمر، أصفر، أخضر، أزرق)، 13 ورقة لكل لاعب. الأحمر هو الحكم.','القوة من الأعلى: 1 (الآص)، ثم ⊘ توقيف الدور (العجوز)، ثم +2 (المرأة)، ثم ⇄ عكس الدور (الشاب)، ثم 0 (العشرة)، ثم 9 حتى 2.','كل لاعب يطلب عدد الأكلات التي يتوقعها. أقل طلب 2 (3 من 30 نقطة، و4 من 40). مجموع الطلبات يجب أن يكون 11 على الأقل (12 إذا وصل أحد إلى 30، و13 إذا وصل إلى 40) وإلا تُعاد التوزيعة.','العب من لون الورقة الأولى إن كان معك، وإلا اقطع بالأحمر أو ارمِ أي ورقة. أعلى أحمر يأخذ الأكلة، وإلا أعلى ورقة من اللون الأول.','إذا صحّ طلبك تأخذ نقاطه: 2 و3 و4 كما هي، 5=10، 6=12، 7=14، 8=16، 9=27، و10 فأكثر=40 (بعد 30 نقطة: 5=5 و6=6). إذا لم يصح يُخصم الطلب من نقاطك.','يفوز الفريق عندما يصل أحد لاعبيه إلى الهدف (41) وتكون نقاط شريكه فوق الصفر.'],['4 players in two teams: you and the partner opposite you against the two at your sides. Play the computer, friends from their own homes, or other players online. Empty seats are taken by the computer.','52 UNO cards in four colours (red, yellow, green, blue), 13 each. Red is trump.','From high to low: 1 (ace), ⊘ skip (king), +2 (queen), ⇄ reverse (jack), 0 (ten), then 9 down to 2.','Everyone bids how many tricks they expect. Minimum bid 2 (3 from 30 points, 4 from 40). Bids must add up to at least 11 (12 once anyone has 30, 13 at 40) or the cards are redealt.','Follow the colour that was led if you can; otherwise trump with red or throw any card. The highest red wins the trick, otherwise the highest card of the led colour.','Make your bid and score it: 2, 3, 4 as is, 5=10, 6=12, 7=14, 8=16, 9=27, 10+=40 (from 30 points: 5=5, 6=6). Miss it and the bid is taken off your score.','A team wins when one player reaches the target (41) and the partner is above zero.']],
 f4_41:['حتى 41 (كاملة)','To 41 (full)'],f4_31:['حتى 31 (سريعة)','To 31 (quick)'],f4_cpu:['كمبيوتر {0}','CPU {0}'],f4_bw:['{0} من {1}','{0} of {1}'],
@@ -1174,9 +1221,13 @@ ART.blocks=`<svg viewBox="0 0 120 80"><rect x="30" y="12" width="60" height="48"
 ART.puzzle=ART.blocks;
 ART.c400=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" text-anchor="middle">${[['#2F6FE0','⊘',-16,38],['#F2C200','+2',0,60],['#E5393B','1',16,82]].map(([c,f,r,x])=>`<g transform="rotate(${r} ${x} 44)"><rect x="${x-15}" y="20" width="30" height="45" rx="5" fill="${c}" stroke="#fff" stroke-width="2.5"/><ellipse cx="${x}" cy="42.5" rx="10" ry="16" transform="rotate(28 ${x} 42.5)" fill="#fff"/><text x="${x}" y="49" font-size="17" fill="${c}">${f}</text></g>`).join('')}</svg>`;
 ART.cards=ART.c400;
+const unoArt=cards=>`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" text-anchor="middle">${cards.map(([c,f,r,x,k])=>`<g transform="rotate(${r} ${x} 44)"><rect x="${x-15}" y="20" width="30" height="45" rx="5" fill="${c}" stroke="${k||'#fff'}" stroke-width="2.5"/><ellipse cx="${x}" cy="42.5" rx="10" ry="16" transform="rotate(28 ${x} 42.5)" fill="#fff"/><text x="${x}" y="49" font-size="${f.length>2?12:16}" fill="${c==='#222'?'#E5393B':c}">${f}</text></g>`).join('')}</svg>`;
+ART.uno=unoArt([['#2EA44F','7',-16,38],['#E5393B','+2',0,60],['#222','+4',16,82]]);
+ART.unom=unoArt([['#2F6FE0','⊘⊘',-16,38],['#222','+6',0,60],['#222','+10',16,82]]);
+ART.unof=unoArt([['#F2C200','⟲',-16,38],['#7B3FE4','+5',0,60,'#111'],['#11A8A0','9',16,82,'#111']]);
 
 ART.feud=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="9">${[0,1,2,3,4].flatMap(r=>[0,1].map(c=>`<rect x="${22+c*40}" y="${10+r*13}" width="36" height="10" rx="3" fill="${r<2&&c===0||r===0?'#FFB547':'#1F2E4D'}"/>`)).join('')}<text x="52" y="18" fill="#2B1900" text-anchor="end">1000</text></svg>`;
-const TINT={cards:'var(--c-red)',c400:'var(--c-red)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
+const TINT={cards:'var(--c-red)',c400:'var(--c-red)',uno:'var(--c-red)',unom:'var(--c-violet)',unof:'var(--c-yellow)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
 
 /* drawing shapes (100x100) */
 function starPath(){let s='';for(let i=0;i<10;i++){const r=i%2?16:38,a=-Math.PI/2+i*Math.PI/5;s+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(53+r*Math.sin(a)).toFixed(1)}return s+'Z'}
@@ -1209,7 +1260,8 @@ GAMES.push(
 {id:'spy',sec:'spy',ready:true,def:0,modes:['local','friends','tv'],diffs:[{k:'r3',lbl:'sp_r3',n:3,mult:1.2},{k:'r5',lbl:'sp_r5',n:5,mult:1.5}],run:()=>gSpy()},
 {id:'blocks',sec:'puzzle',ready:true,def:1,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'bk_easy',w:5,h:4,min:4,max:5,T:120,target:45,mult:1},{k:'normal',lbl:'bk_normal',w:5,h:5,min:4,max:5,T:180,target:75,mult:1.3},{k:'hard',lbl:'bk_hard',w:6,h:5,min:4,max:5,T:240,target:110,mult:1.6},{k:'expert',lbl:'bk_expert',w:8,h:5,min:4,max:5,T:300,target:170,mult:2}],run:()=>gBlocks()},
 {id:'feud',sec:'feud',ready:true,def:0,modes:['teams'],diffs:[{k:'std',lbl:'fd_std',mult:1}],run:()=>gFeud()},
-{id:'c400',sec:'cards',ready:true,def:0,modes:SOLO_MODES,diffs:[{k:'t41',lbl:'f4_41',target:41,mult:1.5},{k:'t31',lbl:'f4_31',target:31,mult:1.2}],run:()=>gC400()});
+{id:'c400',sec:'cards',ready:true,def:0,modes:SOLO_MODES,diffs:[{k:'t41',lbl:'f4_41',target:41,mult:1.5},{k:'t31',lbl:'f4_31',target:31,mult:1.2}],run:()=>gC400()},
+  ...[['uno',2],['unom',2],['unof',2]].map(([id,def])=>({id,sec:'cards',ready:true,def,modes:SOLO_MODES,diffs:[{k:'p2',lbl:'un_p2',n:2,mult:1},{k:'p3',lbl:'un_p3',n:3,mult:1.1},{k:'p4',lbl:'un_p4',n:4,mult:1.2}],run:()=>gUno(id)})));
 const SECTIONS=['memory','quiz','cards','maps','huroof','speed','spy','puzzle','wall','sudoku','deceit','feud'];
 const GAME=id=>GAMES.find(g=>g.id===id);
 const fmtTime=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
@@ -1793,7 +1845,7 @@ function voiceBar(show){
     addEventListener('pointerup',()=>{const g=VC.drag;VC.drag=null;if(g&&g.moved){const r=d.getBoundingClientRect();VC.pos={x:r.left,y:r.top};store.set('vpos',VC.pos);d._noClick=Date.now()}});
     addEventListener('resize',()=>{if(VC.pos)voicePlace(VC.pos.x,VC.pos.y)});
     d.addEventListener('click',e=>{if(d._noClick&&Date.now()-d._noClick<300)return;const b=e.target.closest('[data-v]');if(!b)return;const RV=window.RijoVoice,s=RV.state();
-      if(b.dataset.v==='mic'){sfx('tap');RV.setMic(!s.micOn).catch(err=>{toast(err&&err.name==='NotAllowedError'?t('vc_denied'):t('vc_nomic'))})}
+      if(b.dataset.v==='mic'){sfx('tap');RV.setMic(!s.micOn).catch(err=>{toast(err&&err.name==='NotAllowedError'?t('vc_denied'):err&&err.name==='NoMicApi'?t('vc_listen'):t('vc_nomic'))})}
       else if(b.dataset.v==='spk'){sfx('tap');RV.setSpeaker(!s.spkOn);toast(s.spkOn?t('vc_spkOff'):t('vc_spkOn'))}
       else voicePeople()});
     window.RijoVoice.onChange(voiceDraw)}
@@ -2167,6 +2219,7 @@ SCREENS.lobby=function(p){
       <div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${cfg.diffIdx===i?'on':''}" data-ld="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div>`:`<p class="small muted">${t('hostPicks')}</p>`}</div>
   ${g.id==='c400'&&list.length===2?`<div class="panel stack" style="gap:8px"><h3>${t('f4_teams')}</h3>${NET.isHost?`<div class="seg"><button data-f4t="mate" class="${(cfg.opts||{}).f4t!=='vs'?'on':''}">${t('f4_together')}</button><button data-f4t="vs" class="${(cfg.opts||{}).f4t==='vs'?'on':''}">${t('f4_vs')}</button></div>
     <button class="btn block" id="f4ts">${ic('globe')} ${t('f4_teamSeek')}</button><p class="small muted" style="margin:0">${t('f4_teamSeekD')}</p>`:`<p class="small muted" style="margin:0">${(cfg.opts||{}).f4t==='vs'?t('f4_vs'):t('f4_together')}</p>`}</div>`:''}
+  ${cfg.voice&&!cfg.tv?`<p class="note" style="text-align:center">🎤 ${window.RijoVoice&&window.RijoVoice.supported()?t('vc_lobby'):t('vc_noSupport')}</p>`:''}
   ${hostTv?`<p class="note">${t('tvGuest')}</p>`:''}${inProg?`<p class="note">${t('inProgress')}</p>`:''}
   ${NET.isHost?`<button class="btn primary block" id="start" ${canStart?'':'disabled'}>${ic('play')} ${t('startMatch')}</button>${canStart?'':`<p class="small muted" style="text-align:center">${t('startNeed')}</p>`}`
    :hostTv?`<p class="small muted" style="text-align:center">${t('waitHost')}</p>`:`<button class="btn ${meX.rdy?'':'primary'} block" id="rdy">${meX.rdy?t('notReady'):t('imReady')}</button><p class="small muted" style="text-align:center">${t('waitHost')}</p>`}
@@ -3282,6 +3335,254 @@ async function gC400Live(){
     f4View(v,s,me,m=>{if((bzState()||{}).i!==st.i)return;
       if(m.t==='next'){BZL.my.nx=s.k;NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv,nx:s.k}});if(NET.isHost)bzNotify();const b=$('[data-f4="next"]',v);if(b){b.disabled=true;b.textContent=t('f4_waitOthers')}return}
       BZL.my.mv={k:s.k,m};NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv,nx:BZL.my.nx}});if(NET.isHost)bzNotify()})})}
+
+/* ========= UNO family: classic, No Mercy ("mercy") and Flip =========
+   Cards are small numbers (indexes into the deck list of the variant), so the whole table fits in one
+   room message. A card has a light face L and, in Flip, a dark face D; s.side says which side is up.
+   Face = {c: colour or 'w' for wild, v: value}. Values: '0'..'9', s skip, r reverse, d2 draw two,
+   w wild, w4 wild draw four; No Mercy adds d4 (coloured +4), da discard all, se skip everyone,
+   wr4 wild reverse +4, w6, w10, wcr colour roulette (0 passes all hands on, 7 swaps with a player,
+   draw cards stack, 25 cards = out); Flip has d1, f flip, w2 on the light side and d5, se, wdc
+   (draw until the chosen colour) on the dark side. */
+const UN={BOT:750,TURN:30,MAXH:25,START:7};
+const UHEX={r:'#E5393B',y:'#F2C200',g:'#2EA44F',b:'#2F6FE0',p:'#E0428F',t:'#11A8A0',o:'#F57C1F',v:'#7B3FE4'};
+const UCOLS={L:['r','y','g','b'],D:['p','t','o','v']};
+const UDRAW={d1:1,d2:2,d4:4,d5:5,w2:2,w4:4,wr4:4,w6:6,w10:10};
+const UVAR={uno:'classic',unom:'mercy',unof:'flip'};
+const UDEFS={};
+function uShuf(a,R){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function uDefs(variant,seed){const key=variant+':'+(variant==='flip'?seed:0);if(UDEFS[key])return UDEFS[key];
+  const out=[],add=(arr,c,v,k)=>{for(let i=0;i<k;i++)arr.push({c,v})};
+  if(variant==='flip'){const Lf=[],Df=[];
+    UCOLS.L.forEach(c=>{for(let n=1;n<=9;n++)add(Lf,c,''+n,2);['d1','r','s','f'].forEach(v=>add(Lf,c,v,2))});add(Lf,'w','w',4);add(Lf,'w','w2',4);
+    UCOLS.D.forEach(c=>{for(let n=1;n<=9;n++)add(Df,c,''+n,2);['d5','r','se','f'].forEach(v=>add(Df,c,v,2))});add(Df,'w','w',4);add(Df,'w','wdc',4);
+    uShuf(Df,mulberry((seed|0)^0x5f3759));Lf.forEach((f,i)=>out.push({L:f,D:Df[i]}))}
+  else if(variant==='mercy'){const a=[];
+    UCOLS.L.forEach(c=>{for(let n=0;n<=9;n++)add(a,c,''+n,2);[['s',3],['r',3],['d2',2],['d4',2],['da',3],['se',2]].forEach(([v,k])=>add(a,c,v,k))});
+    [['wr4',8],['w6',4],['w10',4],['wcr',8]].forEach(([v,k])=>add(a,'w',v,k));a.forEach(f=>out.push({L:f}))}
+  else{const a=[];UCOLS.L.forEach(c=>{add(a,c,'0',1);for(let n=1;n<=9;n++)add(a,c,''+n,2);['s','r','d2'].forEach(v=>add(a,c,v,2))});add(a,'w','w',4);add(a,'w','w4',4);a.forEach(f=>out.push({L:f}))}
+  return UDEFS[key]=out}
+const uF=(s,id)=>{const d=uDefs(s.v,s.seed)[id];return s.side==='D'?d.D:d.L};
+const uBack=(s,id)=>{const d=uDefs(s.v,s.seed)[id];return s.side==='D'?d.L:d.D};
+const uTop=s=>uF(s,s.disc[s.disc.length-1]);
+const uAlive=s=>s.out.filter(x=>!x).length;
+const uPts=f=>/^\d$/.test(f.v)?+f.v:f.c==='w'?50:20;
+function uNew(variant,seats,seed,R){
+  const defs=uDefs(variant,seed),d=uShuf([...Array(defs.length).keys()],R),n=seats.length;
+  const s={k:0,v:variant,seed,side:'L',n,seats,hands:[],deck:[],disc:[],col:null,dir:1,turn:Math.floor(R()*n),ph:'play',pend:0,pendV:0,drawn:-1,out:seats.map(()=>false),win:-1,ev:null,uno:seats.map(()=>false)};
+  s.hands=seats.map(()=>d.splice(0,UN.START));
+  const i=d.findIndex(id=>/^\d$/.test(defs[id].L.v));s.disc=d.splice(i,1);s.deck=d;s.col=defs[s.disc[0]].L.c;return s}
+function uStep(s,from,k=1){let i=from;for(let j=0;j<k;j++){let g=0;do{i=(i+s.dir+s.n)%s.n}while(s.out[i]&&++g<s.n)}return i}
+function uCan(s,seat,id){const f=uF(s,id);
+  if(s.pend>0)return !!UDRAW[f.v]&&UDRAW[f.v]>=s.pendV;
+  if(f.c==='w'||s.col==null)return true;
+  const t=uTop(s);return f.c===s.col||(t.c!=='w'&&f.v===t.v)}
+const uLegal=(s,seat)=>s.hands[seat].filter(id=>uCan(s,seat,id));
+function uDraw1(s,seat,R){
+  if(!s.deck.length&&s.disc.length>1){const top=s.disc.pop();s.deck=uShuf(s.disc,R);s.disc=[top]}
+  if(!s.deck.length)return -1;const id=s.deck.pop();s.hands[seat].push(id);s.uno[seat]=false;return id}
+function uMercy(s,seat){
+  if(s.v!=='mercy'||s.out[seat]||s.hands[seat].length<UN.MAXH)return false;
+  s.out[seat]=true;s.deck.unshift(...s.hands[seat]);s.hands[seat]=[];s.ev={...(s.ev||{}),out:seat};
+  if(uAlive(s)===1){s.win=s.out.findIndex(x=>!x);s.ph='over'}
+  return true}
+function uDrawN(s,seat,n,R){let k=0;for(let i=0;i<n;i++){if(uDraw1(s,seat,R)<0)break;k++}uMercy(s,seat);return k}
+function uDrawCol(s,seat,col,R){let k=0;for(let i=0;i<60;i++){const id=uDraw1(s,seat,R);if(id<0)break;k++;if(uF(s,id).c===col)break}uMercy(s,seat);return k}
+function uApply(s,seat,m,R){
+  if(!m||s.ph==='over'||seat!==s.turn||s.out[seat])return false;
+  const next=()=>uStep(s,seat),done=()=>{s.k++;return true};
+  if(s.ph==='roulette'){if(m.t!=='col'||!UCOLS[s.side].includes(m.col))return false;
+    const k=uDrawCol(s,seat,m.col,R);s.col=m.col;s.ev={t:'roul',seat,n:k,col:m.col};s.ph=s.ph==='over'?'over':'play';if(s.ph!=='over')s.turn=next();return done()}
+  if(m.t==='draw'){if(s.ph!=='play')return false;
+    if(s.pend>0){const k=uDrawN(s,seat,s.pend,R);s.ev={t:'take',seat,n:k};s.pend=0;s.pendV=0;if(s.ph!=='over')s.turn=next();return done()}
+    if(s.v==='mercy'){let k=0,id=-1;for(let i=0;i<60;i++){id=uDraw1(s,seat,R);if(id<0)break;k++;if(uCan(s,seat,id))break;if(s.hands[seat].length>=UN.MAXH)break}
+      s.ev={t:'draw',seat,n:k};
+      if(uMercy(s,seat)){if(s.ph!=='over')s.turn=next();return done()}
+      if(id>=0&&uCan(s,seat,id)){s.drawn=id;s.ph='drawn'}else s.turn=next();return done()}
+    const id=uDraw1(s,seat,R);s.ev={t:'draw',seat,n:id<0?0:1};
+    if(id>=0&&uCan(s,seat,id)){s.drawn=id;s.ph='drawn'}else s.turn=next();return done()}
+  if(m.t==='pass'){if(s.ph!=='drawn')return false;s.ph='play';s.drawn=-1;s.ev={t:'pass',seat};s.turn=next();return done()}
+  if(m.t!=='play')return false;
+  const id=m.id,h=s.hands[seat];
+  if(!h.includes(id)||(s.ph==='drawn'&&id!==s.drawn)||!uCan(s,seat,id))return false;
+  const f=uF(s,id),wild=f.c==='w';
+  if(wild&&f.v!=='wcr'&&!UCOLS[s.side].includes(m.col))return false;
+  if(s.v==='mercy'&&f.v==='7'&&!(m.to>=0&&m.to<s.n&&m.to!==seat&&!s.out[m.to]))return false;
+  s.hands[seat]=h.filter(x=>x!==id);s.disc.push(id);s.drawn=-1;s.ph='play';
+  s.col=wild?(f.v==='wcr'?null:m.col):f.c;s.ev={t:'play',seat,id};
+  if(s.hands[seat].length===1){if(m.uno)s.uno[seat]=true;else{uDrawN(s,seat,2,R);s.ev.pen=1;if(s.ph==='over')return done()}}
+  if(!s.hands[seat].length){s.win=seat;s.ph='over';return done()}
+  const alive2=uAlive(s)===2,v=f.v;
+  if(UDRAW[v]&&s.v==='mercy'){if(v==='wr4')s.dir*=-1;s.pend+=UDRAW[v];s.pendV=UDRAW[v];s.turn=next();return done()}
+  if(UDRAW[v]){const tg=next();const k=uDrawN(s,tg,UDRAW[v],R);s.ev.hit={seat:tg,n:k};if(s.ph!=='over')s.turn=uStep(s,tg);return done()}
+  if(v==='wdc'){const tg=next();const k=uDrawCol(s,tg,m.col,R);s.ev.hit={seat:tg,n:k};if(s.ph!=='over')s.turn=uStep(s,tg);return done()}
+  if(v==='wcr'){s.turn=next();s.ph='roulette';return done()}
+  if(v==='s'){s.turn=uStep(s,seat,2);return done()}
+  if(v==='se'){s.turn=seat;return done()}
+  if(v==='r'){s.dir*=-1;s.turn=alive2?seat:next();return done()}
+  if(v==='f'){s.side=s.side==='L'?'D':'L';const t=uTop(s);s.col=t.c==='w'?null:t.c;s.turn=next();return done()}
+  if(v==='da'){const same=s.hands[seat].filter(x=>uF(s,x).c===f.c);if(same.length){s.hands[seat]=s.hands[seat].filter(x=>!same.includes(x));s.disc.splice(s.disc.length-1,0,...same);s.ev.da=same.length}
+    if(s.hands[seat].length===1&&!m.uno){uDrawN(s,seat,2,R);s.ev.pen=1}
+    if(!s.hands[seat].length){s.win=seat;s.ph='over';return done()}
+    s.turn=next();return done()}
+  if(s.v==='mercy'&&v==='0'){const ring=[];let i=seat;do{ring.push(i);i=uStep(s,i)}while(i!==seat&&ring.length<s.n);
+    const hs=ring.map(x=>s.hands[x]);ring.forEach((x,j)=>{s.hands[x]=hs[(j-1+ring.length)%ring.length];s.uno[x]=false});s.ev.rot=1;s.turn=next();return done()}
+  if(s.v==='mercy'&&v==='7'){const a=s.hands[seat];s.hands[seat]=s.hands[m.to];s.hands[m.to]=a;s.uno[seat]=s.uno[m.to]=false;s.ev.swap=m.to;s.turn=next();return done()}
+  s.turn=next();return done()}
+function uScore(s){return s.hands.map(h=>h.reduce((a,id)=>a+uPts(uF(s,id)),0))}
+
+/* ----- computer players ----- */
+function uBestCol(s,seat,skip){const cnt={};UCOLS[s.side].forEach(c=>cnt[c]=0);s.hands[seat].forEach(id=>{if(id===skip)return;const f=uF(s,id);if(f.c!=='w')cnt[f.c]++});
+  return UCOLS[s.side].slice().sort((a,b)=>cnt[b]-cnt[a]||(Math.random()-.5))[0]}
+function uBotMove(s,seat,id){const f=uF(s,id),m={t:'play',id,uno:true};
+  if(f.c==='w'&&f.v!=='wcr')m.col=uBestCol(s,seat,id);
+  if(s.v==='mercy'&&f.v==='7'){let best=-1;for(let i=0;i<s.n;i++)if(i!==seat&&!s.out[i]&&(best<0||s.hands[i].length<s.hands[best].length))best=i;m.to=best}
+  return m}
+function uBot(s,seat){
+  if(s.ph==='roulette')return{t:'col',col:UCOLS[s.side][Math.floor(Math.random()*4)]};
+  if(s.ph==='drawn')return uCan(s,seat,s.drawn)?uBotMove(s,seat,s.drawn):{t:'pass'};
+  const L=uLegal(s,seat);if(!L.length)return{t:'draw'};
+  if(s.pend>0)return uBotMove(s,seat,L.slice().sort((a,b)=>UDRAW[uF(s,a).v]-UDRAW[uF(s,b).v])[0]);
+  const nx=uStep(s,seat),threat=s.hands[nx].length<=2,mine=s.hands[seat].length;
+  const val=id=>{const f=uF(s,id);let x=0;
+    if(/^\d$/.test(f.v)){x=1+(+f.v)/20;if(s.v==='mercy'&&f.v==='7'){const few=Math.min(...s.hands.map((h,i)=>i===seat||s.out[i]?99:h.length));x+=few<mine-1?4:-1}}
+    else if(f.c==='w')x=mine<=2?6:-1+(UDRAW[f.v]&&threat?7:0);
+    else if(UDRAW[f.v])x=threat?6:2.4;
+    else if(f.v==='da')x=1.5+s.hands[seat].filter(o=>uF(s,o).c===f.c).length*.8;
+    else x=threat?5:2;
+    if(f.c===s.col)x+=.3;return x};
+  return uBotMove(s,seat,L.slice().sort((a,b)=>val(b)-val(a))[0])}
+
+/* the game loop, shared by solo play (this phone) and live rooms (the host's phone) */
+async function uRun(o){const s=o.s;o.show();
+  while(o.ok()&&s.ph!=='over'){const seat=s.turn,m=await o.ask(seat);if(!o.ok())return;
+    if(!uApply(s,seat,m,o.R)&&!uApply(s,seat,uBot(s,seat),o.R)){if(!uApply(s,seat,{t:'draw'},o.R))uApply(s,seat,{t:'pass'},o.R)}
+    o.show();await o.wait(s.ev&&(s.ev.hit||s.ev.rot||s.ev.swap!=null||s.ev.out!=null)?900:250)}}
+
+/* ----- table view ----- */
+const uFaceTxt=v=>({s:'⊘',r:'⇄',d1:'+1',d2:'+2',d4:'+4',d5:'+5',w:'',w2:'+2',w4:'+4',wr4:'+4',w6:'+6',w10:'+10',f:'⟲',se:'⊘⊘',da:'✖',wcr:'?',wdc:'?'}[v]??v);
+function uCard(f,cls='',attr=''){const x=uFaceTxt(f.v),wild=f.c==='w',dk=UCOLS.D.includes(f.c)||(wild&&cls.includes('dkw'));
+  const sub=f.v==='wr4'?'⇄':f.v==='wcr'?'🎯':f.v==='wdc'?'🎯':'';
+  return`<span class="uc ${wild?'uw':''} ${dk?'dk':''} ${x.length>=3?'l3':x.length===2?'l2':''} ${cls}" style="--uc:${wild?'#222':UHEX[f.c]}" ${attr}><i class="uc-k">${x||'★'}</i><b>${sub||x||'★'}</b><i class="uc-k z">${x||'★'}</i></span>`}
+const UV={k:-1,sel:-1,sent:-1,uno:false,pick:null};
+const uName=(s,i,me)=>i===me?t('youTag'):esc((s.seats[i]||{}).nm||'?');
+function uEvText(s,me){const e=s.ev;if(!e)return'';const n=i=>uName(s,i,me),bits=[];
+  const T=(k,i,...a)=>i===me?t(k+'Y',...a):t(k,n(i),...a);
+  if(e.t==='draw')bits.push(e.n>1?T('un_drewN',e.seat,e.n):T('un_drew',e.seat));
+  else if(e.t==='take')bits.push(T('un_took',e.seat,e.n));
+  else if(e.t==='pass')bits.push(T('un_passed',e.seat));
+  else if(e.t==='roul')bits.push(T('un_roul',e.seat,e.n));
+  if(e.hit)bits.push(T('un_took',e.hit.seat,e.hit.n));
+  if(e.pen)bits.push(T('un_pen',e.seat));
+  if(e.da)bits.push(T('un_da',e.seat,e.da));
+  if(e.rot)bits.push(t('un_rot'));
+  if(e.swap!=null)bits.push(e.seat===me?t('un_swapY',n(e.swap)):e.swap===me?t('un_swapMe',n(e.seat)):t('un_swap',n(e.seat),n(e.swap)));
+  if(e.out!=null)bits.push(T('un_out',e.out));
+  return bits.join(' · ')}
+function uView(v,s,me,act){
+  const view=me<0?0:me,others=[];for(let j=1;j<s.n;j++)others.push((view+j)%s.n);
+  const pos=s.n===2?['t']:s.n===3?['r','l']:['r','t','l'];
+  const fresh=UV.k!==s.k;if(fresh){UV.k=s.k;UV.sel=-1;UV.pick=null}
+  const myTurn=me>=0&&s.turn===me&&UV.sent!==s.k&&s.ph!=='over'&&!s.out[me];
+  const seat=(i,p)=>{const c=s.hands[i].length;return`<div class="f4s f4-${p} ${s.turn===i&&s.ph!=='over'?'on':''} ${s.out[i]?'un-out':''}"><span class="f4av">${esc((s.seats[i]||{}).av||'🙂')}</span><div><b dir="auto">${uName(s,i,me)}</b><span class="tnum" dir="ltr">${s.out[i]?'✖':'🃏'+c}${c===1&&!s.out[i]?' <em class="un-uno">UNO</em>':''}</span></div></div>`};
+  const top=uTop(s),side=s.side;
+  const colDot=s.col?`<span class="un-col" style="background:${UHEX[s.col]}"></span>`:`<span class="un-col any"></span>`;
+  const canDraw=myTurn&&s.ph==='play';
+  const mid=`<div class="un-mid"><button class="un-pile ${canDraw?'ok':''} ${side==='D'?'dk':''}" id="un-draw" ${canDraw?'':'disabled'} aria-label="${t('un_draw')}"><span class="tnum">${s.deck.length}</span></button>
+    <div class="un-top">${uCard(top,'big'+(side==='D'?' dkw':''))}</div>
+    <div class="un-meta">${colDot}<span class="un-dir">${s.dir>0?'↻':'↺'}</span>${s.pend>0?`<span class="un-pend">+${s.pend}</span>`:''}${s.v==='flip'?`<span class="un-side">${side==='L'?t('un_light'):t('un_dark')}</span>`:''}</div></div>`;
+  let msg='';
+  if(s.ph==='over')msg=s.win===me?t('un_youWin'):t('un_wins',uName(s,s.win,me));
+  else if(s.out[me])msg=t('un_youOut');
+  else if(myTurn)msg=s.ph==='roulette'?t('un_pickRoul'):s.ph==='drawn'?t('un_drawnQ'):s.pend>0?t('un_stackQ',s.pend):UV.sel>=0?t('f4_tapAgain'):t('un_yourTurn');
+  else msg=s.ph==='roulette'?t('un_waitRoul',uName(s,s.turn,me)):t('f4_turnOf',uName(s,s.turn,me));
+  const hand=me>=0?s.hands[me].slice():[],legal=myTurn&&(s.ph==='play'||s.ph==='drawn')?(s.ph==='drawn'?[s.drawn].filter(x=>uCan(s,me,x)):uLegal(s,me)):[];
+  const order=c=>{const f=uF(s,c),ci=f.c==='w'?9:UCOLS[side].indexOf(f.c);return ci*100+(/^\d$/.test(f.v)?+f.v:20+Object.keys(UDRAW).indexOf(f.v))};
+  hand.sort((a,b)=>order(a)-order(b));
+  const W=Math.min(v.clientWidth||window.innerWidth||360,560)-16,cw=W<380?56:W<460?62:68,per=Math.max(4,Math.floor((W-cw)/(cw*.62))+1);
+  const rows=[];for(let i=0;i<hand.length;i+=per)rows.push(hand.slice(i,i+per));
+  const ovOf=k=>k>1?Math.min(4,(W-cw*k)/(k-1)):0;
+  let panel='';
+  if(myTurn&&s.ph==='roulette')panel=`<div class="un-cols">${UCOLS[side].map(c=>`<button class="un-cb" style="--uc:${UHEX[c]}" data-ucol="${c}"></button>`).join('')}</div>`;
+  else if(myTurn&&UV.pick&&UV.pick.k==='col')panel=`<p class="small muted" style="text-align:center;margin:0 0 6px">${t('un_pickCol')}</p><div class="un-cols">${UCOLS[side].map(c=>`<button class="un-cb" style="--uc:${UHEX[c]}" data-ucol="${c}"></button>`).join('')}</div>`;
+  else if(myTurn&&UV.pick&&UV.pick.k==='to')panel=`<p class="small muted" style="text-align:center;margin:0 0 6px">${t('un_pickTo')}</p><div class="un-tos">${others.filter(i=>!s.out[i]).map(i=>`<button class="btn sm" data-uto="${i}">${esc((s.seats[i]||{}).av||'')} ${uName(s,i,me)} · 🃏${s.hands[i].length}</button>`).join('')}</div>`;
+  else if(myTurn){const btns=[];
+    if(s.ph==='drawn')btns.push(`<button class="btn sm" data-u="pass">${t('un_keep')}</button>`);
+    if(s.ph==='play'&&s.pend>0)btns.push(`<button class="btn sm" data-u="take">${t('un_take',s.pend)}</button>`);
+    else if(s.ph==='play')btns.push(`<button class="btn sm" data-u="draw">${t('un_draw')}</button>`);
+    if(hand.length===2&&legal.length)btns.push(`<button class="btn sm un-unob ${UV.uno?'on':''}" data-u="uno">UNO!</button>`);
+    panel=`<div class="un-btns">${btns.join('')}</div>`}
+  const ev=uEvText(s,me);
+  v.innerHTML=`<div class="f4 un" dir="ltr">
+    <div class="f4-info" dir="${L()?'ltr':'rtl'}"><span>${t('g_'+(s.v==='mercy'?'unom':s.v==='flip'?'unof':'uno'))}</span><span class="tnum">${t('un_players',s.n)}</span></div>
+    <div class="f4-twbar" dir="${L()?'ltr':'rtl'}">${ev?`<span class="f4-tw un-ev">${ev}</span>`:''}</div>
+    <div class="f4-table un-table">${others.map((i,j)=>seat(i,pos[j])).join('')}${me>=0?seat(me,'b'):''}${mid}</div>
+    <p class="f4-msg" dir="${L()?'ltr':'rtl'}">${msg}</p>
+    <div dir="${L()?'ltr':'rtl'}">${panel}</div>
+    ${me>=0?`<div class="f4-hands un-hands">${rows.map(r=>`<div class="f4-hand" style="--cw:${cw}px;--ov:${ovOf(r.length)}px">${r.map(c=>uCard(uF(s,c),(legal.includes(c)?'ok':myTurn?'dim':'')+(UV.sel===c?' sel':'')+(s.drawn===c&&s.ph==='drawn'?' drawn':''),`data-uc="${c}"`)).join('')}</div>`).join('')}</div>`:''}
+    ${s.v==='flip'&&me>=0&&s.ph!=='over'?`<p class="small muted un-backs" dir="${L()?'ltr':'rtl'}">${t('un_backs')} ${others.filter(i=>!s.out[i]).map(i=>`<span>${esc((s.seats[i]||{}).av||'')} ${s.hands[i].slice(0,12).map(id=>{const b=uBack(s,id);return`<i style="background:${b.c==='w'?'#999':UHEX[b.c]}"></i>`}).join('')}</span>`).join(' ')}</p>`:''}
+  </div>`;
+  if(fresh){if(myTurn)sfx('turn');else if(s.ev&&s.ev.hit&&s.ev.hit.seat===me)sfx('bad');else if(s.ev&&s.ev.t==='play')sfx('tap')}
+  if(!act||!myTurn)return;
+  const send=m=>{UV.sent=s.k;const u=UV.uno;UV.uno=false;if(m.t==='play')m.uno=u;act(m);
+    const n=JSON.parse(JSON.stringify(s));if(uApply(n,me,m,Math.random)){UV.k=n.k;UV.sent=n.k;uView(v,n,me,null)}};
+  const playSel=extra=>{const id=UV.pick?UV.pick.id:UV.sel;UV.pick=null;sfx('tap');send({t:'play',id,...extra})};
+  $$('[data-uc]',v).forEach(e=>e.onclick=()=>{const id=+e.dataset.uc;if(!legal.includes(id))return;
+    if(UV.sel===id){const f=uF(s,id);
+      if(f.c==='w'&&f.v!=='wcr'){UV.pick={k:'col',id};uView(v,s,me,act);return}
+      if(s.v==='mercy'&&f.v==='7'&&others.some(i=>!s.out[i])){UV.pick={k:'to',id};uView(v,s,me,act);return}
+      playSel({})}
+    else{UV.sel=id;UV.pick=null;uView(v,s,me,act)}});
+  $$('[data-ucol]',v).forEach(b=>b.onclick=()=>{const c=b.dataset.ucol;if(s.ph==='roulette'){sfx('tap');send({t:'col',col:c});return}playSel({col:c})});
+  $$('[data-uto]',v).forEach(b=>b.onclick=()=>playSel({to:+b.dataset.uto}));
+  $$('[data-u]',v).forEach(b=>b.onclick=()=>{const k=b.dataset.u;
+    if(k==='uno'){UV.uno=!UV.uno;sfx('tick');b.classList.toggle('on',UV.uno);return}
+    sfx('tap');send(k==='pass'?{t:'pass'}:{t:'draw'})});
+  const dp=$('#un-draw',v);if(dp)dp.onclick=()=>{sfx('tap');send({t:'draw'})}}
+
+function uOrder(s){const pts=uScore(s),won=s.win>=0?pts.reduce((a,x,i)=>i===s.win?a:a+x,0):0;
+  return s.seats.map((x,i)=>({i,val:i===s.win?1000+won:s.out[i]?-1000-pts[i]:-pts[i],txt:i===s.win?`🏆 +${won}`:s.out[i]?'✖':`🃏${s.hands[i].length}`}))}
+
+/* ----- solo: you against 1–3 computer players ----- */
+async function gUno(gid){
+  if(M.net)return gUnoLive(gid);
+  const id=M.id,d=M.diff,me=M.players.find(p=>p.isMe),others=M.players.filter(p=>!p.isMe);
+  const cpu=i=>({id:'cpu'+i,name:t('f4_cpu',i),avatar:['🤖','🦾','👾'][i-1],isBot:true,score:0});
+  M.players=[me];for(let i=1;i<(d.n||4);i++)M.players.push(others[i-1]||cpu(i));M.players.forEach((p,i)=>p.col=PCOL[i]);M.solo=false;
+  const seed=Math.floor(Math.random()*2**31),s=uNew(UVAR[gid],M.players.map((p,i)=>({nm:p.name,av:p.avatar,bot:i>0})),seed,Math.random);
+  gameShell();['#pbar','#gfoot','#gstatus'].forEach(x=>{const e=$(x);if(e)e.style.display='none'});const board=$('#gboard');
+  let mine=null;UV.k=-1;UV.sent=-1;UV.uno=false;
+  const act=m=>{if(mine){const r=mine;mine=null;r(m)}};
+  const show=()=>{if(alive(id))uView(board,s,0,act)};
+  await uRun({s,R:Math.random,ok:()=>alive(id),show,
+    ask:seat=>seat===0?new Promise(res=>{mine=res}):sleep(UN.BOT).then(()=>uBot(s,seat)),wait:x=>sleep(x)});
+  if(!alive(id))return;
+  await sleep(1600);if(!alive(id))return;
+  if(s.win===0&&typeof confetti==='function')confetti();
+  const ord=uOrder(s);finish({order:M.players.map((p,i)=>({p,val:ord[i].val,txt:ord[i].txt}))})}
+
+/* ----- live room: the host's phone runs the table; computer players fill the table up to the chosen size ----- */
+function uSeats(g,n){const hum=g.order.slice(0,4),seats=hum.map(h=>({nm:String(h.nm||'?').slice(0,16),av:h.av||'🙂',pid:h.pid}));
+  let k=0;while(seats.length<Math.max(2,n))seats.push({nm:t('f4_cpu',++k),av:['🤖','🦾','👾'][k-1],bot:true});return seats}
+async function uDirect(g,gid){
+  const run=++BZD.run,{live,pub,here}=bzHelpers(g,run),d=GAME(gid).diffs[g.cfg.diffIdx]||{n:4},R=mulberry(g.seed);
+  const s=uNew(UVAR[gid],uSeats(g,d.n||4),g.seed,R);
+  const mvOf=pid=>{const a=pid===NET.pid?BZL.my:(NET.pres[pid]||{}).ba;return a&&a.gid===g.gid&&a.mv&&a.mv.k===s.k?a.mv.m:null};
+  BZD.st=null;await sleep(1200);
+  await uRun({s,R,ok:live,show:()=>pub({ph:'p',i:s.k,s}),
+    ask:async seat=>{const pid=s.seats[seat].pid;if(!pid||!here(pid)){await sleep(UN.BOT);return uBot(s,seat)}
+      let m=null;await until(()=>{if(!live())return true;m=mvOf(pid);return !!m||!here(pid)},UN.TURN*1000);return m||uBot(s,seat)},
+    wait:x=>sleep(x)});
+  if(!live())return;
+  await sleep(1800);const ord=uOrder(s);
+  pub({ph:'e',i:s.k+1,s,lb:g.order.map(x=>{const i=s.seats.findIndex(z=>z.pid===x.pid);if(i<0)return[x.pid,0,0,0,0,-1e4,'–'];
+    return[x.pid,Math.max(0,ord[i].val>=1000?ord[i].val-1000:0),0,0,0,ord[i].val,ord[i].txt]}).sort((a,b)=>b[5]-a[5])})}
+async function gUnoLive(gid){
+  const g=NET.game;UV.k=-1;UV.sent=-1;UV.uno=false;
+  if(NET.isHost)setTimeout(()=>uDirect(g,gid),0);
+  return bzLive(g,t('g_'+gid),(st,v)=>{const s=st.s,me=s.seats.findIndex(x=>x.pid===NET.pid),sc=$('#qzme');if(sc&&me>=0)sc.textContent='🃏'+s.hands[me].length;
+    uView(v,s,me,m=>{if((bzState()||{}).i!==st.i)return;
+      BZL.my.mv={k:s.k,m};NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv}});if(NET.isHost)bzNotify()})})}
 
 /* ----- big-screen host for every live game: the laptop/TV runs the room and shows the play, phones play ----- */
 const tvLb=(lb,who)=>qzBoardHtml(lb||[],who,null,40).replace('qz-lb','qz-lb tv'+((lb||[]).length<=8?' one':''));

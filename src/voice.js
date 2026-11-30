@@ -28,7 +28,7 @@
   var subs = [], needGesture = false, box = null;
 
   V.supported = function () {
-    return !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.ZK_SB);
+    return !!(window.RTCPeerConnection && window.ZK_SB);   // without getUserMedia (some in-app browsers) players can still listen
   };
   function uid() { return Math.random().toString(36).slice(2, 10) + Date.now().toString(36); }
   function emit() {
@@ -260,6 +260,7 @@
     on = !!on;
     if (!room) return Promise.resolve(false);
     if (on && !track) {
+      if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { var er = new Error('no microphone api'); er.name = 'NoMicApi'; return Promise.reject(er); }
       return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (s) {
         if (!room) { s.getTracks().forEach(function (t) { t.stop(); }); return false; }
         local = s; track = s.getAudioTracks()[0];
