@@ -13,7 +13,11 @@ window.ZK_CONFIG = {
   // Web version: one payment link per product (e.g. Stripe Payment Links)
   payLinks: { plus_monthly: '__PAY__', plus_yearly: '__PAY__', premium_monthly: '__PAY__', premium_yearly: '__PAY__', pass_room20: '__PAY__', pass_allcats: '__PAY__', pass_editor: '__PAY__' },
   // Google AdMob banner ids (app only), from your AdMob account
-  admob: { android: { banner: '__ADMOB_ANDROID_BANNER__' }, ios: { banner: '__ADMOB_IOS_BANNER__' } },
+  // Google AdMob (app only). From your AdMob account: the app id (ca-app-pub-…~…), the banner unit id (ca-app-pub-…/…)
+  // and your publisher id (pub-…, used for rijoplay.com/app-ads.txt). testing:true shows Google test ads (safe to tap).
+  admob: { publisher: '__ADMOB_PUB__', testing: false,
+    android: { app: '__ADMOB_ANDROID_APP__', banner: '__ADMOB_ANDROID_BANNER__' },
+    ios: { app: '__ADMOB_IOS_APP__', banner: '__ADMOB_IOS_BANNER__' } },
   // Voice chat (friends rooms): network helpers. STUN is free; add a TURN server (e.g. Metered or Cloudflare)
   // so players on strict networks can also connect: { urls: 'turn:...', username: '...', credential: '...' }
   voiceIce: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }],

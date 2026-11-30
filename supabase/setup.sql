@@ -317,10 +317,14 @@ drop policy if exists "everyone sees live ads" on public.ads;
 create policy "everyone sees live ads" on public.ads for select using (active = true or public.is_admin());
 drop policy if exists "owner manages ads" on public.ads;
 create policy "owner manages ads" on public.ads for all to authenticated using (public.is_admin()) with check (public.is_admin());
+-- advertiser name, target countries (null = everywhere) and a paid view package (null = unlimited)
+alter table public.ads add column if not exists advertiser text not null default '';
+alter table public.ads add column if not exists countries text[];
+alter table public.ads add column if not exists max_impressions bigint;
 create or replace function public.ad_event(p_id bigint, p_click boolean default false) returns void
 language sql security definer set search_path = public as $$
   update public.ads set impressions = impressions + case when p_click then 0 else 1 end, clicks = clicks + case when p_click then 1 else 0 end
-   where id = p_id and active; $$;
+   where id = p_id and active and (p_click or max_impressions is null or impressions < max_impressions); $$;
 grant execute on function public.ad_event(bigint, boolean) to anon, authenticated;
 
 create or replace function public.redeem_code(p_code text) returns jsonb

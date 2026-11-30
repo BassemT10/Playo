@@ -49,4 +49,16 @@ fs.writeFileSync(path.join(www, 'manifest.webmanifest'), JSON.stringify({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
 }, null, 1));
 fs.writeFileSync(path.join(www, '.nojekyll'), '');
+
+// AdMob: copy the app ids from config.js into the Android manifest and the iPhone Info.plist (Google's sample ids until
+// real ones are set, so the app never crashes), and publish app-ads.txt on the website once the publisher id is known
+{ const cfgTxt = fs.readFileSync(path.join(root, 'src', 'config.js'), 'utf8'), win = {}; new Function('window', cfgTxt)(win);
+  const ad = (win.ZK_CONFIG || {}).admob || {}, real = v => typeof v === 'string' && /^ca-app-pub-\d+~\d+$/.test(v);
+  const andId = real(ad.android && ad.android.app) ? ad.android.app : 'ca-app-pub-3940256099942544~3347511713';
+  const iosId = real(ad.ios && ad.ios.app) ? ad.ios.app : 'ca-app-pub-3940256099942544~1458002511';
+  const man = path.join(root, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
+  if (fs.existsSync(man)) fs.writeFileSync(man, fs.readFileSync(man, 'utf8').replace(/(com\.google\.android\.gms\.ads\.APPLICATION_ID" android:value=")[^"]*/, '$1' + andId));
+  const pl = path.join(root, 'ios', 'App', 'App', 'Info.plist');
+  if (fs.existsSync(pl)) fs.writeFileSync(pl, fs.readFileSync(pl, 'utf8').replace(/(<key>GADApplicationIdentifier<\/key>\s*<string>)[^<]*/, '$1' + iosId));
+  if (/^pub-\d+$/.test(ad.publisher || '')) fs.writeFileSync(path.join(www, 'app-ads.txt'), `google.com, ${ad.publisher}, DIRECT, f08c47fec0942fa0\n`); }
 console.log('www built');
