@@ -306,6 +306,18 @@ table.lb tr:last-child td{border-bottom:0}
 .toast{position:fixed;left:50%;bottom:calc(var(--ad-h) + 24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:30;animation:up .25s;max-width:calc(100% - 32px);text-align:center}
 
 /* UNO family */
+.f4s.un-on{transform-origin:center;animation:unPulse 1.1s ease-in-out infinite}
+.f4-t.un-on,.f4-b.un-on{animation-name:unPulseX}
+@keyframes unPulse{50%{box-shadow:0 0 0 5px var(--accent),0 0 26px var(--accent)}}
+@keyframes unPulseX{50%{box-shadow:0 0 0 5px var(--accent),0 0 26px var(--accent)}}
+.un-turn{position:absolute;top:-11px;inset-inline-start:50%;transform:translateX(-50%);background:var(--accent);color:#2B1900;font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;white-space:nowrap}
+.un-top{position:relative}
+.un-top[data-by]::after{content:attr(data-by);position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-size:10px;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:0 6px;white-space:nowrap}
+.un-pop{display:inline-block;animation:unPop .32s ease-out}
+@keyframes unPop{from{transform:scale(1.35) rotate(-8deg);opacity:.3}}
+.un-msg{padding:6px 10px;border-radius:12px}
+.un-msg.mine{background:var(--accent);color:#2B1900;animation:unPulse 1.1s ease-in-out infinite}
+
 .uc.uw{background:conic-gradient(#E5393B 0 25%,#2F6FE0 0 50%,#2EA44F 0 75%,#F2C200 0)}
 .uc.uw.dk{background:conic-gradient(#E0428F 0 25%,#11A8A0 0 50%,#F57C1F 0 75%,#7B3FE4 0)}
 .uc.uw b{color:#222}
@@ -1065,6 +1077,7 @@ un_drew:['{0} سحب ورقة','{0} drew a card'],un_drewN:['{0} سحب {1} أو
 un_pen:['{0} نسي UNO! (+2)','{0} forgot UNO! (+2)'],un_da:['{0} رمى {1} أوراق من اللون','{0} discarded {1} of the colour'],un_rot:['الأوراق دارت على الجميع','Hands passed around'],un_swap:['{0} تبادل الأوراق مع {1}','{0} swapped hands with {1}'],un_out:['{0} خرج (25 ورقة)','{0} is out (25 cards)'],
 un_drewY:['سحبت ورقة','You drew a card'],un_drewNY:['سحبت {0} أوراق','You drew {0} cards'],un_tookY:['سحبت {0}','You drew {0}'],un_passedY:['احتفظت بالورقة','You kept the card'],un_roulY:['سحبت {0} في الروليت','You drew {0} in the roulette'],
 un_penY:['نسيت UNO! (+2)','You forgot UNO! (+2)'],un_daY:['رميت {0} أوراق من اللون','You discarded {0} of the colour'],un_swapY:['تبادلت الأوراق مع {0}','You swapped hands with {0}'],un_swapMe:['{0} أخذ أوراقك وأعطاك أوراقه','{0} swapped hands with you'],un_outY:['خرجت (25 ورقة)','You are out (25 cards)'],
+un_you:['دورك','Your turn'],un_by:['لعبها','played by'],
 un_youWin:['فزت! 🎉','You win! 🎉'],un_wins:['{0} فاز','{0} wins'],un_youOut:['خرجت من اللعبة، تابع حتى النهاية','You are out, watch to the end'],un_light:['فاتح','Light'],un_dark:['داكن','Dark'],un_backs:['الوجه الآخر لأوراقهم:','Their other side:'],
 g_c400:['400 بورق الأونو','400 (UNO cards)'],g_c400D:['اطلب أكلاتك، الأحمر حكم، وأول فريق إلى 41 يفوز','Bid your tricks, red is trump, first team to 41 wins'],
 r_c400:[['4 لاعبين في فريقين: أنت وشريكك المقابل لك ضد اللاعبَين على جانبيك. العب ضد الكمبيوتر، أو مع أصدقائك كل واحد من بيته، أو أونلاين مع لاعبين آخرين. المقاعد الفارغة يأخذها الكمبيوتر.','52 ورقة أونو بأربعة ألوان (أحمر، أصفر، أخضر، أزرق)، 13 ورقة لكل لاعب. الأحمر هو الحكم.','القوة من الأعلى: 1 (الآص)، ثم ⊘ توقيف الدور (العجوز)، ثم +2 (المرأة)، ثم ⇄ عكس الدور (الشاب)، ثم 0 (العشرة)، ثم 9 حتى 2.','كل لاعب يطلب عدد الأكلات التي يتوقعها. أقل طلب 2 (3 من 30 نقطة، و4 من 40). مجموع الطلبات يجب أن يكون 11 على الأقل (12 إذا وصل أحد إلى 30، و13 إذا وصل إلى 40) وإلا تُعاد التوزيعة.','العب من لون الورقة الأولى إن كان معك، وإلا اقطع بالأحمر أو ارمِ أي ورقة. أعلى أحمر يأخذ الأكلة، وإلا أعلى ورقة من اللون الأول.','إذا صحّ طلبك تأخذ نقاطه: 2 و3 و4 كما هي، 5=10، 6=12، 7=14، 8=16، 9=27، و10 فأكثر=40 (بعد 30 نقطة: 5=5 و6=6). إذا لم يصح يُخصم الطلب من نقاطك.','يفوز الفريق عندما يصل أحد لاعبيه إلى الهدف (41) وتكون نقاط شريكه فوق الصفر.'],['4 players in two teams: you and the partner opposite you against the two at your sides. Play the computer, friends from their own homes, or other players online. Empty seats are taken by the computer.','52 UNO cards in four colours (red, yellow, green, blue), 13 each. Red is trump.','From high to low: 1 (ace), ⊘ skip (king), +2 (queen), ⇄ reverse (jack), 0 (ten), then 9 down to 2.','Everyone bids how many tricks they expect. Minimum bid 2 (3 from 30 points, 4 from 40). Bids must add up to at least 11 (12 once anyone has 30, 13 at 40) or the cards are redealt.','Follow the colour that was led if you can; otherwise trump with red or throw any card. The highest red wins the trick, otherwise the highest card of the led colour.','Make your bid and score it: 2, 3, 4 as is, 5=10, 6=12, 7=14, 8=16, 9=27, 10+=40 (from 30 points: 5=5, 6=6). Miss it and the bid is taken off your score.','A team wins when one player reaches the target (41) and the partner is above zero.']],
@@ -3159,7 +3172,7 @@ async function gWallLive(){
    52 cards: 4 colours × 13. Card code = colour letter + rank 2..14
    (14 = the "1" ace, 13 = skip ⊘ the old man, 12 = +2 the woman, 11 = reverse ⇄ the young man, 10 = the 0, then 9..2).
    Red is always trump. Seats 0..3 in turn order; 0 & 2 are partners against 1 & 3. */
-const F4={COL:['r','y','g','b'],TR:'r',TURN:30,BOT:650,TRICK:1300,SUM:9000};
+const F4={MCN:24,MCT:320,SIG:.8,COL:['r','y','g','b'],TR:'r',TURN:30,BOT:650,TRICK:1300,SUM:9000};
 const F4HEX={r:'#E5393B',y:'#F2C200',g:'#2EA44F',b:'#2F6FE0'};
 const f4C=c=>c[0],f4R=c=>+c.slice(1);
 const f4Face=r=>r===14?'1':r===13?'⊘':r===12?'+2':r===11?'⇄':r===10?'0':String(r);
@@ -3173,7 +3186,7 @@ function f4New(target,dealer){return{k:0,ph:'deal',target,dealer,sc:[0,0,0,0],ro
 function f4Deal(s,R){let d;
   /* a hand with no picture card (1, ⊘, +2, ⇄) is redealt, as in the card game */
   do{d=f4Deck(R)}while([0,1,2,3].some(i=>!d.slice(i*13,i*13+13).some(c=>f4R(c)>=11)));
-  s.hands=[0,1,2,3].map(i=>f4Sort(d.slice(i*13,i*13+13)));s.bids=[null,null,null,null];s.won=[0,0,0,0];s.trick=[];s.played=[];s.last=null;s.res=null;s.tw=-1;
+  s.hands=[0,1,2,3].map(i=>f4Sort(d.slice(i*13,i*13+13)));s.bids=[null,null,null,null];s.won=[0,0,0,0];s.trick=[];s.played=[];s.hist=[];s.last=null;s.res=null;s.tw=-1;
   s.turn=(s.dealer+1)%4;s.lead=s.turn;s.ph='bid';s.k++}
 function f4Legal(s,seat){const h=s.hands[seat];if(!s.trick.length)return h.slice();const lc=f4C(s.trick[0].c),f=h.filter(c=>f4C(c)===lc);return f.length?f:h.slice()}
 function f4Best(tr){let b=tr[0];for(const x of tr.slice(1)){const bc=f4C(b.c),xc=f4C(x.c);if(xc===bc?f4R(x.c)>f4R(b.c):xc===F4.TR)b=x}return b}
@@ -3188,7 +3201,7 @@ function f4Apply(s,seat,m){
     if(s.trick.length===4){const w=f4Best(s.trick).s;s.won[w]++;s.tw=w;s.ph='trick';s.turn=-1}else s.turn=(seat+1)%4;
     s.k++;return true}
   return false}
-function f4Next(s){s.last={t:s.trick,w:s.tw};s.trick=[];
+function f4Next(s){s.last={t:s.trick,w:s.tw};s.hist=(s.hist||[]).concat([s.trick]);s.trick=[];
   if(s.hands[0].length){s.ph='play';s.turn=s.tw;s.lead=s.tw}else f4Score(s);s.k++}
 function f4Score(s){
   s.res=[0,1,2,3].map(i=>{const b=s.bids[i],ok=s.won[i]>=b;return{b,w:s.won[i],ok,v:ok?f4Val(b,s.sc[i]):-b}});
@@ -3197,35 +3210,133 @@ function f4Score(s){
   const best=[0,1].map(tm=>Math.max(...[tm,tm+2].filter(i=>s.sc[i]>=s.target&&s.sc[(i+2)%4]>0).map(i=>s.sc[i]),-1e9));
   if(best[0]>-1e9||best[1]>-1e9){if(best[0]>best[1])s.win=0;else if(best[1]>best[0])s.win=1}}
 
-/* ----- computer players ----- */
-function f4Est(h){let e=0;const by={};h.forEach(c=>(by[f4C(c)]=by[f4C(c)]||[]).push(f4R(c)));const tr=by[F4.TR]||[];
-  tr.forEach(r=>{e+=r===14?1:r===13?.85:r===12?.6:r===11?.4:0});e+=Math.max(0,tr.length-3)*.75;
-  F4.COL.filter(c=>c!==F4.TR).forEach(c=>{const a=by[c]||[],n=a.length;
-    if(a.includes(14))e+=n<=5?.9:.6;if(a.includes(13)&&n>=2)e+=n<=4?.65:.35;if(a.includes(12)&&n>=3&&n<=4)e+=.3;
-    if(tr.length>=3){if(n===0)e+=.9;else if(n===1&&!a.includes(14))e+=.5;else if(n===2)e+=.2}});
-  return e}
-function f4BotBid(s,seat){let b=Math.round(f4Est(s.hands[seat])-.15);
+/* ----- computer players: they count every card, read voids from who could not follow, know what
+   each player still needs (their bid minus tricks taken) and play for their own bid, for their partner
+   and against opponents who still need tricks ----- */
+function f4Know(s,seat){
+  const seen=new Set([...s.played,...s.hands[seat]]),voids=[{},{},{},{}];
+  [...(s.hist||[]),s.trick].forEach(tr=>{if(!tr||!tr.length)return;const lc=f4C(tr[0].c);tr.slice(1).forEach(x=>{if(f4C(x.c)!==lc)voids[x.s][lc]=1})});
+  const unseen=col=>{const a=[];for(let r=2;r<=14;r++)if(!seen.has(col+r))a.push(r);return a};
+  return{seen,voids,unseen}}
+const f4Need=(s,i)=>s.bids[i]==null?0:s.bids[i]-s.won[i];
+/* can player i still hold a card of colour col? (not void, and unseen cards of it remain) */
+const f4May=(K,i,col)=>!K.voids[i][col]&&K.unseen(col).length>0;
+/* expected tricks from the hand: a linear model fitted on thousands of computer-played deals
+   (trump length and honours, side aces and kings, short colours that can be ruffed) */
+const F4W=[-0.391,0.401,0.505,-0.21,0.979,0.868,0.556,0.352,0.186,0.919,0.599,0.666,0.247,0.309,0.179,0.068,-0.005];
+function f4Feats(h){const by={};F4.COL.forEach(c=>by[c]=[]);h.forEach(c=>by[f4C(c)].push(f4R(c)));const tr=by[F4.TR],n=tr.length,f=[1];
+  f.push(n,Math.max(0,n-4),Math.max(0,n-6));[14,13,12,11,10].forEach(r=>f.push(tr.includes(r)?1:0));
+  let sa=0,sk=0,skA=0,sq=0,v=0,s1=0,s2=0,lng=0;
+  F4.COL.filter(c=>c!==F4.TR).forEach(c=>{const a=by[c],k=a.length;if(a.includes(14))sa+=k<=4?1:.6;if(a.includes(13)&&k>=2)(a.includes(14)?skA++:sk++);if(a.includes(12)&&k>=3)sq++;
+    if(k===0)v++;if(k===1)s1++;if(k===2)s2++;lng+=Math.max(0,k-4)});
+  f.push(sa,sk,skA,sq,v*Math.min(n,3),s1*Math.min(n,3),s2*Math.min(n,3),lng);return f}
+const f4Est=h=>f4Feats(h).reduce((a,x,i)=>a+x*F4W[i],0);
+const f4Pge=(mu,b)=>{const z=(b-.5-mu)/F4.SIG;const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?p:1-p};
+function f4BotBid(s,seat){const mu=f4Est(s.hands[seat]),sc=s.sc[seat],mn=f4MinBid(sc);
+  /* pick the bid with the best expected score: made = its value, missed = minus the bid */
+  let best=mn,bv=-1e9;for(let b=mn;b<=13;b++){const p=f4Pge(mu,b),ev=p*f4Val(b,sc)-(1-p)*b;if(ev>bv){bv=ev;best=b}}
   const others=s.bids.filter((x,i)=>i!==seat&&x!=null);
-  if(others.length===3){const need=f4MinTot(s)-others.reduce((a,x)=>a+x,0);if(need>b&&need<=b+1)b=need}   // last to bid: avoid a void deal when close
-  return clamp(b,f4MinBid(s.sc[seat]),13)}
-function f4BotPlay(s,seat){const L=f4Legal(s,seat),tr=s.trick,need=s.bids[seat]-s.won[seat];
-  const low=a=>a.slice().sort((x,y)=>(f4C(x)===F4.TR)-(f4C(y)===F4.TR)||f4R(x)-f4R(y))[0];
-  const high=a=>a.slice().sort((x,y)=>f4R(y)-f4R(x))[0];
-  const seen=new Set([...s.played,...s.hands[seat]]);
-  const top=c=>{for(let r=14;r>f4R(c);r--)if(!seen.has(f4C(c)+r))return false;return true};   // no unseen card of its colour beats it
+  if(others.length===3){const need=f4MinTot(s)-others.reduce((a,x)=>a+x,0);if(need>best&&need<=13&&f4Pge(mu,need)>.3)best=need}   // last to bid: rescue the deal when there is a fair chance
+  return clamp(best,mn,13)}
+function f4Heur(s,seat){
+  const L=f4Legal(s,seat),tr=s.trick,K=f4Know(s,seat),pa=(seat+2)%4,opp=[(seat+1)%4,(seat+3)%4];
+  const need=f4Need(s,seat),pNeed=f4Need(s,pa),cardsLeft=s.hands[seat].length;
+  const isT=c=>f4C(c)===F4.TR;
+  const lowest=a=>a.slice().sort((x,y)=>isT(x)-isT(y)||f4R(x)-f4R(y))[0];
+  const highest=a=>a.slice().sort((x,y)=>f4R(y)-f4R(x))[0];
+  /* players still to play after me in this trick */
+  const after=[];for(let k=1;k<4-tr.length;k++)after.push((seat+k)%4);
+  const leadCol=tr.length?f4C(tr[0].c):null;
+  /* will card c (if played now and currently winning) stay the winner against the players in who? */
+  const holds=(c,who)=>{const lead=leadCol||f4C(c),col=f4C(c),higher=K.unseen(col).filter(r=>r>f4R(c)).length;
+    const few=K.unseen(lead).length<=2;   // few cards of the colour left: someone is probably out of it
+    return who.every(i=>{if(i===pa)return true;
+      const canFollow=f4May(K,i,lead),mayTrump=f4May(K,i,F4.TR);
+      if(col===lead){if(lead===F4.TR)return higher===0;
+        if(canFollow&&higher>0)return false;
+        return !((!canFollow||few)&&mayTrump)}
+      if(canFollow&&!few)return true;                         // a trump on another colour: they must follow if they can
+      return higher===0||!mayTrump})};
+  /* a discard: never a winner if avoidable, never a trump, from the colour that matters least */
+  const discard=a=>{const nt=a.filter(c=>!isT(c));if(!nt.length)return lowest(a);
+    const cnt={};s.hands[seat].forEach(c=>cnt[f4C(c)]=(cnt[f4C(c)]||0)+1);
+    const myTr=cnt[F4.TR]||0;
+    return nt.slice().sort((x,y)=>{const sx=myTr&&cnt[f4C(x)]<=2?-3:0,sy=myTr&&cnt[f4C(y)]<=2?-3:0;   // empty a short colour to ruff later
+      return (f4R(x)+sx)-(f4R(y)+sy)})[0]};
   if(!tr.length){
-    const tops=L.filter(c=>f4C(c)!==F4.TR&&top(c));if(tops.length)return high(tops);
-    const trs=L.filter(c=>f4C(c)===F4.TR);if(trs.length>=4){const t1=trs.filter(top);if(t1.length)return high(t1)}
-    const nt=L.filter(c=>f4C(c)!==F4.TR);
-    if(nt.length){const cnt={};nt.forEach(c=>cnt[f4C(c)]=(cnt[f4C(c)]||0)+1);const col=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];return low(nt.filter(c=>f4C(c)===col))}
-    return low(L)}
-  const cur=f4Best(tr),last=tr.length===3;
+    /* leading */
+    const wants=need>0||pNeed>0;
+    const sure=L.filter(c=>holds(c,opp.concat(pa)));
+    const sideSure=sure.filter(c=>!isT(c));
+    if(need>0&&sideSure.length)return highest(sideSure);
+    const myTr=L.filter(isT);
+    /* draw the opponents' trumps when I have trump control, so my side winners survive */
+    const oppMayTrump=opp.some(i=>f4May(K,i,F4.TR));
+    if(need>0&&myTr.length&&oppMayTrump&&myTr.length*2>=K.unseen(F4.TR).length){const top=myTr.filter(c=>holds(c,opp.concat(pa)));if(top.length)return highest(top)}
+    if(need>0&&sure.length)return highest(sure);
+    /* partner needs tricks: lead a colour he can trump (he is void, the opponents are not) or one he is strong in */
+    if(pNeed>0){const ruff=L.filter(c=>!isT(c)&&K.voids[pa][f4C(c)]&&!K.voids[pa][F4.TR]&&opp.every(i=>f4May(K,i,f4C(c))));if(ruff.length)return lowest(ruff)}
+    /* avoid colours an opponent will trump; lead low from a long colour, or a singleton to ruff later */
+    const safe=L.filter(c=>!isT(c)&&!opp.some(i=>K.voids[i][f4C(c)]&&f4May(K,i,F4.TR)));
+    const pool=safe.length?safe:L.filter(c=>!isT(c)).length?L.filter(c=>!isT(c)):L;
+    if(need>0&&myTr.length>=2){const cnt={};s.hands[seat].forEach(c=>cnt[f4C(c)]=(cnt[f4C(c)]||0)+1);const single=pool.filter(c=>!isT(c)&&cnt[f4C(c)]===1&&f4R(c)<13);if(single.length)return single[0]}
+    if(!wants)return lowest(pool);
+    const cnt={};pool.forEach(c=>cnt[f4C(c)]=(cnt[f4C(c)]||0)+1);const col=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+    return lowest(pool.filter(c=>f4C(c)===col))}
+  /* following */
+  const cur=f4Best(tr),last=!after.length;
   const beats=L.filter(c=>f4Best([...tr,{s:seat,c}]).s===seat);
-  if(cur.s===(seat+2)%4&&(last||top(cur.c)))return low(L);                 // partner already has it
-  if(beats.length){if(last)return low(beats);
-    const sure=beats.filter(c=>f4C(c)===F4.TR||top(c));if(sure.length)return low(sure);
-    return need>0?high(beats):low(L)}
-  return low(L)}
+  const sureBeats=beats.filter(c=>holds(c,after));
+  const winnerNeed=f4Need(s,cur.s);
+  if(cur.s===pa){
+    const pHolds=holds(cur.c,after);
+    /* partner is winning: leave it to him if he needs it or it is safe; take it over only if I need it and he does not */
+    if(need>0&&pNeed<=0&&sureBeats.length)return lowest(sureBeats);
+    if(pHolds||last)return discard(L);
+    /* partner may be beaten by the player after me: cover with a sure winner if one of us needs the trick */
+    if((need>0||pNeed>0)&&sureBeats.length)return lowest(sureBeats);
+    return discard(L)}
+  /* an opponent is winning */
+  if(beats.length){
+    if(last)return lowest(beats);
+    if(sureBeats.length)return lowest(sureBeats);
+    /* no sure winner: try if this trick matters (I need it, or the opponent still needs tricks) and cards are running out */
+    if(need>0||winnerNeed>0){const pAfter=after.includes(pa);
+      if(pAfter&&!holds(cur.c,[pa])&&need<=0)return discard(L);   // partner still to play and can beat it
+      if(need>=cardsLeft-1||winnerNeed>0)return highest(beats);
+      return beats.filter(isT).length&&!isT(cur.c)?lowest(beats.filter(isT)):highest(beats)}
+    return discard(L)}
+  return discard(L)}
+
+/* a real player imagines where the unseen cards can be: deal them out many times (never giving a colour
+   to a player known to be out of it), play each candidate card to the end of the hand with the same
+   careful play, and keep the card that scores best for the team across all those deals */
+function f4Sample(s,seat,K,R){
+  const pool=[];F4.COL.forEach(c=>{for(let r=2;r<=14;r++){const k=c+r;if(!K.seen.has(k))pool.push(k)}});
+  const others=[0,1,2,3].filter(i=>i!==seat),cap={};others.forEach(i=>cap[i]=s.hands[i].length);
+  for(let tries=0;tries<20;tries++){const hands={};others.forEach(i=>hands[i]=[]);const left={...cap};let ok=true;
+    const cards=pool.slice().sort(()=>R()-.5).sort((a,b)=>others.filter(i=>!K.voids[i][f4C(a)]).length-others.filter(i=>!K.voids[i][f4C(b)]).length);
+    for(const c of cards){const el=others.filter(i=>left[i]>0&&!K.voids[i][f4C(c)]);if(!el.length){ok=false;break}
+      const w=el.reduce((a,i)=>a+left[i],0);let x=R()*w,pick=el[0];for(const i of el){x-=left[i];if(x<0){pick=i;break}}
+      hands[pick].push(c);left[pick]--}
+    if(ok)return hands}
+  return null}
+const f4Clone=w=>({...w,hands:w.hands.map(h=>h.slice()),bids:w.bids.slice(),won:w.won.slice(),trick:w.trick.slice(),played:w.played.slice(),hist:(w.hist||[]).slice(),sc:w.sc.slice()});
+function f4Util(w,seat){let u=0;for(let i=0;i<4;i++){const b=w.bids[i],v=w.won[i]>=b?f4Val(b,w.sc[i]):-b;u+=(i%2===seat%2?1:-1)*v}return u}
+function f4BotPlay(s,seat){
+  const L=f4Legal(s,seat),base=f4Heur(s,seat);
+  if(L.length===1||s.hands[seat].length<=1)return base;
+  const K=f4Know(s,seat),R=Math.random,tot={};L.forEach(c=>tot[c]=0);
+  const t0=Date.now();let n=0;
+  while(n<F4.MCN&&(n<4||Date.now()-t0<F4.MCT)){const deal=f4Sample(s,seat,K,R);if(!deal)break;
+    for(const c of L){const w=f4Clone(s);Object.keys(deal).forEach(i=>w.hands[i]=deal[i].slice());
+      if(!f4Apply(w,seat,{t:'play',c}))continue;
+      let g=0;while(g++<60){if(w.ph==='trick'){if(!w.hands.some(h=>h.length))break;f4Next(w);continue}
+        if(w.ph!=='play')break;const p=w.turn;f4Apply(w,p,{t:'play',c:f4Heur(w,p)})}
+      tot[c]+=f4Util(w,seat)}
+    n++}
+  if(!n)return base;
+  let best=base;L.forEach(c=>{if(tot[c]>tot[best]+1e-9)best=c});return best}
 
 /* the game loop, shared by solo play (this phone) and live rooms (the host's phone) */
 async function f4Run(o){const s=o.s;
@@ -3296,11 +3407,11 @@ async function gC400(){
   M.players=[me,others[0]||cpu(1),others[1]||cpu(2),others[2]||cpu(3)];M.players.forEach((p,i)=>p.col=PCOL[i]);M.solo=false;
   const s=f4New(d.target,Math.floor(Math.random()*4));s.seats=M.players.map((p,i)=>({nm:p.name,av:p.avatar,bot:i>0}));
   gameShell();['#pbar','#gfoot','#gstatus'].forEach(x=>{const e=$(x);if(e)e.style.display='none'});const board=$('#gboard');
-  let mine=null,goOn=null;F4V.k=-1;F4V.sent=-1;
-  const act=m=>{if(m.t==='next'){if(goOn)goOn();return}if(mine){const r=mine;mine=null;r(m)}};
+  let mine=null,goOn=null,queued=null;F4V.k=-1;F4V.sent=-1;
+  const act=m=>{if(m.t==='next'){if(goOn)goOn();return}if(mine){const r=mine;mine=null;r(m)}else queued=m};
   const show=()=>{if(alive(id))f4View(board,s,0,act)};
   await f4Run({s,R:Math.random,ok:()=>alive(id),show,
-    ask:seat=>seat===0?new Promise(res=>{mine=res}):sleep(F4.BOT).then(()=>s.ph==='bid'?{t:'bid',n:f4BotBid(s,seat)}:{t:'play',c:f4BotPlay(s,seat)}),
+    ask:seat=>seat===0?(queued?Promise.resolve((m=>(queued=null,m))(queued)):new Promise(res=>{mine=res})):sleep(F4.BOT).then(()=>s.ph==='bid'?{t:'bid',n:f4BotBid(s,seat)}:{t:'play',c:f4BotPlay(s,seat)}),
     wait:x=>x==='sum'?new Promise(res=>{goOn=res;setTimeout(res,s.win>=0?3000:25000)}):sleep(x)});
   if(!alive(id))return;
   if(s.win===0&&typeof confetti==='function')confetti();
@@ -3344,7 +3455,7 @@ async function gC400Live(){
    wr4 wild reverse +4, w6, w10, wcr colour roulette (0 passes all hands on, 7 swaps with a player,
    draw cards stack, 25 cards = out); Flip has d1, f flip, w2 on the light side and d5, se, wdc
    (draw until the chosen colour) on the dark side. */
-const UN={BOT:750,TURN:30,MAXH:25,START:7};
+const UN={BOT:1000,TURN:30,MAXH:25,START:7};
 const UHEX={r:'#E5393B',y:'#F2C200',g:'#2EA44F',b:'#2F6FE0',p:'#E0428F',t:'#11A8A0',o:'#F57C1F',v:'#7B3FE4'};
 const UCOLS={L:['r','y','g','b'],D:['p','t','o','v']};
 const UDRAW={d1:1,d2:2,d4:4,d5:5,w2:2,w4:4,wr4:4,w6:6,w10:10};
@@ -3457,7 +3568,7 @@ function uBot(s,seat){
 async function uRun(o){const s=o.s;o.show();
   while(o.ok()&&s.ph!=='over'){const seat=s.turn,m=await o.ask(seat);if(!o.ok())return;
     if(!uApply(s,seat,m,o.R)&&!uApply(s,seat,uBot(s,seat),o.R)){if(!uApply(s,seat,{t:'draw'},o.R))uApply(s,seat,{t:'pass'},o.R)}
-    o.show();await o.wait(s.ev&&(s.ev.hit||s.ev.rot||s.ev.swap!=null||s.ev.out!=null)?900:250)}}
+    o.show();await o.wait(s.ev&&(s.ev.hit||s.ev.rot||s.ev.swap!=null||s.ev.out!=null||s.ev.pen)?1300:350)}}
 
 /* ----- table view ----- */
 const uFaceTxt=v=>({s:'⊘',r:'⇄',d1:'+1',d2:'+2',d4:'+4',d5:'+5',w:'',w2:'+2',w4:'+4',wr4:'+4',w6:'+6',w10:'+10',f:'⟲',se:'⊘⊘',da:'✖',wcr:'?',wdc:'?'}[v]??v);
@@ -3479,17 +3590,17 @@ function uEvText(s,me){const e=s.ev;if(!e)return'';const n=i=>uName(s,i,me),bits
   if(e.swap!=null)bits.push(e.seat===me?t('un_swapY',n(e.swap)):e.swap===me?t('un_swapMe',n(e.seat)):t('un_swap',n(e.seat),n(e.swap)));
   if(e.out!=null)bits.push(T('un_out',e.out));
   return bits.join(' · ')}
-function uView(v,s,me,act){
+function uView(v,s,me,act,preview){
   const view=me<0?0:me,others=[];for(let j=1;j<s.n;j++)others.push((view+j)%s.n);
   const pos=s.n===2?['t']:s.n===3?['r','l']:['r','t','l'];
   const fresh=UV.k!==s.k;if(fresh){UV.k=s.k;UV.sel=-1;UV.pick=null}
-  const myTurn=me>=0&&s.turn===me&&UV.sent!==s.k&&s.ph!=='over'&&!s.out[me];
-  const seat=(i,p)=>{const c=s.hands[i].length;return`<div class="f4s f4-${p} ${s.turn===i&&s.ph!=='over'?'on':''} ${s.out[i]?'un-out':''}"><span class="f4av">${esc((s.seats[i]||{}).av||'🙂')}</span><div><b dir="auto">${uName(s,i,me)}</b><span class="tnum" dir="ltr">${s.out[i]?'✖':'🃏'+c}${c===1&&!s.out[i]?' <em class="un-uno">UNO</em>':''}</span></div></div>`};
+  const myTurn=!preview&&me>=0&&s.turn===me&&UV.sent!==s.k&&s.ph!=='over'&&!s.out[me];
+  const seat=(i,p)=>{const c=s.hands[i].length,on=s.turn===i&&s.ph!=='over';return`<div class="f4s f4-${p} ${on?'on un-on':''} ${s.out[i]?'un-out':''}">${on?`<span class="un-turn">${i===me?t('un_you'):'⏳'}</span>`:''}<span class="f4av">${esc((s.seats[i]||{}).av||'🙂')}</span><div><b dir="auto">${uName(s,i,me)}</b><span class="tnum" dir="ltr">${s.out[i]?'✖':'🃏'+c}${c===1&&!s.out[i]?' <em class="un-uno">UNO</em>':''}</span></div></div>`};
   const top=uTop(s),side=s.side;
   const colDot=s.col?`<span class="un-col" style="background:${UHEX[s.col]}"></span>`:`<span class="un-col any"></span>`;
   const canDraw=myTurn&&s.ph==='play';
   const mid=`<div class="un-mid"><button class="un-pile ${canDraw?'ok':''} ${side==='D'?'dk':''}" id="un-draw" ${canDraw?'':'disabled'} aria-label="${t('un_draw')}"><span class="tnum">${s.deck.length}</span></button>
-    <div class="un-top">${uCard(top,'big'+(side==='D'?' dkw':''))}</div>
+    <div class="un-top" ${s.ev&&s.ev.t==='play'?`data-by="${esc(uName(s,s.ev.seat,me))}"`:''}><span class="un-pop" ${fresh?'':'style="animation:none"'}>${uCard(top,'big'+(side==='D'?' dkw':''))}</span></div>
     <div class="un-meta">${colDot}<span class="un-dir">${s.dir>0?'↻':'↺'}</span>${s.pend>0?`<span class="un-pend">+${s.pend}</span>`:''}${s.v==='flip'?`<span class="un-side">${side==='L'?t('un_light'):t('un_dark')}</span>`:''}</div></div>`;
   let msg='';
   if(s.ph==='over')msg=s.win===me?t('un_youWin'):t('un_wins',uName(s,s.win,me));
@@ -3517,7 +3628,7 @@ function uView(v,s,me,act){
     <div class="f4-info" dir="${L()?'ltr':'rtl'}"><span>${t('g_'+(s.v==='mercy'?'unom':s.v==='flip'?'unof':'uno'))}</span><span class="tnum">${t('un_players',s.n)}</span></div>
     <div class="f4-twbar" dir="${L()?'ltr':'rtl'}">${ev?`<span class="f4-tw un-ev">${ev}</span>`:''}</div>
     <div class="f4-table un-table">${others.map((i,j)=>seat(i,pos[j])).join('')}${me>=0?seat(me,'b'):''}${mid}</div>
-    <p class="f4-msg" dir="${L()?'ltr':'rtl'}">${msg}</p>
+    <p class="f4-msg un-msg ${myTurn?'mine':''}" dir="${L()?'ltr':'rtl'}">${msg}</p>
     <div dir="${L()?'ltr':'rtl'}">${panel}</div>
     ${me>=0?`<div class="f4-hands un-hands">${rows.map(r=>`<div class="f4-hand" style="--cw:${cw}px;--ov:${ovOf(r.length)}px">${r.map(c=>uCard(uF(s,c),(legal.includes(c)?'ok':myTurn?'dim':'')+(UV.sel===c?' sel':'')+(s.drawn===c&&s.ph==='drawn'?' drawn':''),`data-uc="${c}"`)).join('')}</div>`).join('')}</div>`:''}
     ${s.v==='flip'&&me>=0&&s.ph!=='over'?`<p class="small muted un-backs" dir="${L()?'ltr':'rtl'}">${t('un_backs')} ${others.filter(i=>!s.out[i]).map(i=>`<span>${esc((s.seats[i]||{}).av||'')} ${s.hands[i].slice(0,12).map(id=>{const b=uBack(s,id);return`<i style="background:${b.c==='w'?'#999':UHEX[b.c]}"></i>`}).join('')}</span>`).join(' ')}</p>`:''}
@@ -3525,7 +3636,7 @@ function uView(v,s,me,act){
   if(fresh){if(myTurn)sfx('turn');else if(s.ev&&s.ev.hit&&s.ev.hit.seat===me)sfx('bad');else if(s.ev&&s.ev.t==='play')sfx('tap')}
   if(!act||!myTurn)return;
   const send=m=>{UV.sent=s.k;const u=UV.uno;UV.uno=false;if(m.t==='play')m.uno=u;act(m);
-    const n=JSON.parse(JSON.stringify(s));if(uApply(n,me,m,Math.random)){UV.k=n.k;UV.sent=n.k;uView(v,n,me,null)}};
+    const n=JSON.parse(JSON.stringify(s));if(uApply(n,me,m,Math.random)){UV.k=n.k;UV.sel=-1;UV.pick=null;uView(v,n,me,null,true)}};
   const playSel=extra=>{const id=UV.pick?UV.pick.id:UV.sel;UV.pick=null;sfx('tap');send({t:'play',id,...extra})};
   $$('[data-uc]',v).forEach(e=>e.onclick=()=>{const id=+e.dataset.uc;if(!legal.includes(id))return;
     if(UV.sel===id){const f=uF(s,id);
@@ -3551,11 +3662,16 @@ async function gUno(gid){
   M.players=[me];for(let i=1;i<(d.n||4);i++)M.players.push(others[i-1]||cpu(i));M.players.forEach((p,i)=>p.col=PCOL[i]);M.solo=false;
   const seed=Math.floor(Math.random()*2**31),s=uNew(UVAR[gid],M.players.map((p,i)=>({nm:p.name,av:p.avatar,bot:i>0})),seed,Math.random);
   gameShell();['#pbar','#gfoot','#gstatus'].forEach(x=>{const e=$(x);if(e)e.style.display='none'});const board=$('#gboard');
-  let mine=null;UV.k=-1;UV.sent=-1;UV.uno=false;
-  const act=m=>{if(mine){const r=mine;mine=null;r(m)}};
+  /* a tap can land while the table is still showing the last move (the short pause between moves):
+     keep it and use it as soon as it is this player's turn, and never let a bad tap lock the screen */
+  let mine=null,queued=null;UV.k=-1;UV.sent=-1;UV.uno=false;
+  const act=m=>{if(mine){const r=mine;mine=null;r(m)}else queued=m};
   const show=()=>{if(alive(id))uView(board,s,0,act)};
+  const next=()=>{if(queued){const m=queued;queued=null;return Promise.resolve(m)}return new Promise(res=>{mine=res})};
+  const valid=m=>uApply(JSON.parse(JSON.stringify(s)),0,m,Math.random);
   await uRun({s,R:Math.random,ok:()=>alive(id),show,
-    ask:seat=>seat===0?new Promise(res=>{mine=res}):sleep(UN.BOT).then(()=>uBot(s,seat)),wait:x=>sleep(x)});
+    ask:async seat=>{if(seat!==0){await sleep(UN.BOT);return uBot(s,seat)}
+      for(;;){const m=await next();if(!alive(id)||valid(m))return m;UV.sent=-1;show()}},wait:x=>sleep(x)});
   if(!alive(id))return;
   await sleep(1600);if(!alive(id))return;
   if(s.win===0&&typeof confetti==='function')confetti();
