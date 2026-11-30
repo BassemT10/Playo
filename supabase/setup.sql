@@ -406,3 +406,53 @@ begin
 end $$;
 revoke execute on function public.admin_stats() from public, anon;
 grant execute on function public.admin_stats() to authenticated;
+
+
+------------------------------------------------------------------ category pictures, player contacts, shared player games (2026-11-30)
+alter table public.categories add column if not exists img text not null default '';
+
+create table if not exists public.player_contacts (
+  pid text primary key, user_id uuid references auth.users(id) on delete set null,
+  name text not null default '', email text not null default '', phone text not null default '', country text not null default '',
+  created_at timestamptz not null default now(), updated_at timestamptz not null default now());
+alter table public.player_contacts enable row level security;
+drop policy if exists "owner reads contacts" on public.player_contacts;
+create policy "owner reads contacts" on public.player_contacts for select to authenticated using (public.is_admin());
+create or replace function public.save_contact(p_pid text, p_name text, p_email text, p_phone text, p_country text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if length(coalesce(p_pid,'')) < 6 or length(p_pid) > 64 then return; end if;
+  insert into public.player_contacts(pid, user_id, name, email, phone, country)
+  values (p_pid, auth.uid(), left(coalesce(p_name,''),40), left(lower(coalesce(p_email,'')),120), left(coalesce(p_phone,''),24), left(coalesce(p_country,''),2))
+  on conflict (pid) do update set user_id = coalesce(auth.uid(), player_contacts.user_id), name = excluded.name,
+    email = excluded.email, phone = excluded.phone, country = excluded.country, updated_at = now();
+end $$;
+grant execute on function public.save_contact(text,text,text,text,text) to anon, authenticated;
+
+alter table public.user_sets add column if not exists vis text not null default 'me' check (vis in ('me','public','code'));
+alter table public.user_sets add column if not exists code text;
+alter table public.user_sets add column if not exists owner_name text not null default '';
+alter table public.user_sets add column if not exists plays integer not null default 0;
+create unique index if not exists user_sets_code_key on public.user_sets(code) where code is not null;
+drop policy if exists "everyone reads public sets" on public.user_sets;
+create policy "everyone reads public sets" on public.user_sets for select using (vis = 'public');
+create or replace function public.get_set(p_code text) returns table(id text, name text, kind text, questions jsonb, owner_name text, vis text, code text)
+language sql security definer set search_path = public stable as $$
+  select s.id, s.name, s.kind, s.questions, s.owner_name, s.vis, s.code from public.user_sets s
+   where s.code = upper(trim(p_code)) and s.vis in ('public','code') limit 1; $$;
+grant execute on function public.get_set(text) to anon, authenticated;
+create or replace function public.set_played(p_id text) returns void language sql security definer set search_path = public as $$
+  update public.user_sets set plays = plays + 1 where id = p_id and vis in ('public','code'); $$;
+grant execute on function public.set_played(text) to anon, authenticated;
+create or replace function public.user_sets_limit() returns trigger language plpgsql security definer set search_path = public as $$
+declare t text; n int; lim int;
+begin
+  if public.is_admin() then return new; end if;
+  select case when premium_until > now() then coalesce(nullif(tier,''),'premium') else 'free' end into t from public.profiles where id = new.owner;
+  lim := case coalesce(t,'free') when 'premium' then 1000000 when 'plus' then 20 else 5 end;
+  select count(*) into n from public.user_sets where owner = new.owner;
+  if n >= lim then raise exception 'set_limit:%', lim; end if;
+  return new;
+end $$;
+drop trigger if exists user_sets_limit on public.user_sets;
+create trigger user_sets_limit before insert on public.user_sets for each row execute function public.user_sets_limit();
