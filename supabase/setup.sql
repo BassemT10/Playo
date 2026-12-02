@@ -456,3 +456,16 @@ begin
 end $$;
 drop trigger if exists user_sets_limit on public.user_sets;
 create trigger user_sets_limit before insert on public.user_sets for each row execute function public.user_sets_limit();
+
+-- questions each account has already played (no repeats across devices)
+create table if not exists public.user_seen(
+  user_id uuid not null references auth.users(id) on delete cascade,
+  qid text not null,
+  seen_at timestamptz not null default now(),
+  primary key(user_id,qid));
+alter table public.user_seen enable row level security;
+drop policy if exists "own seen read" on public.user_seen;
+drop policy if exists "own seen add" on public.user_seen;
+create policy "own seen read" on public.user_seen for select using (auth.uid()=user_id);
+create policy "own seen add" on public.user_seen for insert with check (auth.uid()=user_id);
+grant select,insert on public.user_seen to authenticated;

@@ -1086,7 +1086,7 @@ r_rx_green:[["الشاشة حمراء: انتظر.", "عندما تصبح خضر
 r_rx_target:[["يظهر الهدف المطلوب في الأعلى، ثم تمر صور متتالية.", "اضغط لحظة ظهور الهدف. الأسرع يأخذ النقطة.", "الضغط على صورة أخرى يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["The target is shown at the top, then pictures flash by.", "Tap the moment the target appears. The fastest takes the point.", "Tapping any other picture counts as a miss.", "3 stages, each faster."]],
 r_rx_color:[["تمر كلمات ألوان بألوان مختلفة.", "اضغط فقط عندما يطابق لون الكلمة معناها (كلمة «أحمر» باللون الأحمر).", "الأسرع يأخذ النقطة، والضغط الخاطئ يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["Colour words flash by in different colours.", "Tap only when the colour matches the word (“Red” written in red).", "The fastest takes the point; a wrong tap counts as a miss.", "3 stages, each faster."]],
 r_rx_pair:[["تمر صورتان جنباً إلى جنب.", "اضغط عندما تتطابق الصورتان. الأسرع يأخذ النقطة.", "الضغط قبل التطابق يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["Two pictures flash side by side.", "Tap when both pictures match. The fastest takes the point.", "Tapping before they match counts as a miss.", "3 stages, each faster."]],
-pc_q:['ما هذا؟','What is this?'],pc_full:['صورة كاملة','Full picture'],pc_reveal:['تتضح تدريجياً','Slow reveal'],pc_type:['اكتب الجواب…','Type the answer…'],pc_send:['إرسال','Send'],pc_wrong:['خطأ، حاول مرة أخرى','Wrong, try again'],
+pc_q:['ما هذا؟','What is this?'],pc_full:['صورة كاملة','Full picture'],pc_reveal:['تتضح تدريجياً','Slow reveal'],pc_type:['اكتب الجواب…','Type the answer…'],pc_send:['إرسال','Send'],pc_wrong:['خطأ، حاول مرة أخرى','Wrong, try again'],pk_deck:['انتهت صور الجولة — يفوز صاحب أكثر وقت متبقٍ','The round\'s pictures ran out — most time left wins'],qOut:['انتهت أسئلة هذا القسم: %s','No new questions left in: %s'],catDone:['انتهت','done'],qOutAll:['انتهت أسئلة هذا القسم لحسابك. اختر قسماً آخر.','You\'ve played every question in this section. Pick another one.'],qFew:['بقي %s سؤالاً جديداً فقط في هذا القسم','Only %s new questions left in this section'],
 pc_was:['الجواب: {0}','Answer: {0}'],pc_first:['الأسرع: {0}','Fastest: {0}'],pc_youFirst:['أنت الأسرع! +1','You were first! +1'],pc_none:['لم يعرفها أحد','Nobody got it'],pc_sent:['صحيح! بانتظار النتيجة…','Correct! Waiting…'],pc_sec:['ثانية','s'],
 rx_stage:['المرحلة {0} من {1}','Stage {0} of {1}'],rx_faster:['أسرع من قبل!','Faster now!'],rx_early:['مبكر!','Too early!'],rx_miss:['فاتك','Missed'],rx_youFirst:['أنت الأسرع! +1','You were fastest! +1'],rx_nobody:['لم يضغط أحد في الوقت الصحيح','Nobody tapped in time'],rx_avg:['متوسط سرعتك {0} ملي ثانية','Average {0} ms'],ms:['م.ث','ms'],
 rxg_goal:['اضغط عندما تصبح خضراء','Tap when it turns green'],rxg_wait:['انتظر…','Wait…'],rxg_now:['اضغط!','TAP!'],rxt_goal:['اضغط عند ظهور {0}','Tap when {0} appears'],rxc_goal:['اضغط عندما يطابق اللون الكلمة','Tap when the colour matches the word'],rxp_goal:['اضغط عندما تتطابق الصورتان','Tap when both pictures match'],
@@ -1743,23 +1743,45 @@ const playCats=kind=>[...new Set(BANK[kind].filter(q=>usableQ(kind,q)).map(q=>q.
 const bankRaw=id=>BANK.quiz.find(q=>q.id===id)||BANK.deceit.find(q=>q.id===id);
 const bankById=id=>qL(bankRaw(id));
 const usableQ=(kind,q)=>kind==='quiz'?q.q&&(q.qt==='type'?!!q.a[0]:q.qt==='order'?q.a.length>=3:q.a.length+((q.ax||[]).length)>=2):q.q&&q.a&&q.f.length>=1;
+/* questions an account has already played: never shown again. Kept per account on the device and in the
+   user_seen table so the same account sees no repeats on any device. */
+const SEEN={ids:null,key:'',pend:new Set(),t:0};
+const seenKey=()=>'seenq_'+((ACC.user&&ACC.user.id)||'guest');
+function seenSet(){const k=seenKey();if(SEEN.key!==k){SEEN.key=k;
+  const old=SEEN.ids&&k!=='seenq_guest'?[...SEEN.ids]:[];   // a guest who signs in keeps what they played
+  SEEN.ids=new Set([...store.get(k,[]),...(k!=='seenq_guest'&&!store.get(k,[]).length?[...store.get('seen_quiz',[]),...store.get('seen_deceit',[]),...store.get('seen_pic',[]),...store.get('seenq_guest',[])]:[]),...old])}
+  return SEEN.ids}
+function markSeen(ids){const S=seenSet();let ch=false;(ids||[]).forEach(id=>{if(id&&!S.has(id)){S.add(id);SEEN.pend.add(id);ch=true}});
+  if(ch){store.set(SEEN.key,[...S]);clearTimeout(SEEN.t);SEEN.t=setTimeout(pushSeen,1500)}}
+async function pushSeen(){const sb=ACC.client();if(!sb||!ACC.user||!SEEN.pend.size)return;const ids=[...SEEN.pend];SEEN.pend.clear();
+  try{const {error}=await sb.from('user_seen').upsert(ids.map(q=>({user_id:ACC.user.id,qid:String(q)})),{onConflict:'user_id,qid',ignoreDuplicates:true});if(error)ids.forEach(i=>SEEN.pend.add(i))}catch(e){ids.forEach(i=>SEEN.pend.add(i))}}
+async function pullSeen(){const sb=ACC.client();if(!sb||!ACC.user)return;const S=seenSet();
+  try{for(let from=0;from<20000;from+=1000){const {data,error}=await sb.from('user_seen').select('qid').eq('user_id',ACC.user.id).range(from,from+999);if(error||!data)break;
+    data.forEach(r=>S.add(r.qid));if(data.length<1000)break}
+    store.set(SEEN.key,[...S]);S.forEach(id=>SEEN.pend.add(id));pushSeen()}catch(e){}}
+/* which of the chosen sections have run out, and how many new questions are left in total */
+function seenReport(pool,cats){const S=seenSet(),left=pool.filter(q=>!S.has(q.id)),cs=cats;
+  const out=cs.filter(c=>pool.some(q=>q.cat===c)&&!left.some(q=>q.cat===c));return{left,out}}
+function seenToast(out,got,n){if(!out.length&&got>=n)return;
+  if(!got)toast(t('qOutAll'));else if(out.length)toast(t('qOut',out.map(catLabel).join('، ')));else toast(t('qFew',got))}
+function catDone(gid,c){const S=seenSet(),pic=gid==='pic'||gid==='clock',k=gid==='deceit'?'deceit':'quiz';
+  const a=BANK[k].filter(q=>q.cat===c&&(pic?usablePic(q):usableQ(k,q)&&(k!=='quiz'||qtAllowed(q))));return a.length>0&&a.every(q=>S.has(q.id))}
 function pickQuestions(kind,n,cat,shareable,qts){
   const cats=(Array.isArray(cat)?cat:(cat&&cat!=='all'?[cat]:[])).filter(c=>!catLocked(c));
   const pool=BANK[kind].filter(q=>usableQ(kind,q)&&!catLocked(q.cat)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l')&&(kind!=='quiz'||qtAllowed(q,qts)));
-  const seen=new Set(store.get('seen_'+kind,[]));
-  const order=a=>shuffle(a.filter(q=>!seen.has(q.id))).concat(shuffle(a.filter(q=>seen.has(q.id))));
+  const {left,out:gone}=seenReport(pool,cats),order=a=>shuffle(a.filter(q=>left.includes(q)));
   let out;
-  if(kind==='quiz'){const cs=shuffle(cats.length?cats.slice():[...new Set(pool.map(q=>q.cat))]).slice(0,MAX_CATS),by=cs.map(c=>order(pool.filter(q=>q.cat===c)));out=[];
+  if(kind==='quiz'){const cs=shuffle(cats.length?cats.slice():[...new Set(left.map(q=>q.cat))]).slice(0,MAX_CATS),by=cs.map(c=>order(pool.filter(q=>q.cat===c)));out=[];
     for(let i=0;out.length<n&&by.some(b=>i<b.length);i++)by.forEach(b=>{if(out.length<n&&b[i])out.push(b[i])});out=shuffle(out)}
   else out=order(pool).slice(0,n);
-  store.set('seen_'+kind,[...seen,...out.map(q=>q.id)].slice(-400));return out.map(qL)}
+  seenToast(gone,out.length,n);markSeen(out.map(q=>q.id));return out.map(qL)}
 /* a player's own set travels inside the room settings (opts.uqs); bank questions travel as ids (opts.qids) */
 const mkU=x=>x.kind==='quiz'?mkQuiz(x.id,x.cat,x.q,x.a,20,'u',x):mkDeceit(x.id,x.cat,x.q,x.a,x.f,x.alt,'u',x);
-const roomQs=o=>o.uqs&&o.uqs.length?o.uqs.map(mkU):(o.qids||[]).map(bankById).filter(Boolean);   // bankById already gives the shown copy
+const roomQs=o=>{if(o.uqs&&o.uqs.length)return o.uqs.map(mkU);const r=(o.qids||[]).map(bankById).filter(Boolean);markSeen(r.map(q=>q.id));return r};   // bankById already gives the shown copy
 function getQs(kind,n){const uq=M.cfg.opts&&M.cfg.opts.uqs;if(uq&&uq.length)return uq.map(mkU);
   const ids=M.cfg.opts&&M.cfg.opts.qids;
   if(ids){const qs=ids.map(bankById).filter(Boolean);if(qs.length<ids.length){toast(t('missingQ'));M.alive=false;if(M.net)NET.leave();go('home');return null}return qs}
-  const o=M.cfg.opts||{},qs=pickQuestions(kind,n||QZ.N,o.cats||o.cat,false,o.qts);if(!qs.length){toast(t('noQ'));M.alive=false;go('home');return null}return qs}
+  const o=M.cfg.opts||{},qs=pickQuestions(kind,n||QZ.N,o.cats||o.cat,false,o.qts);if(!qs.length){M.alive=false;go('home');return null}return qs}
 function hostOpts(cfg,extra){const o={...(cfg.opts||{}),extraTurn:extra};delete o.qids;
   if(o.uqs&&o.uqs.length){if(cfg.game==='quiz')o.x2=qzDoubles(o.uqs,Math.floor(Math.random()*2**31));return o}
   if(cfg.game==='pic'){o.qids=picPick(GAME('pic').diffs[cfg.diffIdx].n,o.cats,true).map(q=>q.id);return o}
@@ -1894,7 +1916,8 @@ NET.hostStart=function(cfg){
   const cap=cfg.cap||(NET.lobbyCfg&&NET.lobbyCfg.cap)||4,tv=!!cfg.tv;
   const order=shuffle(NET.players().filter(x=>!(tv&&x.pid===NET.pid)).slice(0,cap).map(x=>({pid:x.pid,nm:String(x.nm||'').slice(0,16),av:x.av||'🙂'})));if(tv&&!order.length)return;if(cfg.game==='spy'&&order.length<3){toast(t('sp_min3'));return}
   const extra=cfg.opts&&cfg.opts.extraTurn!=null?cfg.opts.extraTurn:settings.extraTurn;
-  const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...hostOpts(cfg,extra),tv}},order};
+  const ho=hostOpts(cfg,extra);if(Array.isArray(ho.qids)&&!ho.qids.length&&!(ho.uqs&&ho.uqs.length))return;   // this section has run out (toast already shown)
+  const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...ho,tv}},order};
   NET.lastGid=g.gid;NET.set({game:g,lobby:{...cfg,cap,tv}});
   if(tv&&g.cfg.game==='quiz'){NET.game=g;NET.cache={};NET.used={};NET.res={};NET.gone={};NET.pending=null;go('tv',{g})}else NET.startLocal(g)};
 NET.startLocal=function(g){
@@ -2105,7 +2128,7 @@ const ACC={sb:null,user:null,_t:0,
     sb.auth.onAuthStateChange((ev,ses)=>{ACC.user=ses?ses.user:null});
     /* every player gets a silent guest account so the admin dashboard counts everyone (needs "anonymous sign-ins" on) */
     if(!ACC.user){try{const {data}=await sb.auth.signInAnonymously();if(data&&data.user)ACC.user=data.user}catch(e){}}
-    if(ACC.user){ACC.linkStore();ACC.sync();if(ACC.real())admCheck()}},
+    if(ACC.user){ACC.linkStore();ACC.sync();pullSeen();if(ACC.real())admCheck()}},
   real(){return !!(ACC.user&&!ACC.user.is_anonymous&&ACC.user.email)},
   async logMatch(rec){const sb=ACC.client();if(!sb||!ACC.user)return;try{await sb.from('matches').insert({user_id:ACC.user.id,...rec})}catch(e){}},
   linkStore(){if(PAY.P&&ACC.user)PAY.P.logIn({appUserID:ACC.user.id}).then(r=>r&&PAY.apply(r.customerInfo)).catch(()=>{})},
@@ -2290,7 +2313,7 @@ SCREENS.setup=function(p){
       ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${Object.keys(PAIR_SETS).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
         <div class="toggle" style="border:0;padding-bottom:0"><span>${t('extraTurn')}</span><button class="sw ${settings.extraTurn?'on':''}" id="xt" aria-pressed="${settings.extraTurn}" aria-label="${t('extraTurn')}"></button></div></div>`:''}
       ${g.id==='quiz'?`<div><h3 style="margin-bottom:8px">${t('qt_title')}</h3><div class="chips">${QTYPES.map(k=>`<button class="chip ${st.qts.includes(k)?'on':''}" data-qt="${k}">${t('qt_'+k)}${qtLocked(k)?lockTag():''}</button>`).join('')}</div></div>`:''}
-      ${(g.id==='quiz'||g.id==='deceit'||g.id==='pic'||g.id==='clock'||g.id==='survive')?`<div><h3 style="margin-bottom:2px">${t('category')}</h3><p class="small muted" style="margin:0 0 8px">${t('catsPick')}</p><div class="chips"><button class="chip ${!st.cats.length&&!st.uset?'on':''}" data-cat="all">${t('allCats')}</button>${(g.id==='pic'||g.id==='clock'?picCats():playCats(g.id==='survive'?'quiz':g.id)).map(c=>`<button class="chip ${st.cats.includes(c)?'on':''}" data-cat="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="chip-img">`:''}${esc(catLabel(c))}${catLocked(c)?lockTag():''}</button>`).join('')}</div></div>
+      ${(g.id==='quiz'||g.id==='deceit'||g.id==='pic'||g.id==='clock'||g.id==='survive')?`<div><h3 style="margin-bottom:2px">${t('category')}</h3><p class="small muted" style="margin:0 0 8px">${t('catsPick')}</p><div class="chips"><button class="chip ${!st.cats.length&&!st.uset?'on':''}" data-cat="all">${t('allCats')}</button>${(g.id==='pic'||g.id==='clock'?picCats():playCats(g.id==='survive'?'quiz':g.id)).map(c=>`<button class="chip ${st.cats.includes(c)?'on':''}" data-cat="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="chip-img">`:''}${esc(catLabel(c))}${catLocked(c)?lockTag():''}${catDone(g.id,c)?`<span class="small muted"> · ${t('catDone')}</span>`:''}</button>`).join('')}</div></div>
       ${g.id==='pic'||g.id==='clock'||g.id==='survive'?'':`<div><div class="row between" style="margin-bottom:8px"><h3>${t('us_mine')}</h3><button class="btn ghost sm" data-go="sets" data-p='{"kind":"${g.id}"}'>${t('us_manage')}</button></div>${usets(g.id).length||xsets(g.id).length?`<div class="chips">${usets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">⭐ ${esc(x.name)} · ${x.qs.length}</button>`).join('')}${xsets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">🌐 ${esc(x.name)} · ${x.qs.length}</button>`).join('')}</div>`:`<p class="small muted">${t('us_none')}</p>`}<button class="btn ghost sm" style="margin-top:8px" data-go="psets" data-p='{"kind":"${g.id}"}'>🌐 ${t('ps_title')}</button></div>`}`:''}
       ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.id==='spy'?[3,4,5,6,7,8]:g.id==='clock'?[2,3,4,5,6,8,10]:[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
         <div class="stack" style="gap:8px"><input type="text" value="${esc(profile.name)}" disabled aria-label="${t('playerN',1)}">${[...Array(st.count-1)].map((_,i)=>`<input type="text" id="pn${i}" maxlength="14" placeholder="${t('playerN',i+2)}" value="${esc(st.names[i])}" data-ni="${i}">`).join('')}</div></div>`:''}
@@ -2858,8 +2881,8 @@ const usablePic=q=>(q.img||q.emo)&&q.a&&q.a[0];
 const picCats=()=>[...new Set(BANK.quiz.filter(usablePic).map(q=>q.cat))];
 function picPick(n,cats,shareable){cats=Array.isArray(cats)?cats:[];
   const pool=BANK.quiz.filter(q=>usablePic(q)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l'));
-  const seen=new Set(store.get('seen_pic',[])),out=shuffle(pool.filter(q=>!seen.has(q.id))).concat(shuffle(pool.filter(q=>seen.has(q.id)))).slice(0,n);
-  store.set('seen_pic',[...seen,...out.map(q=>q.id)].slice(-300));return out}
+  const {left,out:gone}=seenReport(pool,cats),out=shuffle(left).slice(0,n);
+  seenToast(gone,out.length,n);markSeen(out.map(q=>q.id));return out}
 /* typed answers: same letters after normalising; one typo allowed in answers of 5+ letters */
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const d=[...Array(n+1).keys()];for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t2=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t2}}return d[n]}
 const picOk=(q,txt)=>{const n=normA(txt);if(!n)return false;return [q.a[0],...(q.alt||[])].some(x=>{const k=normA(x);return k===n||(k.length>=5&&lev(k,n)<=1)})};
@@ -2929,7 +2952,7 @@ function bzHead(st,n){const e=$('#qzn');if(e)e.textContent='· '+t('qOf',Math.mi
 async function gPic(){
   const g=M.g,d=M.diff,id=M.id;
   if(M.net)return gPicLive();
-  const o=M.cfg.opts||{},qs=picPick(d.n,o.cats,false);if(!qs.length){toast(t('noQ'));M.alive=false;go('home');return}
+  const o=M.cfg.opts||{},qs=picPick(d.n,o.cats,false);if(!qs.length){M.alive=false;go('home');return}
   M.players.forEach(p=>{p.score=0;p.scoreText='0'});M.showTurn=false;gameShell();renderPlayers();
   const board=$('#gboard'),foot=$('#gfoot'),me=M.players.find(p=>p.isMe);let cor=0;
   for(let i=0;i<qs.length;i++){const q=qs[i];status(t('qOf',i+1,qs.length));
@@ -2996,7 +3019,10 @@ const pckCap=()=>tierOf()==='premium'?10:tierOf()==='plus'?6:2;
 function pckShuf(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pckNew(seats,T,L,R){const s={k:0,seats,n:seats.length,T,left:seats.map(()=>T*1000),out:seats.map(()=>false),outs:[],solved:seats.map(()=>0),passes:seats.map(()=>0),
   turn:0,order:pckShuf([...Array(L).keys()],R),pos:0,ph:'play',ev:null,win:-1};s.cur=s.order[0];return s}
-function pckNextImg(s,R){s.pos++;if(s.pos>=s.order.length){const last=s.cur;s.order=pckShuf(s.order,R);if(s.order.length>1&&s.order[0]===last)s.order.push(s.order.shift());s.pos=0}s.cur=s.order[s.pos]}
+/* no picture is shown twice in a round: when the deck runs out the round ends and the player with the most time left wins */
+function pckNextImg(s,R){s.pos++;if(s.pos>=s.order.length){s.ph='over';s.deck=true;s.ev={t:'deck'};
+  if(s.n>1){let b=-1;s.out.forEach((o,i)=>{if(!o&&(b<0||s.left[i]>s.left[b]||(s.left[i]===s.left[b]&&s.solved[i]>s.solved[b])))b=i});s.win=b}return}
+  s.cur=s.order[s.pos]}
 const pckAlive=s=>s.out.filter(x=>!x).length;
 function pckNext(s){let i=s.turn;for(let g=0;g<s.n;g++){i=(i+1)%s.n;if(!s.out[i])return i}return s.turn}
 const pckSpend=(s,ms)=>{if(s.ph==='play')s.left[s.turn]=Math.max(0,s.left[s.turn]-Math.max(0,ms))};
@@ -3005,9 +3031,9 @@ function pckTimeout(s,R){const i=s.turn;s.left[i]=0;s.out[i]=true;s.outs.push(i)
   s.turn=pckNext(s);pckNextImg(s,R)}
 function pckAnswer(s,seat,txt,qs,R){if(s.ph!=='play'||seat!==s.turn)return false;const q=qs[s.cur];
   if(!q||!picOk(q,txt))return false;
-  s.solved[seat]++;s.ev={t:'ok',seat,a:q.a[0]};s.k++;if(s.n>1)s.turn=pckNext(s);pckNextImg(s,R);return true}
-function pckPass(s,seat,qs,R){if(s.ph!=='play'||seat!==s.turn)return false;s.passes[seat]++;s.ev={t:'pass',seat,a:(qs[s.cur]||{a:['']}).a[0]};s.k++;pckNextImg(s,R);return true}
-function pckOrder(s){return s.seats.map((x,i)=>{const r=s.out[i]?s.outs.indexOf(i):s.n;return{i,val:s.win===i?1e6+s.left[i]:r*1e4+s.solved[i],
+  s.solved[seat]++;s.ev={t:'ok',seat,a:q.a[0]};s.k++;if(s.n>1)s.turn=pckNext(s);pckNextImg(s,R);if(s.ph==='over')s.ev={t:'deck',seat,a:q.a[0]};return true}
+function pckPass(s,seat,qs,R){if(s.ph!=='play'||seat!==s.turn)return false;s.passes[seat]++;s.ev={t:'pass',seat,a:(qs[s.cur]||{a:['']}).a[0]};s.k++;pckNextImg(s,R);if(s.ph==='over')s.ev={t:'deck'};return true}
+function pckOrder(s){return s.seats.map((x,i)=>{const r=s.out[i]?s.outs.indexOf(i):s.n;return{i,val:s.win===i?1e6+s.left[i]:s.out[i]?r*1e4+s.solved[i]:5e5+s.left[i],
   txt:(s.win===i?'🏆 ':s.out[i]?'⌛ ':'')+'✓ '+s.solved[i]}})}
 
 const fmtClock=ms=>{const t0=Math.max(0,Math.ceil(ms/1000));return Math.floor(t0/60)+':'+String(t0%60).padStart(2,'0')};
@@ -3020,6 +3046,7 @@ function pckView(v,s,qs,meSeat,act,tv){
   const e=s.ev;let evTxt='';
   if(e&&e.t==='ok')evTxt=`<span style="color:var(--good)">✓ ${nm(e.seat)}: ${esc(e.a)}</span>`;
   else if(e&&e.t==='pass')evTxt=`<span class="muted">⏭ ${t('pk_passed',nm(e.seat),esc(e.a))}</span>`;
+  else if(e&&e.t==='deck')evTxt=`<span class="muted">🖼 ${t('pk_deck')}</span>`;
   else if(e&&e.t==='out')evTxt=`<span style="color:var(--bad)">⌛ ${t('pk_out',nm(e.seat))}</span>`;
   const over=s.ph==='over';
   v.innerHTML=`<div class="pk ${tv?'tv':''}">
@@ -3047,7 +3074,7 @@ function pckView(v,s,qs,meSeat,act,tv){
 async function gClock(){
   if(M.net)return gClockLive();
   const id=M.id,d=M.diff,o=M.cfg.opts||{},qs=picPick(PCK.DECK,o.cats,false);
-  if(!qs.length){toast(t('noQ'));M.alive=false;go('home');return}
+  if(!qs.length){M.alive=false;go('home');return}
   const local=M.cfg.mode==='local';
   if(local)M.players=M.players.slice(0,pckCap());
   const s=pckNew(M.players.map(p=>({nm:p.isMe?profile.name:p.name,av:p.avatar})),d.T,qs.length,Math.random);
