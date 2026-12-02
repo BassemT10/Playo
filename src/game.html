@@ -332,6 +332,12 @@ table.lb tr:last-child td{border-bottom:0}
 .pk-ev{text-align:center;min-height:20px;margin:0;font-weight:700}
 .pk-who{text-align:center;font-weight:800;margin:0;padding:6px 10px;border-radius:12px}.pk-who.mine{background:var(--accent);color:#2B1900}
 .pk-end{text-align:center;padding:30px 0}
+body.kb .pic-frame{width:var(--kbpic,150px)!important;height:var(--kbpic,150px)!important;margin:2px auto}
+body.kb .pic-emo{font-size:calc(var(--kbpic,150px)*.62)!important}
+body.kb .pk{gap:6px}body.kb .pk-c{min-width:0;padding:3px 9px;border-radius:10px}body.kb .pk-c .pk-av{font-size:16px}body.kb .pk-c .pk-t{font-size:16px}body.kb .pk-c b{font-size:11px;max-width:70px}body.kb .pk-c .small{display:none}
+body.kb .pk-who{padding:3px 8px}body.kb .pk-ev{min-height:0;font-size:13px}
+body.kb #ad{display:none!important}
+body.kb .pic-form{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:6px 0}
 .pk.tv .pk-c{min-width:170px;padding:10px 16px}.pk.tv .pk-c .pk-t{font-size:34px}.pk.tv{max-width:1100px}.pk.tv .pk-pic .pic-frame{width:min(52vh,560px);height:min(52vh,560px)}.pk.tv .pic-emo{font-size:min(34vh,360px)}.pk.tv .pk-ev{font-size:22px}.pk.tv .pk-who{font-size:26px}
 .pk-thumb{width:46px;height:46px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;overflow:hidden}.pk-thumb img{width:100%;height:100%;object-fit:cover}
 .pk-prev{height:120px;border-radius:14px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}.pk-prev img{max-height:100%;max-width:100%;object-fit:contain}
@@ -1086,7 +1092,7 @@ r_rx_green:[["الشاشة حمراء: انتظر.", "عندما تصبح خضر
 r_rx_target:[["يظهر الهدف المطلوب في الأعلى، ثم تمر صور متتالية.", "اضغط لحظة ظهور الهدف. الأسرع يأخذ النقطة.", "الضغط على صورة أخرى يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["The target is shown at the top, then pictures flash by.", "Tap the moment the target appears. The fastest takes the point.", "Tapping any other picture counts as a miss.", "3 stages, each faster."]],
 r_rx_color:[["تمر كلمات ألوان بألوان مختلفة.", "اضغط فقط عندما يطابق لون الكلمة معناها (كلمة «أحمر» باللون الأحمر).", "الأسرع يأخذ النقطة، والضغط الخاطئ يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["Colour words flash by in different colours.", "Tap only when the colour matches the word (“Red” written in red).", "The fastest takes the point; a wrong tap counts as a miss.", "3 stages, each faster."]],
 r_rx_pair:[["تمر صورتان جنباً إلى جنب.", "اضغط عندما تتطابق الصورتان. الأسرع يأخذ النقطة.", "الضغط قبل التطابق يُحسب خطأ.", "3 مراحل، كل مرحلة أسرع."],["Two pictures flash side by side.", "Tap when both pictures match. The fastest takes the point.", "Tapping before they match counts as a miss.", "3 stages, each faster."]],
-pc_q:['ما هذا؟','What is this?'],pc_full:['صورة كاملة','Full picture'],pc_reveal:['تتضح تدريجياً','Slow reveal'],pc_type:['اكتب الجواب…','Type the answer…'],pc_send:['إرسال','Send'],pc_wrong:['خطأ، حاول مرة أخرى','Wrong, try again'],pk_deck:['انتهت صور الجولة — يفوز صاحب أكثر وقت متبقٍ','The round\'s pictures ran out — most time left wins'],qOut:['انتهت أسئلة هذا القسم: %s','No new questions left in: %s'],catDone:['انتهت','done'],qOutAll:['انتهت أسئلة هذا القسم لحسابك. اختر قسماً آخر.','You\'ve played every question in this section. Pick another one.'],qFew:['بقي %s سؤالاً جديداً فقط في هذا القسم','Only %s new questions left in this section'],
+pc_q:['ما هذا؟','What is this?'],pc_full:['صورة كاملة','Full picture'],pc_reveal:['تتضح تدريجياً','Slow reveal'],pc_type:['اكتب الجواب…','Type the answer…'],pc_send:['إرسال','Send'],pc_wrong:['خطأ، حاول مرة أخرى','Wrong, try again'],pc_wrongWas:['«{0}» خطأ، عدّل الجواب','“{0}” is wrong, edit your answer'],pk_deck:['انتهت صور الجولة — يفوز صاحب أكثر وقت متبقٍ','The round\'s pictures ran out — most time left wins'],qOut:['انتهت أسئلة هذا القسم: {0}','No new questions left in: {0}'],catDone:['انتهت','done'],qOutAll:['انتهت أسئلة هذا القسم لحسابك. اختر قسماً آخر.','You\'ve played every question in this section. Pick another one.'],qFew:['بقي {0} سؤالاً جديداً فقط في هذا القسم','Only {0} new questions left in this section'],
 pc_was:['الجواب: {0}','Answer: {0}'],pc_first:['الأسرع: {0}','Fastest: {0}'],pc_youFirst:['أنت الأسرع! +1','You were first! +1'],pc_none:['لم يعرفها أحد','Nobody got it'],pc_sent:['صحيح! بانتظار النتيجة…','Correct! Waiting…'],pc_sec:['ثانية','s'],
 rx_stage:['المرحلة {0} من {1}','Stage {0} of {1}'],rx_faster:['أسرع من قبل!','Faster now!'],rx_early:['مبكر!','Too early!'],rx_miss:['فاتك','Missed'],rx_youFirst:['أنت الأسرع! +1','You were fastest! +1'],rx_nobody:['لم يضغط أحد في الوقت الصحيح','Nobody tapped in time'],rx_avg:['متوسط سرعتك {0} ملي ثانية','Average {0} ms'],ms:['م.ث','ms'],
 rxg_goal:['اضغط عندما تصبح خضراء','Tap when it turns green'],rxg_wait:['انتظر…','Wait…'],rxg_now:['اضغط!','TAP!'],rxt_goal:['اضغط عند ظهور {0}','Tap when {0} appears'],rxc_goal:['اضغط عندما يطابق اللون الكلمة','Tap when the colour matches the word'],rxp_goal:['اضغط عندما تتطابق الصورتان','Tap when both pictures match'],
@@ -2883,6 +2889,18 @@ function picPick(n,cats,shareable){cats=Array.isArray(cats)?cats:[];
   const pool=BANK.quiz.filter(q=>usablePic(q)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l'));
   const {left,out:gone}=seenReport(pool,cats),out=shuffle(left).slice(0,n);
   seenToast(gone,out.length,n);markSeen(out.map(q=>q.id));return out}
+function wrongTyped(inp,msg,val){if(msg){msg.textContent=t('pc_wrongWas',String(val).trim().slice(0,40));msg.style.color='var(--bad)'}
+  try{inp.focus();inp.select()}catch(e){}kbShow(inp)}
+/* phone keyboard: while an answer box has focus the screen gets compact (smaller picture and clocks)
+   and the box is scrolled into view, so the picture, the box and what was typed all stay visible */
+const KB={max:0};
+function kbFit(){const vv=window.visualViewport,h=vv?vv.height:innerHeight;KB.max=Math.max(KB.max,h);
+  document.documentElement.style.setProperty('--kbpic',Math.round(Math.max(80,Math.min(220,h*.3)))+'px')}
+function kbShow(el){if(!el)return;const f=el.closest('form')||el;setTimeout(()=>{try{(f.previousElementSibling&&f.previousElementSibling.id?f.previousElementSibling:f).scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},280)}
+const kbTouch=()=>matchMedia('(pointer:coarse)').matches;
+document.addEventListener('focusin',e=>{const el=e.target;if(!el||!el.closest||!el.closest('.pic-form')||!kbTouch())return;document.body.classList.add('kb');kbFit();kbShow(el)});
+document.addEventListener('focusout',e=>{const el=e.target;if(!el||!el.closest||!el.closest('.pic-form'))return;setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest('.pic-form')))document.body.classList.remove('kb')},150)});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{if(!document.body.classList.contains('kb'))return;kbFit();const a=document.activeElement;if(a&&a.closest&&a.closest('.pic-form'))kbShow(a)});
 /* typed answers: same letters after normalising; one typo allowed in answers of 5+ letters */
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const d=[...Array(n+1).keys()];for(let i=1;i<=m;i++){let p=d[0];d[0]=i;for(let j=1;j<=n;j++){const t2=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t2}}return d[n]}
 const picOk=(q,txt)=>{const n=normA(txt);if(!n)return false;return [q.a[0],...(q.alt||[])].some(x=>{const k=normA(x);return k===n||(k.length>=5&&lev(k,n)<=1)})};
@@ -2970,12 +2988,12 @@ async function gPic(){
 /* one picture on this phone; resolves {ms} when the player typed it right, {ms:null} on time-out / someone else first */
 function picRound(board,foot,q,reveal,id,stopAt,isStopped){return new Promise(res=>{const t0=performance.now();let done=false,raf=0,tries=0;
   board.innerHTML=`<div class="qcard"><div class="qtimer"><i id="qbar"></i></div><b class="qsec tnum" id="qsec">${PZ.T}</b>${picArt(q,reveal)}<p class="qtext">${esc(q.q)}</p></div>`;
-  foot.innerHTML=`<form class="pic-form" id="pcf" autocomplete="off"><input type="text" id="pci" maxlength="40" placeholder="${t('pc_type')}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form><p class="small" id="pce" style="min-height:18px;text-align:center"></p>`;
+  foot.innerHTML=`<p class="small" id="pce" style="min-height:18px;text-align:center"></p><form class="pic-form" id="pcf" autocomplete="off"><input type="text" id="pci" maxlength="40" placeholder="${t('pc_type')}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form>`;
   const inp=$('#pci',foot);setTimeout(()=>{try{inp.focus()}catch(e){}},50);
   if(reveal){const f=$('.pic-frame',board);f.style.setProperty('--rv',PZ.T*0.8+'s');requestAnimationFrame(()=>f.classList.add('go'))}
   const fin=v=>{if(done)return;done=true;cancelAnimationFrame(raf);inp.disabled=true;res(v)};
   $('#pcf',foot).onsubmit=e=>{e.preventDefault();if(done)return;const v=inp.value;if(!v.trim())return;
-    if(picOk(q,v)){fin({ms:Math.round(performance.now()-t0)})}else{tries++;sfx('bad');inp.value='';$('#pce',foot).textContent=t('pc_wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
+    if(picOk(q,v)){fin({ms:Math.round(performance.now()-t0)})}else{tries++;sfx('bad');wrongTyped(inp,$('#pce',foot),v);inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
   const tick=()=>{if(done)return;if(!alive(id))return fin({ms:null});const el=performance.now()-t0,bar=$('#qbar'),sec=$('#qsec');
     if(bar)bar.style.width=Math.max(0,100-el/PZ.T/10)+'%';if(sec)sec.textContent=Math.max(0,Math.ceil(PZ.T-el/1000));
     if(el>=PZ.T*1000||el>=stopAt||(isStopped&&isStopped()))return fin({ms:null});raf=requestAnimationFrame(tick)};
@@ -3054,8 +3072,8 @@ function pckView(v,s,qs,meSeat,act,tv){
     <p class="pk-ev" dir="auto">${evTxt||'&nbsp;'}</p>
     ${over?`<div class="pk-end"><h2>${s.n>1?(s.win===meSeat?t('un_youWin'):t('un_wins',nm(s.win))):t('pk_soloEnd',s.solved[0])}</h2></div>`:`<div class="pk-pic">${picArt(q,false)}</div>`}
     ${over?'':myTurn?`<p class="pk-who mine">${local&&s.n>1?t('pk_turnOf',nm(s.turn)):t('un_you')}</p>
-      <form class="pic-form" id="pkf" autocomplete="off"><input type="text" id="pki" maxlength="40" placeholder="${t('pc_type')}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form>
-      <div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn ghost sm" id="pkp">⏭ ${t('pk_pass')}</button></div><p class="small" id="pke" style="min-height:18px;text-align:center"></p>`
+      <p class="small" id="pke" style="min-height:18px;text-align:center;margin:0"></p><form class="pic-form" id="pkf" autocomplete="off"><input type="text" id="pki" maxlength="40" placeholder="${t('pc_type')}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form>
+      <div class="row" style="justify-content:center;gap:8px;margin-top:8px"><button class="btn ghost sm" id="pkp">⏭ ${t('pk_pass')}</button></div>`
       :`<p class="pk-who">${t('pk_turnOf',nm(s.turn))}</p>`}
   </div>`;
   if(fresh){if(e&&e.t==='ok')sfx('good');else if(e&&e.t==='out')sfx('bad');else if(myTurn)sfx('turn')}
@@ -3067,7 +3085,7 @@ function pckView(v,s,qs,meSeat,act,tv){
   const inp=$('#pki',v);setTimeout(()=>{try{inp.focus()}catch(x){}},60);
   $('#pkf',v).onsubmit=ev=>{ev.preventDefault();const val=inp.value;if(!val.trim())return;
     if(picOk(q,val)){inp.disabled=true;act({t:'a',a:val})}
-    else{sfx('bad');inp.value='';$('#pke',v).textContent=t('pc_wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
+    else{sfx('bad');wrongTyped(inp,$('#pke',v),val);inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
   $('#pkp',v).onclick=()=>{sfx('tap');act({t:'p'})}}
 
 /* solo practice and same-phone play */
@@ -3182,11 +3200,11 @@ const hfSideName=(s,names)=>names&&names[s]?names[s]:t('hf_side'+s);
 /* asks one letter question on this phone; resolves {ms} on a right answer, {ms:null} on time-out / round closed */
 function hfAsk(box,q,letter,id,isStopped){return new Promise(res=>{const t0=performance.now();let done=false,raf=0;
   box.innerHTML=`<div class="qcard"><div class="qtimer"><i id="qbar"></i></div><b class="qsec tnum" id="qsec">${HF.T}</b><span class="hf-letter">${letter}</span><p class="qtext">${esc(q.q)}</p></div>
-    <form class="pic-form" id="pcf" autocomplete="off"><input type="text" id="pci" maxlength="40" placeholder="${t('hf_type',letter)}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form><p class="small" id="pce" style="min-height:18px;text-align:center"></p>`;
+    <p class="small" id="pce" style="min-height:18px;text-align:center"></p><form class="pic-form" id="pcf" autocomplete="off"><input type="text" id="pci" maxlength="40" placeholder="${t('hf_type',letter)}" dir="auto" enterkeyhint="send"><button class="btn primary" type="submit">${t('pc_send')}</button></form>`;
   const inp=$('#pci',box);setTimeout(()=>{try{inp.focus()}catch(e){}},50);
   const fin=v=>{if(done)return;done=true;cancelAnimationFrame(raf);inp.disabled=true;res(v)};
   $('#pcf',box).onsubmit=e=>{e.preventDefault();if(done)return;const v=inp.value;if(!v.trim())return;
-    if(picOk(q,v))fin({ms:Math.round(performance.now()-t0)});else{sfx('bad');inp.value='';$('#pce',box).textContent=t('pc_wrong');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
+    if(picOk(q,v))fin({ms:Math.round(performance.now()-t0)});else{sfx('bad');wrongTyped(inp,$('#pce',box),v);inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')}};
   const tick=()=>{if(done)return;if(!alive(id))return fin({ms:null});const el=performance.now()-t0,bar=$('#qbar',box),sec=$('#qsec',box);
     if(bar)bar.style.width=Math.max(0,100-el/HF.T/10)+'%';if(sec)sec.textContent=Math.max(0,Math.ceil(HF.T-el/1000));
     if(el>=HF.T*1000||(isStopped&&isStopped()))return fin({ms:null});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)})}
