@@ -341,17 +341,18 @@ table.lb tr:last-child td{border-bottom:0}
 .hj-form{display:flex;flex-direction:column;gap:8px}
 .hj-row{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px}.hj-row span{font-weight:800;font-size:14px}
 .hj-row input{font-size:18px;min-width:0}.hj-row input.bad{border-color:var(--bad);color:var(--bad)}
-.hj-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.hj-tbl{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;table-layout:fixed}.hj-tbl col.n{width:62px}.hj-tbl col.s{width:30px}
-.hj-tbl th{font-size:12px;font-weight:800;padding:4px;white-space:nowrap;text-align:start}.hj-tbl thead th{text-align:center;color:var(--muted)}
-.hj-tbl td{background:var(--surface);border-radius:8px;padding:5px 3px;text-align:center;vertical-align:top;position:relative;overflow-wrap:anywhere;line-height:1.25}.hj-tbl tbody th{overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:4px 2px}.hj-tbl thead th{font-size:11px;padding:2px 0}
-.hj-tbl td small{display:block;font-size:10px;opacity:.8;margin-top:2px}.hj-tbl td i{font-style:normal;margin-inline-start:4px}
-.hj-tbl tr.me th{color:var(--accent)}
 .hj-ok,.hj-ua{background:rgba(46,164,79,.18)!important}.hj-u5{background:rgba(255,181,71,.18)!important}
 .hj-d{background:rgba(255,122,61,.16)!important;text-decoration:line-through}.hj-x,.hj-e,.hj-r{opacity:.55}.hj-r{text-decoration:line-through}
 .hj-u{background:rgba(157,140,255,.2)!important;cursor:pointer;outline:2px dashed rgba(157,140,255,.6)}.hj-u.rej{background:rgba(229,57,59,.25)!important;outline-color:var(--bad)}
 .hj-lb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.hj-lb span{background:var(--surface);padding:4px 10px;border-radius:10px;font-size:13px}.hj-lb span.me{outline:2px solid var(--accent)}
-.hj.tv{max-width:1100px}.hj.tv .hj-tbl{font-size:18px}
+.hj.tv{max-width:1100px}
+.hj-cards{display:flex;flex-direction:column;gap:8px}.hj.tv .hj-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));font-size:1.15em}
+.hj-card{background:var(--surface);border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}.hj-card.me{outline:2px solid var(--accent)}
+.hj-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.hj-pts{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--good)}
+.hj-tag{font-size:11px;background:var(--accent);color:#2B1900;border-radius:8px;padding:1px 6px;font-weight:800}
+.hj-w{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:4px 8px;border-radius:9px;background:var(--surface2)}
+.hj-wl{font-size:12px;font-weight:800;color:var(--muted)}.hj-ww{font-weight:700}.hj-ws{font-size:11px;white-space:nowrap}
+.hj-w.hj-d,.hj-w.hj-r{text-decoration:none}.hj-w.hj-d .hj-ww,.hj-w.hj-r .hj-ww{text-decoration:line-through}
 body.kb .pic-frame{width:var(--kbpic,150px)!important;height:var(--kbpic,150px)!important;margin:2px auto}
 body.kb .pic-emo{font-size:calc(var(--kbpic,150px)*.62)!important}
 body.kb .pk{gap:6px}body.kb .pk-c{min-width:0;padding:3px 9px;border-radius:10px}body.kb .pk-c .pk-av{font-size:16px}body.kb .pk-c .pk-t{font-size:16px}body.kb .pk-c b{font-size:11px;max-width:70px}body.kb .pk-c .small{display:none}
@@ -1103,14 +1104,14 @@ aa_mix:['التوزيع بين إعلاناتك وGoogle AdMob','Split between y
 aa_admob:['Google AdMob: يعمل في التطبيق بعد فتح حساب AdMob وإرسال رقم التطبيق ورقم البانر لي. حين لا يوجد إعلان مباشر يظهر إعلان AdMob.','Google AdMob: works in the app once you open an AdMob account and send me the app id and banner id. When no direct ad is live, AdMob fills the strip.'],
 sec_speed:['سرعة','Speed'],sec_speedD:['أول من يجيب أو يضغط يربح','First to answer or tap wins'],
 g_hhj:['إنسان حيوان جماد','Name Animal Thing'],g_hhjD:['حرف واحد وخمس كلمات: إنسان، حيوان، طعام، جماد وبلد','One letter, five words: a name, an animal, a food, a thing and a country'],
-r_hhj:[['يظهر حرف، وعلى كل لاعب أن يكتب: اسم إنسان، حيوان، طعام، جماد وبلد تبدأ كلها بهذا الحرف.','مدة الجولة دقيقتان على الأكثر. أول من يملأ الخانات الخمس ويضغط «خلصت» تُقفل الإجابات عند الجميع فوراً.','كل كلمة صحيحة = 10 نقاط. الكلمة التي كتبها لاعبان أو أكثر تُحذف عندهم جميعاً.','كلمة غير موجودة في القاموس؟ تُعرض على باقي اللاعبين، ويمكنهم رفضها خلال 15 ثانية (تُرفض بأغلبية الأصوات).','من أنهى أولاً يأخذ 10 نقاط إضافية إذا كانت كلماته الخمس كلها صحيحة.','بعد آخر حرف يفوز صاحب المجموع الأعلى. وحدك: تلعب ضد لاعبَين من الكمبيوتر، والكلمة غير الموجودة في القاموس تأخذ 5 نقاط.'],['A letter appears and everyone writes a name, an animal, a food, a thing and a country that all start with it.','Each round lasts 2 minutes at most. The first player to fill all five boxes and press “Done” locks the answers for everyone at once.','Every right word = 10 points. A word written by two or more players is removed for all of them.','A word that isn’t in the dictionary goes to the other players, who have 15 seconds to reject it (majority vote).','Whoever finishes first gets 10 bonus points if all five of their words count.','After the last letter the highest total wins. Solo: you play two computer players, and a word that isn’t in the dictionary scores 5.']],
+r_hhj:[['يظهر حرف، وعلى كل لاعب أن يكتب: اسم إنسان، حيوان، طعام، جماد وبلد تبدأ كلها بهذا الحرف.','مدة الجولة دقيقتان على الأكثر. أول من يملأ الخانات الخمس ويضغط «خلصت» تُقفل الإجابات عند الجميع فوراً.','كل كلمة صحيحة = 10 نقاط. الكلمة التي كتبها لاعبان أو أكثر تُحذف عندهم جميعاً.','كلمة غير موجودة في القاموس؟ تُعرض على باقي اللاعبين، ويمكنهم رفضها خلال 15 ثانية (تُرفض بأغلبية الأصوات).','من أنهى أولاً يأخذ 5 نقاط إضافية إذا كانت كلماته الخمس كلها صحيحة.','بعد آخر حرف يفوز صاحب المجموع الأعلى. وحدك: تلعب ضد لاعبَين من الكمبيوتر، والكلمة غير الموجودة في القاموس تأخذ 5 نقاط.'],['A letter appears and everyone writes a name, an animal, a food, a thing and a country that all start with it.','Each round lasts 2 minutes at most. The first player to fill all five boxes and press “Done” locks the answers for everyone at once.','Every right word = 10 points. A word written by two or more players is removed for all of them.','A word that isn’t in the dictionary goes to the other players, who have 15 seconds to reject it (majority vote).','Whoever finishes first gets 5 bonus points if all five of their words count.','After the last letter the highest total wins. Solo: you play two computer players, and a word that isn’t in the dictionary scores 5.']],
 hj_p:['إنسان','Name'],hj_a:['حيوان','Animal'],hj_f:['طعام','Food'],hj_o:['جماد','Thing'],hj_c:['بلد','Country'],
 hj_done:['خلصت','Done'],hj_fill:['املأ الخانات الخمس ثم اضغط «خلصت»','Fill all five boxes, then press “Done”'],hj_ready:['جاهز! اضغط «خلصت» لتقفل الإجابات عند الجميع','Ready! Press “Done” to lock everyone’s answers'],hj_letterOnly:['يجب أن تبدأ الكلمات بحرف «{0}»','Words must start with “{0}”'],
 hj_s_e:['فارغة','empty'],hj_s_x:['حرف خطأ','wrong letter'],hj_s_d:['مكررة','repeated'],hj_s_ok:['+10','+10'],hj_s_u:['ليست في القاموس','not in dictionary'],hj_s_ua:['+10 مقبولة','+10 accepted'],hj_s_r:['مرفوضة','rejected'],hj_s_u5:['+5 ليست في القاموس','+5 not in dictionary'],
 hj_bot1:['ثعلوب','Foxy'],hj_bot2:['باندو','Pando'],hj_round:['حرف {0} من {1}','Letter {0} of {1}'],hj_lockBy:['{0} أنهى! أُقفلت الإجابات','{0} finished! Answers locked'],hj_youDone:['أنهيت أولاً! أُقفلت الإجابات عند الجميع','You finished first! Everyone’s answers are locked'],hj_timeUp:['انتهى الوقت','Time’s up'],
-hj_roundRes:['نتيجة الحرف {0}','Letter {0} results'],hj_bonus:['+10 لمن أنهى أولاً وكل كلماته صحيحة','+10 for finishing first with all words right'],hj_bonusBy:['+10 لـ {0}: أنهى أولاً وكل كلماته صحيحة','+10 to {0}: finished first with all words right'],hj_next:['الحرف التالي','Next letter'],hj_final:['النتيجة النهائية','Final result'],
-hj_tvWrite:['اكتبوا الكلمات على هواتفكم','Write your words on your phones'],hj_tvVote:['اللاعبون يراجعون الكلمات غير الموجودة في القاموس','Players are checking words that aren’t in the dictionary'],hj_voteHelp:['اضغط على كلمة غير صحيحة لترفضها 👎','Tap a word that isn’t right to reject it 👎'],hj_voteOk:['تم','Done'],hj_voteSent:['تم إرسال رأيك','Vote sent'],
-hj_d3:['3 أحرف','3 letters'],hj_d5:['5 أحرف','5 letters'],hj_d8:['8 أحرف (مع الصعبة)','8 letters (hard ones too)'],hj_f5:['5 أحرف · دقيقة','5 letters · 1 min'],
+hj_roundRes:['نتيجة الحرف {0}','Letter {0} results'],hj_bonus:['+5 لمن أنهى أولاً وكل كلماته صحيحة','+5 for finishing first with all words right'],hj_bonusBy:['+5 لـ {0}: أنهى أولاً وكل كلماته صحيحة','+5 to {0}: finished first with all words right'],hj_next:['الحرف التالي','Next letter'],hj_final:['النتيجة النهائية','Final result'],
+hj_tvWrite:['اكتبوا الكلمات على هواتفكم','Write your words on your phones'],hj_tvVote:['اللاعبون يراجعون الكلمات غير الموجودة في القاموس','Players are checking words that aren’t in the dictionary'],hj_voteHelp:['الكلمات البنفسجية ليست في قاموس اللعبة. إذا كانت إحداها خاطئة اضغط عليها لترفضها 👎، وإلا تُحسب. عندك 15 ثانية.','Purple words aren’t in the game’s dictionary. Tap a wrong one to reject it 👎, otherwise it counts. You have 15 seconds.'],hj_tapNo:['اضغط للرفض','tap to reject'],hj_first:['أنهى أولاً','finished first'],hj_voteOk:['تم','Done'],hj_voteSent:['تم إرسال رأيك','Vote sent'],
+hj_d15:['15 حرفاً','15 letters'],hj_d20:['20 حرفاً','20 letters'],hj_dall:['كل الأحرف','All letters'],
 g_clock:['ساعة الصور','Picture clock'],g_clockD:['لكل لاعب ساعته: أجب على الصورة قبل أن ينتهي وقتك','Everyone has a clock: name the picture before your time runs out'],
 r_clock:[['لكل لاعب ساعة خاصة به (80 ثانية في الإعداد العادي).','تظهر صورة للجميع، ويجيب فقط اللاعب صاحب الدور، وتعمل ساعته وحده.','جواب صحيح: تتوقف ساعته وينتقل الدور للتالي. جواب خطأ: يكتب مرة أخرى.','لا تعرف؟ اضغط «تجاوز» لتظهر صورة أخرى لك أنت، وساعتك ما زالت تعمل.','من ينتهي وقته يخرج، وآخر من يبقى يفوز.','وحدك: أجب على أكبر عدد من الصور قبل أن ينتهي وقتك.','على التلفاز تظهر الصور للجميع ويكتب كل لاعب جوابه على هاتفه. لاعبان مجاناً، 6 مع Plus، و10 مع Premium.'],['Every player has their own clock (80 seconds by default).','A picture appears for everyone; only the player whose turn it is answers, and only their clock runs.','Right answer: their clock stops and the turn moves on. Wrong: type again.','Stuck? Tap «Pass» for another picture for you, with your clock still running.','Whoever runs out of time is out; the last one left wins.','Solo: name as many pictures as you can before your time ends.','On a TV the pictures show to everyone and each player types on their phone. 2 players free, 6 with Plus, 10 with Premium.']],
 pk_t60:['60 ثانية لكل لاعب','60 s each'],pk_t80:['80 ثانية لكل لاعب','80 s each'],pk_t120:['120 ثانية لكل لاعب','120 s each'],pk_pass:['تجاوز','Pass'],pk_turnOf:['دور {0}','{0}\'s turn'],pk_passed:['{0} تجاوز · كانت: {1}','{0} passed · it was: {1}'],pk_out:['انتهى وقت {0}','{0} ran out of time'],pk_soloEnd:['أجبت على {0} صورة','You named {0} pictures'],pk_passes:['تجاوزات: {0}','Passes: {0}'],
@@ -1350,7 +1351,7 @@ const TV_MODES=['solo','friends','tv','online'];
 GAMES.push(
 {id:'quiz',sec:'quiz',ready:true,def:0,modes:['solo','friends','tv','online'],diffs:[{k:'r30',lbl:['qzRound',30],n:30,mult:1.3},{k:'r40',lbl:['qzRound',40],n:40,mult:1.5}],run:()=>gQuiz()},
 {id:'sudoku',sec:'sudoku',ready:true,def:0,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'d_easy',holes:36,target:300,mult:1},{k:'normal',lbl:'d_normal',holes:46,target:480,mult:1.4},{k:'hard',lbl:'d_hard',holes:54,target:720,mult:1.8}],run:()=>gSudoku()},
-{id:'hhj',sec:'huroof',ready:true,def:1,modes:TV_MODES,diffs:[{k:'n3',lbl:'hj_d3',n:3,T:120,mult:.8},{k:'n5',lbl:'hj_d5',n:5,T:120,mult:1},{k:'f5',lbl:'hj_f5',n:5,T:60,mult:1.2},{k:'n8',lbl:'hj_d8',n:8,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
+{id:'hhj',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'n15',lbl:'hj_d15',n:15,T:120,mult:1},{k:'n20',lbl:'hj_d20',n:20,T:120,mult:1.2},{k:'all',lbl:'hj_dall',n:99,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
 {id:'huroof',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2}],run:()=>gHuroof()},
 {id:'wall',sec:'wall',ready:true,def:0,modes:TV_MODES,diffs:[{k:'face10',lbl:'wr_face10',mode:'face',walls:10,mult:1.3},{k:'face15',lbl:'wr_face15',mode:'face',walls:15,mult:1.4},{k:'race10',lbl:'wr_race',mode:'race',walls:10,mult:1.3},{k:'four',lbl:'wr_four',mode:'four',walls:6,mult:1.6}],run:()=>gWall()},
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
@@ -3194,7 +3195,7 @@ function hjStarts(w,letter){const n=hjNorm(w),l=hjLetterN(letter);if(!n||!l)retu
 /* the word's identity, so «الأسد» and «أسد» count as the same word */
 function hjId(f,w){const n=hjNorm(w),m=hjDict()[f];return m.get(n)||(/^ال/.test(n)&&n.length>3?n.slice(2):n)}
 const hjKnown=(f,w)=>hjDict()[f].has(hjNorm(w));
-function hjLetters(n,R,lang,hard){const s=[...(lang==='en'?HJ.EN+(hard?HJ.ENH:''):HJ.AR+(hard?HJ.ARH:''))];return pckShuf(s,R).slice(0,n)}
+function hjLetters(n,R,lang){const e=pckShuf([...(lang==='en'?HJ.EN:HJ.AR)],R),h=pckShuf([...(lang==='en'?HJ.ENH:HJ.ARH)],R);return pckShuf(e.concat(h).slice(0,n),R)}   // easy letters first; 20 or «all» adds the hard ones
 function hjBotWord(f,letter,lang,R){let a=(hjDict().by[lang][f]||[]).filter(w=>hjStarts(w,letter));if(f==='c'&&a.length>3&&R()<.75){const b=a.filter(w=>w.length<12).slice(0,Math.max(2,Math.ceil(a.length/2)));if(b.length)a=b}return a.length?a[Math.floor(R()*a.length)]:''}
 /* statuses: e empty · x wrong letter · d written by another player too · ok in the dictionary
    u not in the dictionary (players vote) → ua accepted / r rejected · u5 solo, not in the dictionary (5 points) */
@@ -3226,9 +3227,11 @@ function hjForm(v,letter,leftMs,onDone,head){
 
 /* results table; vote = {me, sel:Set of 'pid:i', tap(key)} lets players reject words that aren't in the dictionary */
 function hjTable(rows,cells,o){o=o||{};
-  return `<div class="hj-tbl-wrap"><table class="hj-tbl"><colgroup><col class="n">${HJ.F.map(()=>'<col>').join('')}<col class="s"></colgroup><thead><tr><th></th>${HJ.F.map(f=>`<th>${t('hj_'+f)}</th>`).join('')}<th>+</th></tr></thead><tbody>${rows.map(r=>{const c=cells[r.pid]||[];
-    return `<tr class="${r.pid===o.me?'me':''}"><th dir="auto">${esc(r.av||'')} ${r.pid===o.me?t('youTag'):esc(r.nm||'?')}${o.by===r.pid?' ✋':''}</th>${c.map((x,i)=>{const key=r.pid+':'+i,can=o.vote&&x.s==='u'&&r.pid!==o.me,on=o.sel&&o.sel.has(key);
-      return `<td class="hj-${x.s}${on?' rej':''}" ${can?`data-hjv="${key}"`:''} dir="auto">${x.w?esc(x.w):'—'}${can?`<i>${on?'👎':'?'}</i>`:''}<small>${t('hj_s_'+x.s)}</small></td>`}).join('')}<td class="tnum"><b>${hjSum(c)+(o.bonus===r.pid?10:0)}</b></td></tr>`}).join('')}</tbody></table></div>`}
+  const tot=pid=>hjSum(cells[pid])+(o.bonus===pid?5:0),ord=rows.slice().sort((x,y)=>(y.pid===o.me)-(x.pid===o.me)||tot(y.pid)-tot(x.pid));
+  return `<div class="hj-cards">${ord.map(r=>{const c=cells[r.pid]||[];
+    return `<div class="hj-card ${r.pid===o.me?'me':''}"><div class="hj-ch"><b dir="auto">${esc(r.av||'')} ${r.pid===o.me?t('youTag'):esc(r.nm||'?')}${o.by===r.pid?` <span class="hj-tag">✋ ${t('hj_first')}</span>`:''}</b><span class="hj-pts tnum">+${tot(r.pid)}</span></div>
+      ${c.map((x,i)=>{const key=r.pid+':'+i,can=o.vote&&x.s==='u'&&r.pid!==o.me,on=o.sel&&o.sel.has(key);
+        return `<div class="hj-w hj-${x.s}${on?' rej':''}" ${can?`data-hjv="${key}"`:''}><span class="hj-wl">${t('hj_'+HJ.F[i])}</span><span class="hj-ww" dir="auto">${x.w?esc(x.w):'—'}</span><span class="hj-ws">${can?(on?'👎 ':'')+t(on?'hj_s_r':'hj_tapNo'):t('hj_s_'+x.s)}</span></div>`}).join('')}</div>`}).join('')}</div>`}
 
 /* solo: you and two computer players */
 async function gHhj(){
@@ -3251,7 +3254,7 @@ async function gHhj(){
     const cells=hjScore([{pid:'me',w:res.w},...bots.map(b=>({pid:b.p.id,w:b.w}))],letter);
     cells.me.forEach(x=>{if(x.s==='u')x.s='u5'});
     const bonus=res.by&&hjFull(cells[res.by])?res.by:null;
-    M.players.forEach(p=>{p.score+=hjSum(cells[p.hid])+(bonus===p.hid?10:0);p.scoreText=p.score});renderPlayers();
+    M.players.forEach(p=>{p.score+=hjSum(cells[p.hid])+(bonus===p.hid?5:0);p.scoreText=p.score});renderPlayers();
     board.innerHTML=`<div class="hj"><div class="hj-top"><div class="hj-letter">${esc(letter)}</div><p class="hj-sub">${t('hj_roundRes',r+1)}</p></div>${hjTable(rows,cells,{me:'me',by:res.by,bonus})}${bonus?`<p class="small" style="text-align:center">✋ ${t('hj_bonus')}</p>`:''}
       <button class="btn primary block" id="hjn">${r<letters.length-1?t('hj_next'):t('hj_final')}</button></div>`;
     sfx(hjSum(cells.me)>=30?'good':'tap');
@@ -3280,7 +3283,7 @@ async function hjDirect(g){
       unk.forEach(key=>{const [pid,i]=key.split(':'),voters=ps.filter(p=>p.pid!==pid&&here(p.pid)),no=voters.filter(p=>((vt(p.pid)||{}).x||[]).includes(key)).length;
         cells[pid][+i].s=voters.length&&no*2>voters.length?'r':'ua'})}
     else unk.forEach(key=>{const [pid,i]=key.split(':');cells[pid][+i].s='ua'});
-    const bonus=by&&hjFull(cells[by])?by:null;ps.forEach(p=>p.score+=hjSum(cells[p.pid])+(bonus===p.pid?10:0));
+    const bonus=by&&hjFull(cells[by])?by:null;ps.forEach(p=>p.score+=hjSum(cells[p.pid])+(bonus===p.pid?5:0));
     BZD.skip=false;pub({ph:'r',i:++k,r,n:letters.length,L:letter,by,bonus,cells,lb:lb()});
     await until(()=>!live()||BZD.skip,HJ.SHOW+(r===letters.length-1?1500:0))}
   if(!live())return;pub({ph:'e',i:++k,lb:lb()})}
