@@ -332,6 +332,26 @@ table.lb tr:last-child td{border-bottom:0}
 .pk-ev{text-align:center;min-height:20px;margin:0;font-weight:700}
 .pk-who{text-align:center;font-weight:800;margin:0;padding:6px 10px;border-radius:12px}.pk-who.mine{background:var(--accent);color:#2B1900}
 .pk-end{text-align:center;padding:30px 0}
+.hj{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}
+.hj-top{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.hj-letter{width:64px;height:64px;border-radius:18px;background:var(--c-green,#22B573);color:#fff;font-family:var(--f-display);font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(34,181,115,.35)}
+.hj-letter.big{width:min(30vh,220px);height:min(30vh,220px);font-size:min(20vh,150px);border-radius:32px}
+.hj-time{font-family:var(--f-display);font-size:26px;font-weight:800}.hj-time.low{color:var(--bad)}
+.hj.tv .hj-time{font-size:56px}.hj-sub{text-align:center;margin:0;font-weight:700}
+.hj-form{display:flex;flex-direction:column;gap:8px}
+.hj-row{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px}.hj-row span{font-weight:800;font-size:14px}
+.hj-row input{font-size:18px;min-width:0}.hj-row input.bad{border-color:var(--bad);color:var(--bad)}
+.hj-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.hj-tbl{width:100%;border-collapse:separate;border-spacing:3px;font-size:12px;table-layout:fixed}.hj-tbl col.n{width:62px}.hj-tbl col.s{width:30px}
+.hj-tbl th{font-size:12px;font-weight:800;padding:4px;white-space:nowrap;text-align:start}.hj-tbl thead th{text-align:center;color:var(--muted)}
+.hj-tbl td{background:var(--surface);border-radius:8px;padding:5px 3px;text-align:center;vertical-align:top;position:relative;overflow-wrap:anywhere;line-height:1.25}.hj-tbl tbody th{overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:4px 2px}.hj-tbl thead th{font-size:11px;padding:2px 0}
+.hj-tbl td small{display:block;font-size:10px;opacity:.8;margin-top:2px}.hj-tbl td i{font-style:normal;margin-inline-start:4px}
+.hj-tbl tr.me th{color:var(--accent)}
+.hj-ok,.hj-ua{background:rgba(46,164,79,.18)!important}.hj-u5{background:rgba(255,181,71,.18)!important}
+.hj-d{background:rgba(255,122,61,.16)!important;text-decoration:line-through}.hj-x,.hj-e,.hj-r{opacity:.55}.hj-r{text-decoration:line-through}
+.hj-u{background:rgba(157,140,255,.2)!important;cursor:pointer;outline:2px dashed rgba(157,140,255,.6)}.hj-u.rej{background:rgba(229,57,59,.25)!important;outline-color:var(--bad)}
+.hj-lb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.hj-lb span{background:var(--surface);padding:4px 10px;border-radius:10px;font-size:13px}.hj-lb span.me{outline:2px solid var(--accent)}
+.hj.tv{max-width:1100px}.hj.tv .hj-tbl{font-size:18px}
 body.kb .pic-frame{width:var(--kbpic,150px)!important;height:var(--kbpic,150px)!important;margin:2px auto}
 body.kb .pic-emo{font-size:calc(var(--kbpic,150px)*.62)!important}
 body.kb .pk{gap:6px}body.kb .pk-c{min-width:0;padding:3px 9px;border-radius:10px}body.kb .pk-c .pk-av{font-size:16px}body.kb .pk-c .pk-t{font-size:16px}body.kb .pk-c b{font-size:11px;max-width:70px}body.kb .pk-c .small{display:none}
@@ -1082,6 +1102,15 @@ aa_max:['باقة المشاهدات (اختياري)','View package (optional)'
 aa_mix:['التوزيع بين إعلاناتك وGoogle AdMob','Split between your ads and Google AdMob'],aa_mixD:['النسبة التي تذهب إلى AdMob في التطبيق حتى وقت وجود إعلانات مباشرة. 0% = إعلاناتك أولاً دائماً، وAdMob يملأ الشريط فقط حين لا يوجد إعلان مباشر.','Share of app banner views that go to AdMob even while direct ads run. 0% = your ads always first, AdMob only fills the strip when there is no direct ad.'],
 aa_admob:['Google AdMob: يعمل في التطبيق بعد فتح حساب AdMob وإرسال رقم التطبيق ورقم البانر لي. حين لا يوجد إعلان مباشر يظهر إعلان AdMob.','Google AdMob: works in the app once you open an AdMob account and send me the app id and banner id. When no direct ad is live, AdMob fills the strip.'],
 sec_speed:['سرعة','Speed'],sec_speedD:['أول من يجيب أو يضغط يربح','First to answer or tap wins'],
+g_hhj:['إنسان حيوان جماد','Name Animal Thing'],g_hhjD:['حرف واحد وخمس كلمات: إنسان، حيوان، طعام، جماد وبلد','One letter, five words: a name, an animal, a food, a thing and a country'],
+r_hhj:[['يظهر حرف، وعلى كل لاعب أن يكتب: اسم إنسان، حيوان، طعام، جماد وبلد تبدأ كلها بهذا الحرف.','مدة الجولة دقيقتان على الأكثر. أول من يملأ الخانات الخمس ويضغط «خلصت» تُقفل الإجابات عند الجميع فوراً.','كل كلمة صحيحة = 10 نقاط. الكلمة التي كتبها لاعبان أو أكثر تُحذف عندهم جميعاً.','كلمة غير موجودة في القاموس؟ تُعرض على باقي اللاعبين، ويمكنهم رفضها خلال 15 ثانية (تُرفض بأغلبية الأصوات).','من أنهى أولاً يأخذ 10 نقاط إضافية إذا كانت كلماته الخمس كلها صحيحة.','بعد آخر حرف يفوز صاحب المجموع الأعلى. وحدك: تلعب ضد لاعبَين من الكمبيوتر، والكلمة غير الموجودة في القاموس تأخذ 5 نقاط.'],['A letter appears and everyone writes a name, an animal, a food, a thing and a country that all start with it.','Each round lasts 2 minutes at most. The first player to fill all five boxes and press “Done” locks the answers for everyone at once.','Every right word = 10 points. A word written by two or more players is removed for all of them.','A word that isn’t in the dictionary goes to the other players, who have 15 seconds to reject it (majority vote).','Whoever finishes first gets 10 bonus points if all five of their words count.','After the last letter the highest total wins. Solo: you play two computer players, and a word that isn’t in the dictionary scores 5.']],
+hj_p:['إنسان','Name'],hj_a:['حيوان','Animal'],hj_f:['طعام','Food'],hj_o:['جماد','Thing'],hj_c:['بلد','Country'],
+hj_done:['خلصت','Done'],hj_fill:['املأ الخانات الخمس ثم اضغط «خلصت»','Fill all five boxes, then press “Done”'],hj_ready:['جاهز! اضغط «خلصت» لتقفل الإجابات عند الجميع','Ready! Press “Done” to lock everyone’s answers'],hj_letterOnly:['يجب أن تبدأ الكلمات بحرف «{0}»','Words must start with “{0}”'],
+hj_s_e:['فارغة','empty'],hj_s_x:['حرف خطأ','wrong letter'],hj_s_d:['مكررة','repeated'],hj_s_ok:['+10','+10'],hj_s_u:['ليست في القاموس','not in dictionary'],hj_s_ua:['+10 مقبولة','+10 accepted'],hj_s_r:['مرفوضة','rejected'],hj_s_u5:['+5 ليست في القاموس','+5 not in dictionary'],
+hj_bot1:['ثعلوب','Foxy'],hj_bot2:['باندو','Pando'],hj_round:['حرف {0} من {1}','Letter {0} of {1}'],hj_lockBy:['{0} أنهى! أُقفلت الإجابات','{0} finished! Answers locked'],hj_youDone:['أنهيت أولاً! أُقفلت الإجابات عند الجميع','You finished first! Everyone’s answers are locked'],hj_timeUp:['انتهى الوقت','Time’s up'],
+hj_roundRes:['نتيجة الحرف {0}','Letter {0} results'],hj_bonus:['+10 لمن أنهى أولاً وكل كلماته صحيحة','+10 for finishing first with all words right'],hj_bonusBy:['+10 لـ {0}: أنهى أولاً وكل كلماته صحيحة','+10 to {0}: finished first with all words right'],hj_next:['الحرف التالي','Next letter'],hj_final:['النتيجة النهائية','Final result'],
+hj_tvWrite:['اكتبوا الكلمات على هواتفكم','Write your words on your phones'],hj_tvVote:['اللاعبون يراجعون الكلمات غير الموجودة في القاموس','Players are checking words that aren’t in the dictionary'],hj_voteHelp:['اضغط على كلمة غير صحيحة لترفضها 👎','Tap a word that isn’t right to reject it 👎'],hj_voteOk:['تم','Done'],hj_voteSent:['تم إرسال رأيك','Vote sent'],
+hj_d3:['3 أحرف','3 letters'],hj_d5:['5 أحرف','5 letters'],hj_d8:['8 أحرف (مع الصعبة)','8 letters (hard ones too)'],hj_f5:['5 أحرف · دقيقة','5 letters · 1 min'],
 g_clock:['ساعة الصور','Picture clock'],g_clockD:['لكل لاعب ساعته: أجب على الصورة قبل أن ينتهي وقتك','Everyone has a clock: name the picture before your time runs out'],
 r_clock:[['لكل لاعب ساعة خاصة به (80 ثانية في الإعداد العادي).','تظهر صورة للجميع، ويجيب فقط اللاعب صاحب الدور، وتعمل ساعته وحده.','جواب صحيح: تتوقف ساعته وينتقل الدور للتالي. جواب خطأ: يكتب مرة أخرى.','لا تعرف؟ اضغط «تجاوز» لتظهر صورة أخرى لك أنت، وساعتك ما زالت تعمل.','من ينتهي وقته يخرج، وآخر من يبقى يفوز.','وحدك: أجب على أكبر عدد من الصور قبل أن ينتهي وقتك.','على التلفاز تظهر الصور للجميع ويكتب كل لاعب جوابه على هاتفه. لاعبان مجاناً، 6 مع Plus، و10 مع Premium.'],['Every player has their own clock (80 seconds by default).','A picture appears for everyone; only the player whose turn it is answers, and only their clock runs.','Right answer: their clock stops and the turn moves on. Wrong: type again.','Stuck? Tap «Pass» for another picture for you, with your clock still running.','Whoever runs out of time is out; the last one left wins.','Solo: name as many pictures as you can before your time ends.','On a TV the pictures show to everyone and each player types on their phone. 2 players free, 6 with Plus, 10 with Premium.']],
 pk_t60:['60 ثانية لكل لاعب','60 s each'],pk_t80:['80 ثانية لكل لاعب','80 s each'],pk_t120:['120 ثانية لكل لاعب','120 s each'],pk_pass:['تجاوز','Pass'],pk_turnOf:['دور {0}','{0}\'s turn'],pk_passed:['{0} تجاوز · كانت: {1}','{0} passed · it was: {1}'],pk_out:['انتهى وقت {0}','{0} ran out of time'],pk_soloEnd:['أجبت على {0} صورة','You named {0} pictures'],pk_passes:['تجاوزات: {0}','Passes: {0}'],
@@ -1276,6 +1305,7 @@ ART.sudoku=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" 
 ART.deceit=`<svg viewBox="0 0 120 80"><path d="M28 30c0-10 14-14 32-14s32 4 32 14c0 14-14 26-32 26S28 44 28 30z" fill="#B47CFF"/><path d="M38 30c3-4 9-4 12 0-3 3-9 3-12 0zM70 30c3-4 9-4 12 0-3 3-9 3-12 0z" fill="#0E1626"/><path d="M48 44c8 5 16 5 24 0" stroke="#0E1626" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="74" y="50" width="30" height="20" rx="6" fill="#FFB547"/><text x="89" y="65" font-size="14" text-anchor="middle" font-weight="800" fill="#2B1900">?</text></svg>`;
 ART.memory=ART.pairs;
 ART.pic=`<svg viewBox="0 0 120 80"><rect x="30" y="10" width="60" height="46" rx="8" fill="#1F2E4D"/><circle cx="48" cy="26" r="6" fill="#FFD23F"/><path d="M34 52l18-16 12 10 8-6 14 12z" fill="#35D07F"/><rect x="30" y="60" width="44" height="10" rx="5" fill="#F4F1E8"/><rect x="78" y="60" width="12" height="10" rx="5" fill="#FF8A3D"/></svg>`;
+ART.hhj=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" text-anchor="middle"><rect x="10" y="12" width="44" height="56" rx="12" fill="#22B573"/><text x="32" y="54" font-size="38" fill="#fff">م</text>${[['🧑',20],['🐪',38],['🍎',56]].map(([e,y])=>`<rect x="62" y="${y-12}" width="50" height="15" rx="6" fill="#fff" opacity=".92"/><text x="70" y="${y}" font-size="11">${e}</text><rect x="80" y="${y-6}" width="${[26,20,23][(y-20)/18]}" height="4" rx="2" fill="#2A3A5C"/>`).join('')}</svg>`;
 ART.clock=`<svg viewBox="0 0 120 80"><rect x="18" y="14" width="52" height="46" rx="8" fill="#1E3A5F" stroke="#fff" stroke-width="3"/><circle cx="34" cy="30" r="6" fill="#FFD23F"/><path d="M22 54l14-14 10 9 8-7 12 12z" fill="#2EA44F"/><circle cx="84" cy="44" r="22" fill="#fff"/><circle cx="84" cy="44" r="18" fill="#E5393B"/><path d="M84 32v12l8 6" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="79" y="16" width="10" height="6" rx="2" fill="#fff"/></svg>`;
 ART.rx_green=`<svg viewBox="0 0 120 80"><rect x="40" y="6" width="40" height="68" rx="12" fill="#17223A"/><circle cx="60" cy="24" r="10" fill="#5A2224"/><circle cx="60" cy="52" r="12" fill="#35D07F"/><circle cx="60" cy="52" r="18" fill="#35D07F" opacity=".25"/></svg>`;
 ART.rx_target=`<svg viewBox="0 0 120 80"><circle cx="60" cy="40" r="28" fill="none" stroke="#FF5E5B" stroke-width="6"/><circle cx="60" cy="40" r="16" fill="none" stroke="#FF5E5B" stroke-width="6"/><circle cx="60" cy="40" r="5" fill="#FF5E5B"/><path d="M92 12L66 36" stroke="#F4F1E8" stroke-width="4" stroke-linecap="round"/></svg>`;
@@ -1298,7 +1328,7 @@ ART.unom=unoArt([['#2F6FE0','⊘⊘',-16,38],['#222','+6',0,60],['#222','+10',16
 ART.unof=unoArt([['#F2C200','⟲',-16,38],['#7B3FE4','+5',0,60,'#111'],['#11A8A0','9',16,82,'#111']]);
 
 ART.feud=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="9">${[0,1,2,3,4].flatMap(r=>[0,1].map(c=>`<rect x="${22+c*40}" y="${10+r*13}" width="36" height="10" rx="3" fill="${r<2&&c===0||r===0?'#FFB547':'#1F2E4D'}"/>`)).join('')}<text x="52" y="18" fill="#2B1900" text-anchor="end">1000</text></svg>`;
-const TINT={cards:'var(--c-red)',c400:'var(--c-red)',uno:'var(--c-red)',unom:'var(--c-violet)',unof:'var(--c-yellow)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',clock:'var(--c-red)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
+const TINT={hhj:'var(--c-green)',cards:'var(--c-red)',c400:'var(--c-red)',uno:'var(--c-red)',unom:'var(--c-violet)',unof:'var(--c-yellow)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',clock:'var(--c-red)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
 
 /* drawing shapes (100x100) */
 function starPath(){let s='';for(let i=0;i<10;i++){const r=i%2?16:38,a=-Math.PI/2+i*Math.PI/5;s+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(53+r*Math.sin(a)).toFixed(1)}return s+'Z'}
@@ -1320,6 +1350,7 @@ const TV_MODES=['solo','friends','tv','online'];
 GAMES.push(
 {id:'quiz',sec:'quiz',ready:true,def:0,modes:['solo','friends','tv','online'],diffs:[{k:'r30',lbl:['qzRound',30],n:30,mult:1.3},{k:'r40',lbl:['qzRound',40],n:40,mult:1.5}],run:()=>gQuiz()},
 {id:'sudoku',sec:'sudoku',ready:true,def:0,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'d_easy',holes:36,target:300,mult:1},{k:'normal',lbl:'d_normal',holes:46,target:480,mult:1.4},{k:'hard',lbl:'d_hard',holes:54,target:720,mult:1.8}],run:()=>gSudoku()},
+{id:'hhj',sec:'huroof',ready:true,def:1,modes:TV_MODES,diffs:[{k:'n3',lbl:'hj_d3',n:3,T:120,mult:.8},{k:'n5',lbl:'hj_d5',n:5,T:120,mult:1},{k:'f5',lbl:'hj_f5',n:5,T:60,mult:1.2},{k:'n8',lbl:'hj_d8',n:8,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
 {id:'huroof',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2}],run:()=>gHuroof()},
 {id:'wall',sec:'wall',ready:true,def:0,modes:TV_MODES,diffs:[{k:'face10',lbl:'wr_face10',mode:'face',walls:10,mult:1.3},{k:'face15',lbl:'wr_face15',mode:'face',walls:15,mult:1.4},{k:'race10',lbl:'wr_race',mode:'race',walls:10,mult:1.3},{k:'four',lbl:'wr_four',mode:'four',walls:6,mult:1.6}],run:()=>gWall()},
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
@@ -1791,6 +1822,7 @@ function getQs(kind,n){const uq=M.cfg.opts&&M.cfg.opts.uqs;if(uq&&uq.length)retu
 function hostOpts(cfg,extra){const o={...(cfg.opts||{}),extraTurn:extra};delete o.qids;
   if(o.uqs&&o.uqs.length){if(cfg.game==='quiz')o.x2=qzDoubles(o.uqs,Math.floor(Math.random()*2**31));return o}
   if(cfg.game==='pic'){o.qids=picPick(GAME('pic').diffs[cfg.diffIdx].n,o.cats,true).map(q=>q.id);return o}
+  if(cfg.game==='hhj'){o.lang=L()?'en':'ar';return o}
   if(cfg.game==='clock'){o.qids=picPick(PCK.DECK,o.cats,true).map(q=>q.id);return o}
   if(cfg.game==='quiz'||cfg.game==='deceit'||cfg.game==='survive'){const n=GAME(cfg.game).diffs[cfg.diffIdx].n;const qs=pickQuestions(cfg.game==='survive'?'quiz':cfg.game,n,o.cats||o.cat,true,cfg.game==='survive'?['mc','tf']:o.qts);o.qids=qs.map(q=>q.id);if(cfg.game==='quiz')o.x2=qzDoubles(qs,Math.floor(Math.random()*2**31))}return o}
 const normA=s=>String(s||'').trim().toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/[.,!؟?،]/g,'').replace(/\s+/g,' ');
@@ -2314,7 +2346,7 @@ SCREENS.setup=function(p){
     <div class="setup-art" style="--tint:${TINT[g.id]}">${ART[g.id]}</div>
     <div class="panel"><h3 style="margin-bottom:8px">${t('howTo')}</h3><ul class="rules">${t('r_'+g.id).map(r=>`<li>${r}</li>`).join('')}</ul></div>
     <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t('m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t('m_'+m+'D')}</span></button>`).join('')}</div></div>
-      ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
+      ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
       ${g.diffs.length<2?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
       ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${Object.keys(PAIR_SETS).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
         <div class="toggle" style="border:0;padding-bottom:0"><span>${t('extraTurn')}</span><button class="sw ${settings.extraTurn?'on':''}" id="xt" aria-pressed="${settings.extraTurn}" aria-label="${t('extraTurn')}"></button></div></div>`:''}
@@ -2821,7 +2853,7 @@ const qT=q=>q&&+q.t>=5&&+q.t<=120?+q.t:20;
 const qzLeft=ms=>Math.max(0,Math.min(QZ.T-1,Math.floor(QZ.T-ms/1000)));
 const qzGain=(ms,x2)=>(QZ.BASE+qzLeft(ms))*(x2?2:1);
 const qzBonus=n=>(n>0&&n%6===0?3:0)+(n===10?5:0)+(n===20?10:0);
-const roomCap=gid=>gid==='clock'?pckCap():gid==='spy'?10:gid==='map'||gid==='survive'||gid==='blocks'?LIM().quizCap:gid==='wall'?4:gid==='sudoku'?(isPrem()?4:2):gid==='quiz'||gid==='pic'||gid==='huroof'||/^rx_/.test(gid)?LIM().quizCap:gid==='deceit'?LIM().dcCap:4;
+const roomCap=gid=>gid==='clock'?pckCap():gid==='hhj'?Math.max(4,LIM().quizCap):gid==='spy'?10:gid==='map'||gid==='survive'||gid==='blocks'?LIM().quizCap:gid==='wall'?4:gid==='sudoku'?(isPrem()?4:2):gid==='quiz'||gid==='pic'||gid==='huroof'||/^rx_/.test(gid)?LIM().quizCap:gid==='deceit'?LIM().dcCap:4;
 const TRUE_RE=/^(صح|صحيح|true|yes|نعم)$/i;
 /* option order depends only on the match seed and the question number, so every screen shows the same colours */
 function qzOpts(seed,i,q){const o=q.a.map((txt,k)=>({txt,ok:k===0}));
@@ -3129,6 +3161,157 @@ async function gClockLive(){
   PCV.k=-1;if(NET.isHost)setTimeout(()=>pckDirect(g),0);
   return bzLive(g,t('g_clock'),(st,v)=>{const s=st.s,me=M.tvHost?-1:s.seats.findIndex(x=>x.pid===NET.pid),sc=$('#qzme');if(sc&&me>=0)sc.textContent='✓'+s.solved[me];
     pckView(v,s,qs,me,m=>{if((bzState()||{}).i!==st.i)return;BZL.my.mv={k:s.k,m};NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv}});if(NET.isHost)bzNotify()},!!M.tvHost)})}
+
+/* ----- إنسان حيوان جماد (Name, animal, thing) -----
+   A letter appears; everyone writes a person's name, an animal, a food, a thing and a country that start
+   with it (2 minutes at most). The first player to fill all five and press «خلصت» locks the answers for
+   everybody. Every right word = 10 points; the same word written by two players is removed for both;
+   a word that isn't in the dictionary goes to the other players, who can reject it. The finisher gets
+   +10 if all five of their words count. Highest total after the last letter wins. */
+const HJ={F:['p','a','f','o','c'],VOTE:15,SHOW:6500,LOCKWAIT:3500,
+  AR:'ابتجحخدرزسشصطعفقكلمنهوي',ARH:'ثذضظغ',EN:'ABCDEFGHIJKLMNOPRSTW',ENH:'QUVYZ'};
+const HJW={ar:{
+p:'أحمد أمل أسماء إبراهيم أسامة أنس أيمن آدم إياد إسراء آلاء أمير أمين أنور إيهاب إيناس أمجد أيوب إلياس أروى باسم بسام بلال بكر بشير بشرى بتول بسمة بهاء براء بيان بدر بسمة بثينة تامر توفيق تيسير تمارا تسنيم تالا تقى تميم تركي تغريد ثامر ثائر ثريا ثناء جميل جمال جواد جاد جورج جنى جميلة جهاد جابر جود جيهان حسن حسين حمزة حازم حاتم حنان حلا حياة حمد حامد حسام حليمة خالد خليل خديجة خلود خضر خولة خلف دانة داود ديما دينا دعاء دلال درويش ديانا داليا ذياب ذكرى رامي رائد رشا ريم رنا ربيع رضا رياض رهف رغد رزان روان رامز ريتا زياد زيد زينب زهراء زكريا زين زاهر زهير زينة سامي سعيد سلمى سارة سليم سمير سناء سهى سلطان سعد سيف سوسن سهام شادي شريف شهد شيماء شاكر شوقي شذى شيرين صالح صابر صفاء صبا صلاح صادق صهيب صفية ضياء ضحى ضرغام طارق طلال طه طاهر طيبة ظافر ظريف علي عمر عائشة عبير عادل عماد عصام عمار عبدالله عثمان عفاف علا عزيز غسان غادة غدير غازي غيث غنى فادي فاطمة فراس فؤاد فيصل فرح فهد فايز فريد فدوى قاسم قيس قمر قصي قتيبة كريم كمال كوثر كنان كاظم كندة ليلى لينا لؤي لبنى لمى ليث لانا محمد مريم محمود مصطفى منى مازن ماهر مها مروان مالك مي ميار منصور نور ناصر نبيل نادين نزار نسرين نجيب نوال نهى نايف هاني هادي هشام هبة هند هيثم هالة هدى همام وليد وسيم وائل وفاء وعد ورد وداد يوسف يحيى ياسر ياسمين يزن يارا يونس يعقوب يمنى',
+a:'أسد أرنب أفعى أخطبوط أيل إوز أوزة بطة ببغاء بقرة بومة بعوضة بغل بطريق باندا بجعة برغوث تمساح تيس تنين ثعلب ثور ثعبان جمل جاموس جرادة جراد جرذ جدي حصان حمار حمامة حوت حلزون حرباء حرذون حجل خروف خنزير خفاش خلد خنفساء ديك دجاجة دب دولفين دلفين دودة دبور ذئب ذبابة ذباب ذيب رنة راكون رخ زرافة زرزور زواحف سمكة سنجاب سلحفاة سنونو سرطان سمان شبل شمبانزي شاة شحرور صقر صرصور صوص ضفدع ضبع ضب طاووس طائر طير ظبي عصفور عنكبوت عقرب عجل عقاب عندليب غزال غراب غوريلا فيل فهد فأر فراشة فرس فقمة قرد قط قطة قنفذ قرش قندس كلب كنغر كركدن كوالا كبش كتكوت لاما لقلق ليث ماعز ماموث نمر نسر نعامة نحلة نملة نورس نمس هدهد هر هامستر هيبو وحيد_القرن وعل وزة وروار ورل يمامة يعسوب ياك',
+f:'أرز رز أناناس إجاص أفوكادو بطاطا بطاطس بيض برتقال بندورة بصل بسكويت بيتزا برغر برغل بقلاوة بازلاء بامية باذنجان تفاح تمر توت تين تبولة ثوم جبن جبنة جزر جوز جرجير جوافة حمص حليب حلاوة حلوى خبز خيار خوخ خس دجاج دبس دراق ذرة رمان رقاق زيتون زبدة زعتر زبيب زنجبيل سمك سكر سلطة سبانخ سمبوسة سجق شاي شوكولا شوكولاتة شوربة شاورما شمام شعيرية صنوبر صلصة صيادية طماطم طحينة طحين عسل عنب عدس عصير عجة غريبة فول فلافل فراولة فستق فطائر فتوش فشار فلفل قهوة قرع قرنبيط قشطة كعك كبة كنافة كوسا كيوي كرز كبسة كمثرى كاتو ليمون لحم لبن لوز لبنة لوبياء معكرونة مكرونة موز مشمش منسف ملوخية مقلوبة مربى ملفوف نعناع نقانق نسكافيه هريسة هليون همبرغر ورق_عنب يقطين يانسون يوسفي يخنة',
+o:'إبريق إبرة أريكة باب بيت بطانية برج بالون بطارية تلفاز تلفزيون تلفون تاج ثلاجة ثوب جدار جرس جوال جسر جريدة حائط حجر حقيبة حذاء حبل حاسوب خاتم خزانة خيمة خشب درج دفتر دولاب دمية ذهب راديو رف ريشة زجاج زر زجاجة ساعة سرير سيارة سكين سجادة سلم سرير شباك شمعة شنطة شوكة صحن صندوق صابون صورة ضوء طاولة طائرة طاقية عصا علبة عجلة عود غسالة غطاء غرفة فنجان فرشاة فرن فانوس قلم قميص قفل قارب كرسي كتاب كوب كمبيوتر كرة لوح لمبة لعبة مفتاح مرآة مقص مكتب مخدة مروحة ملعقة نافذة نظارة نقود هاتف هرم هدية وسادة ورقة ولاعة وعاء يافطة',
+c:'أمريكا أميركا بريطانيا إنجلترا انكلترا هولندا سوريا سورية روسيا الصين كوريا التشيك الكونغو أمريكا'},
+en:{
+p:'adam alice amir anna ahmed ben bella bob brian carl carla chris clara daniel david diana dina emma eric eva ethan frank fatima fred fiona george grace gina hana harry hassan helen henry ian isabel isaac jack james jane john julia kate karim kevin kim laura leo lily liam maria mark mary mike mohammed nadia nina noah omar oliver olivia paul peter rami rana rose ryan sam sara sophia steve tom tara tony umar victor vera walid will william yara yusuf zaid zoe',
+a:'ant ape bat bear bee bird bison buffalo butterfly camel cat cheetah chicken cow crab crocodile crow deer dog dolphin donkey duck eagle eel elephant falcon ferret fish flamingo fox frog giraffe goat goose gorilla hamster hare hawk hen hippo horse hyena iguana jaguar jellyfish kangaroo koala ladybug lamb leopard lion lizard llama lobster monkey moose mosquito mouse octopus ostrich otter owl ox panda parrot peacock penguin pig pigeon rabbit raccoon rat rhino rooster seal shark sheep snail snake spider squirrel swan tiger turkey turtle walrus wasp whale wolf yak zebra',
+f:'apple avocado bacon banana bean beef bread broccoli burger butter cake carrot cheese cherry chicken chips chocolate coffee cookie corn cucumber date donut egg eggplant falafel fig fish fries garlic grape honey hummus icecream jam juice kebab kiwi lemon lettuce lime mango meat melon milk mushroom noodles nuts olive onion orange pasta peach pear peas pepper pie pineapple pizza popcorn potato pumpkin rice salad salmon sandwich soup spinach steak strawberry sugar sushi tea toast tomato tuna waffle watermelon yogurt',
+o:'bag ball balloon basket bed bell bench bike blanket book bottle bowl box brick broom brush bucket button cable candle car chair clock coin comb computer cup curtain desk door drum fan fork glass glove guitar hammer hat helmet jar jacket kettle key knife ladder lamp laptop lock mirror mug nail needle notebook oven pan paper pen pencil phone pillow plate pot radio ring rope ruler scissors shelf shoe sofa spoon stone table tent tv umbrella vase wallet watch window',
+c:'usa america uk england britain holland korea russia'}};
+let HJD=null;
+const hjNorm=w=>String(w||'').toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/^the /,'').replace(/\s+/g,'').trim();
+function hjDict(){if(HJD)return HJD;HJD={};const by={ar:{},en:{}};
+  HJ.F.forEach(f=>{const m=new Map();HJD[f]=m;const add=(w,lang)=>{const n=hjNorm(w);if(n.length<2)return;const id=/^ال/.test(n)&&n.length>3?n.slice(2):n;[n,id,'ال'+id].forEach(v=>{if(!m.has(v))m.set(v,id)});(by[lang][f]=by[lang][f]||[]).push(w)};
+    ['ar','en'].forEach(l=>HJW[l][f].split(/\s+/).forEach(w=>w&&add(w.replace(/_/g,' '),l)))
+    if(f==='c')COUNTRIES.forEach(c=>{if(c[2])add(c[2],'ar');if(c[3])add(c[3],'en')})});
+  HJD.by=by;return HJD}
+const hjLetterN=l=>hjNorm(l);
+function hjStarts(w,letter){const n=hjNorm(w),l=hjLetterN(letter);if(!n||!l)return false;return n.startsWith(l)||(/^ال/.test(n)&&n.slice(2).startsWith(l))}
+/* the word's identity, so «الأسد» and «أسد» count as the same word */
+function hjId(f,w){const n=hjNorm(w),m=hjDict()[f];return m.get(n)||(/^ال/.test(n)&&n.length>3?n.slice(2):n)}
+const hjKnown=(f,w)=>hjDict()[f].has(hjNorm(w));
+function hjLetters(n,R,lang,hard){const s=[...(lang==='en'?HJ.EN+(hard?HJ.ENH:''):HJ.AR+(hard?HJ.ARH:''))];return pckShuf(s,R).slice(0,n)}
+function hjBotWord(f,letter,lang,R){let a=(hjDict().by[lang][f]||[]).filter(w=>hjStarts(w,letter));if(f==='c'&&a.length>3&&R()<.75){const b=a.filter(w=>w.length<12).slice(0,Math.max(2,Math.ceil(a.length/2)));if(b.length)a=b}return a.length?a[Math.floor(R()*a.length)]:''}
+/* statuses: e empty · x wrong letter · d written by another player too · ok in the dictionary
+   u not in the dictionary (players vote) → ua accepted / r rejected · u5 solo, not in the dictionary (5 points) */
+function hjScore(entries,letter){
+  const cells={},ids=entries.map(e=>HJ.F.map((f,i)=>{const w=String(e.w[i]||'').trim();return w&&hjStarts(w,letter)?hjId(f,w):null}));
+  entries.forEach((e,j)=>{cells[e.pid]=HJ.F.map((f,i)=>{const w=String(e.w[i]||'').trim().slice(0,30);
+    if(!hjNorm(w))return{w:'',s:'e'};if(!ids[j][i])return{w,s:'x'};
+    if(ids.some((x,k)=>k!==j&&x[i]===ids[j][i]))return{w,s:'d'};
+    return{w,s:hjKnown(f,w)?'ok':'u'}})});
+  return cells}
+const hjPts=s=>s==='ok'||s==='ua'?10:s==='u5'?5:0;
+const hjSum=c=>(c||[]).reduce((a,x)=>a+hjPts(x.s),0);
+const hjFull=c=>(c||[]).every(x=>hjPts(x.s)>0);
+
+/* the five boxes. onDone(words) when the player presses «خلصت»; HJ.draft always holds what is typed */
+function hjForm(v,letter,leftMs,onDone,head){
+  HJ.draft=['','','','',''];const dl=performance.now()+leftMs;
+  v.innerHTML=`<div class="hj">${head||''}<div class="hj-top"><div class="hj-letter">${esc(letter)}</div><div class="hj-time tnum" id="hjt">${fmtClock(leftMs)}</div></div>
+    <form class="hj-form" id="hjf" autocomplete="off">${HJ.F.map((f,i)=>`<label class="hj-row"><span>${t('hj_'+f)}</span><input type="text" maxlength="30" dir="auto" data-hj="${i}" placeholder="${esc(letter)}…" enterkeyhint="${i<4?'next':'done'}"></label>`).join('')}
+    <button class="btn primary block" id="hjdone" type="submit" disabled>✋ ${t('hj_done')}</button><p class="small muted" id="hjm" style="text-align:center;margin:0">${t('hj_fill')}</p></form></div>`;
+  const ins=$$('[data-hj]',v),btn=$('#hjdone',v),msg=$('#hjm',v);
+  const check=()=>{HJ.draft=ins.map(x=>x.value);const bad=ins.filter(x=>x.value.trim()&&!hjStarts(x.value,letter));ins.forEach(x=>x.classList.toggle('bad',bad.includes(x)));
+    const full=ins.every(x=>x.value.trim());btn.disabled=!full;msg.textContent=bad.length?t('hj_letterOnly',letter):full?t('hj_ready'):t('hj_fill')};
+  ins.forEach((x,i)=>{x.oninput=check;x.onkeydown=e=>{if(e.key==='Enter'&&i<4){e.preventDefault();ins[i+1].focus()}}});
+  $('#hjf',v).onsubmit=e=>{e.preventDefault();check();if(btn.disabled)return;ins.forEach(x=>x.disabled=true);btn.disabled=true;sfx('good');onDone(HJ.draft.slice())};
+  setTimeout(()=>{try{ins[0].focus()}catch(e){}},80);
+  const tick=()=>{const el=$('#hjt',v);if(!el||!document.body.contains(el))return;const l=dl-performance.now();el.textContent=fmtClock(l);el.classList.toggle('low',l<15000);if(l>0)requestAnimationFrame(tick)};tick();
+  return{lock:txt=>{ins.forEach(x=>x.disabled=true);btn.disabled=true;msg.textContent=txt;msg.style.color='var(--accent)'}}}
+
+/* results table; vote = {me, sel:Set of 'pid:i', tap(key)} lets players reject words that aren't in the dictionary */
+function hjTable(rows,cells,o){o=o||{};
+  return `<div class="hj-tbl-wrap"><table class="hj-tbl"><colgroup><col class="n">${HJ.F.map(()=>'<col>').join('')}<col class="s"></colgroup><thead><tr><th></th>${HJ.F.map(f=>`<th>${t('hj_'+f)}</th>`).join('')}<th>+</th></tr></thead><tbody>${rows.map(r=>{const c=cells[r.pid]||[];
+    return `<tr class="${r.pid===o.me?'me':''}"><th dir="auto">${esc(r.av||'')} ${r.pid===o.me?t('youTag'):esc(r.nm||'?')}${o.by===r.pid?' ✋':''}</th>${c.map((x,i)=>{const key=r.pid+':'+i,can=o.vote&&x.s==='u'&&r.pid!==o.me,on=o.sel&&o.sel.has(key);
+      return `<td class="hj-${x.s}${on?' rej':''}" ${can?`data-hjv="${key}"`:''} dir="auto">${x.w?esc(x.w):'—'}${can?`<i>${on?'👎':'?'}</i>`:''}<small>${t('hj_s_'+x.s)}</small></td>`}).join('')}<td class="tnum"><b>${hjSum(c)+(o.bonus===r.pid?10:0)}</b></td></tr>`}).join('')}</tbody></table></div>`}
+
+/* solo: you and two computer players */
+async function gHhj(){
+  if(M.net)return gHhjLive();
+  const id=M.id,d=M.diff,R=Math.random,lang=L()?'en':'ar',letters=hjLetters(d.n,R,lang,d.hard);
+  if(!M.players.some(p=>p.isBot))[[t('hj_bot1'),'🦊',.75],[t('hj_bot2'),'🐼',.55]].forEach((b,i)=>M.players.push({id:'bot'+i,name:b[0],avatar:b[1],col:PCOL[i+1],isBot:true,skill:b[2],score:0}));
+  M.solo=false;M.showTurn=false;M.players.forEach(p=>{p.score=0;p.scoreText='0';p.hid=p.isMe?'me':p.id});
+  gameShell();renderPlayers();const board=$('#gboard'),foot=$('#gfoot');foot.innerHTML='';
+  const rows=M.players.map(p=>({pid:p.hid,nm:p.name,av:p.avatar}));
+  for(let r=0;r<letters.length;r++){const letter=letters[r];status(t('hj_round',r+1,letters.length));
+    const bots=M.players.filter(p=>p.isBot).map(p=>{const w=HJ.F.map(f=>R()<p.skill?hjBotWord(f,letter,lang,R):'');return{p,w,at:w.every(Boolean)?(22+R()*(1.25-p.skill)*110)*1000:1e12}});
+    const first=bots.slice().sort((a,b)=>a.at-b.at)[0],T=d.T*1000;
+    const res=await new Promise(res=>{let done=false;const t0=performance.now();
+      const f=hjForm(board,letter,T,w=>{if(done)return;done=true;res({w,by:'me'})});
+      const iv=setInterval(()=>{if(!alive(id)){clearInterval(iv);done=true;return res(null)}const el=performance.now()-t0;
+        if(!done&&first&&el>=first.at&&first.at<T){done=true;clearInterval(iv);f.lock(t('hj_lockBy',first.p.name));sfx('bad');setTimeout(()=>res({w:HJ.draft.slice(),by:first.p.id}),1200)}
+        else if(!done&&el>=T){done=true;clearInterval(iv);f.lock(t('hj_timeUp'));setTimeout(()=>res({w:HJ.draft.slice(),by:null}),1000)}
+        else if(done)clearInterval(iv)},100)});
+    if(!res||!alive(id))return;
+    const cells=hjScore([{pid:'me',w:res.w},...bots.map(b=>({pid:b.p.id,w:b.w}))],letter);
+    cells.me.forEach(x=>{if(x.s==='u')x.s='u5'});
+    const bonus=res.by&&hjFull(cells[res.by])?res.by:null;
+    M.players.forEach(p=>{p.score+=hjSum(cells[p.hid])+(bonus===p.hid?10:0);p.scoreText=p.score});renderPlayers();
+    board.innerHTML=`<div class="hj"><div class="hj-top"><div class="hj-letter">${esc(letter)}</div><p class="hj-sub">${t('hj_roundRes',r+1)}</p></div>${hjTable(rows,cells,{me:'me',by:res.by,bonus})}${bonus?`<p class="small" style="text-align:center">✋ ${t('hj_bonus')}</p>`:''}
+      <button class="btn primary block" id="hjn">${r<letters.length-1?t('hj_next'):t('hj_final')}</button></div>`;
+    sfx(hjSum(cells.me)>=30?'good':'tap');
+    await new Promise(res=>{const b=$('#hjn',board);b.onclick=()=>{sfx('tap');res()};setTimeout(res,15000)});if(!alive(id))return}
+  if(typeof confetti==='function'&&M.players.slice().sort((a,b)=>b.score-a.score)[0].isMe)confetti();
+  finish({order:M.players.map(p=>({p,val:p.score,txt:p.score+' '+t('pts')}))})}
+
+/* live room: the host's phone gives the letters, collects the words, counts the votes and the points */
+async function hjDirect(g){
+  const run=++BZD.run,{live,pub,ans,here}=bzHelpers(g,run),d=GAME('hhj').diffs[g.cfg.diffIdx]||{n:5,T:120},R=mulberry(g.seed),letters=hjLetters(d.n,R,g.cfg.opts.lang||'ar',d.hard);
+  const ps=g.order.map(x=>({pid:x.pid,score:0}));let k=0;BZD.st=null;await sleep(1500);
+  const lb=()=>ps.map(p=>[p.pid,p.score,0,0,0,p.score,p.score+' '+t('pts')]).sort((a,b)=>b[1]-a[1]);
+  for(let r=0;r<letters.length;r++){if(!live())return;const letter=letters[r],T=d.T*1000,t0=Date.now();
+    pub({ph:'w',i:++k,r,n:letters.length,L:letter,left:T,lb:lb()});
+    const wd=pid=>{const a=ans(pid,'w'+r);return a&&Array.isArray(a.w)?a:null};let by=null;
+    await until(()=>{if(!live())return true;const f=ps.find(p=>{const a=wd(p.pid);return a&&a.done});if(f){by=f.pid;return true}return ps.every(p=>!here(p.pid))},T);
+    if(!live())return;
+    pub({ph:'l',i:++k,r,n:letters.length,L:letter,by,lb:lb()});
+    await until(()=>!live()||ps.every(p=>!here(p.pid)||wd(p.pid)),HJ.LOCKWAIT);if(!live())return;
+    const cells=hjScore(ps.map(p=>({pid:p.pid,w:(wd(p.pid)||{w:[]}).w})),letter);
+    const unk=[];ps.forEach(p=>cells[p.pid].forEach((x,i)=>{if(x.s==='u')unk.push(p.pid+':'+i)}));
+    if(unk.length&&ps.filter(p=>here(p.pid)).length>1){
+      pub({ph:'v',i:++k,r,n:letters.length,L:letter,by,cells,left:HJ.VOTE*1000,lb:lb()});
+      const vt=pid=>{const a=ans(pid,'v'+r);return a&&Array.isArray(a.x)?a:null};
+      await until(()=>!live()||ps.every(p=>!here(p.pid)||(vt(p.pid)||{}).ok),HJ.VOTE*1000+600);if(!live())return;
+      unk.forEach(key=>{const [pid,i]=key.split(':'),voters=ps.filter(p=>p.pid!==pid&&here(p.pid)),no=voters.filter(p=>((vt(p.pid)||{}).x||[]).includes(key)).length;
+        cells[pid][+i].s=voters.length&&no*2>voters.length?'r':'ua'})}
+    else unk.forEach(key=>{const [pid,i]=key.split(':');cells[pid][+i].s='ua'});
+    const bonus=by&&hjFull(cells[by])?by:null;ps.forEach(p=>p.score+=hjSum(cells[p.pid])+(bonus===p.pid?10:0));
+    BZD.skip=false;pub({ph:'r',i:++k,r,n:letters.length,L:letter,by,bonus,cells,lb:lb()});
+    await until(()=>!live()||BZD.skip,HJ.SHOW+(r===letters.length-1?1500:0))}
+  if(!live())return;pub({ph:'e',i:++k,lb:lb()})}
+async function gHhjLive(){
+  const g=NET.game,who={};g.order.forEach(x=>who[x.pid]=x);const rows=g.order.map(x=>({pid:x.pid,nm:x.nm,av:x.av}));
+  if(NET.isHost)setTimeout(()=>hjDirect(g),0);
+  const tv=!!M.tvHost,me=tv?null:NET.pid,name=pid=>pid===me?t('youTag'):esc((who[pid]||{}).nm||'?');
+  const send=(key,val)=>bzSend(g,key,val);
+  return bzLive(g,t('g_hhj'),(st,v)=>{const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
+    const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('hj_round',st.r+1,st.n);
+    if(st.ph==='w'){
+      if(tv){const dl=performance.now()+st.left;v.innerHTML=`<div class="hj tv"><div class="hj-top"><div class="hj-letter big">${esc(st.L)}</div><div class="hj-time tnum" id="hjt">${fmtClock(st.left)}</div></div><p class="hj-sub">${t('hj_tvWrite')}</p></div>`;
+        const tick=()=>{const el=$('#hjt',v);if(!el||!document.body.contains(el))return;const l=dl-performance.now();el.textContent=fmtClock(l);if(l>0)requestAnimationFrame(tick)};tick();return}
+      hjForm(v,st.L,st.left,w=>{if((bzState()||{}).i!==st.i)return;send('w'+st.r,{w,done:true})});return}
+    if(st.ph==='l'){
+      if(!tv){const mine=BZL.my.a['w'+st.r];if(!mine)send('w'+st.r,{w:(HJ.draft||[]).slice(),done:false})}
+      $$('[data-hj]',v).forEach(x=>x.disabled=true);const b=$('#hjdone',v);if(b)b.disabled=true;
+      const txt=st.by?(st.by===me?t('hj_youDone'):t('hj_lockBy',name(st.by))):t('hj_timeUp');const m=$('#hjm',v);
+      if(m){m.textContent=txt;m.style.color='var(--accent)'}else v.innerHTML=`<div class="hj ${tv?'tv':''}"><div class="hj-top"><div class="hj-letter ${tv?'big':''}">${esc(st.L)}</div></div><p class="hj-sub">${txt}</p></div>`;
+      sfx(st.by===me?'good':'bad');return}
+    if(st.ph==='v'){const sel=new Set(),dl=performance.now()+st.left;
+      const draw=()=>{v.innerHTML=`<div class="hj ${tv?'tv':''}"><div class="hj-top"><div class="hj-letter">${esc(st.L)}</div><div class="hj-time tnum" id="hjt">${fmtClock(dl-performance.now())}</div></div>
+        <p class="hj-sub">${tv?t('hj_tvVote'):t('hj_voteHelp')}</p>${hjTable(rows,st.cells,{me,vote:!tv,sel,by:st.by})}${tv?'':`<button class="btn primary block" id="hjok">${t('hj_voteOk')}</button>`}</div>`;
+        $$('[data-hjv]',v).forEach(c=>c.onclick=()=>{const key=c.dataset.hjv;sel.has(key)?sel.delete(key):sel.add(key);sfx('tap');send('v'+st.r,{x:[...sel],ok:false});draw()});
+        const ok=$('#hjok',v);if(ok)ok.onclick=()=>{send('v'+st.r,{x:[...sel],ok:true});ok.disabled=true;ok.textContent=t('hj_voteSent')};
+        const tick=()=>{const el=$('#hjt',v);if(!el||!document.body.contains(el))return;el.textContent=fmtClock(dl-performance.now());if(dl>performance.now())requestAnimationFrame(tick)};tick()};
+      draw();return}
+    if(st.ph==='r'){v.innerHTML=`<div class="hj ${tv?'tv':''}"><div class="hj-top"><div class="hj-letter">${esc(st.L)}</div><p class="hj-sub">${t('hj_roundRes',st.r+1)}</p></div>${hjTable(rows,st.cells,{me,by:st.by,bonus:st.bonus})}
+      ${st.bonus?`<p class="small" style="text-align:center">✋ ${t('hj_bonusBy',name(st.bonus))}</p>`:''}
+      <div class="hj-lb">${(st.lb||[]).map((x,i)=>`<span class="${x[0]===me?'me':''}">${i+1}. ${name(x[0])} <b class="tnum">${x[1]}</b></span>`).join('')}</div></div>`;
+      sfx(me&&hjSum(st.cells[me])>=30?'good':'tap')}})}
 
 /* ----- reaction games ----- */
 async function gReact(){
