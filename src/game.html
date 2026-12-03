@@ -332,6 +332,9 @@ table.lb tr:last-child td{border-bottom:0}
 .pk-ev{text-align:center;min-height:20px;margin:0;font-weight:700}
 .pk-who{text-align:center;font-weight:800;margin:0;padding:6px 10px;border-radius:12px}.pk-who.mine{background:var(--accent);color:#2B1900}
 .pk-end{text-align:center;padding:30px 0}
+.drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
+.drop-hint{font-size:12px;color:var(--muted);text-align:center}
 .hj{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}
 .hj-top{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .hj-letter{width:64px;height:64px;border-radius:18px;background:var(--c-green,#22B573);color:#fff;font-family:var(--f-display);font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(34,181,115,.35)}
@@ -1230,7 +1233,7 @@ tvJoin:['ادخل من هاتفك','Join from your phone'],tvJoinHow:['امسح 
 tvWaitP:['بانتظار انضمام اللاعبين…','Waiting for players to join…'],tvFull:['ملء الشاشة','Full screen'],tvEnd:['إنهاء الجولة','End round'],tvEndQ:['إنهاء الجولة للجميع؟','End the round for everyone?'],
 tvGuest:['المقدّم يعرض الأسئلة على الشاشة، وأنت تجيب من هنا بالألوان.','The host shows the questions on the screen; you answer here by colour.'],
 catsPick:['اختر فئة أو أكثر','Pick one or more categories'],
-adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
+adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
 adm_cats:['فئات المشتركين','Premium categories'],adm_catsHint:['اضغط على الفئة لتصبح للمشتركين فقط (👑) أو لتعود مجانية.','Tap a category to make it Premium-only (👑) or free again.'],
 premActive:['أنت مشترك في بريميوم','You are a Premium member'],premUntil:['حتى {0}','Until {0}'],premLocked:['هذه الميزة في بريميوم','This is a Premium feature'],premGet:['الباقات','Plans'],
 premTest:['وضع التجربة','Test mode'],premTestD:['الدفع غير مربوط بعد لأنه يحتاج حسابات المتاجر. فعّل اشتراكاً تجريبياً لترى الميزات المفتوحة.','Payments are not connected yet; they need the store accounts. Turn on a test subscription to see the unlocked features.'],
@@ -5216,8 +5219,22 @@ const admLive=()=>!!(ACC.client()&&ADM.ok);
 async function uploadImg(file){const sb=ACC.client();if(!sb||!ACC.user){toast(t('adm_upLogin'));return null}
   try{const bmp=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),name=(ADM.ok?'':'u/'+ACC.user.id+'/')+newQid()+'.jpg';
-    const {error}=await sb.storage.from('qimg').upload(name,blob,{contentType:'image/jpeg',upsert:true});if(error)throw error;
-    return sb.storage.from('qimg').getPublicUrl(name).data.publicUrl}catch(e){toast(t('adm_upFail'));return null}}
+    const {error}=await sb.storage.from('qimg').upload(name,blob,{contentType:'image/jpeg'});if(error)throw error;
+    return sb.storage.from('qimg').getPublicUrl(name).data.publicUrl}catch(e){console.warn('upload',e);toast(t('adm_upFail')+(e&&e.message?' ('+e.message+')':''));return null}}
+/* drag & drop / paste: an image file from the computer, or an image dragged from another website.
+   A picture from another site is copied into our storage when that site allows it, otherwise its link is used. */
+function dropUrl(dt){if(!dt)return'';const h=dt.getData('text/html');if(h){const m=h.match(/<img[^>]+src=["']([^"']+)["']/i);if(m&&/^https?:/i.test(m[1]))return m[1].replace(/&amp;/g,'&')}
+  const u=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split(/\s+/).find(x=>/^https?:\/\//i.test(x));return u||''}
+async function imgFromUrl(u){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;return await uploadImg(b)||u}catch(e){return u}}
+function imgDrop(zone,set){if(!zone)return;const on=v=>zone.classList.toggle('drop-on',v);
+  const take=async dt=>{const f=[...(dt.files||[])].find(x=>/^image\//.test(x.type));let url=null;zone.classList.add('drop-busy');
+    try{if(f)url=await uploadImg(f);else{const u=dropUrl(dt);if(u)url=await imgFromUrl(u);else toast(t('adm_dropNone'))}}finally{zone.classList.remove('drop-busy')}
+    if(url){set(url);toast(t('adm_dropOk'))}};
+  ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';on(true)}));
+  ['dragleave','dragend'].forEach(ev=>zone.addEventListener(ev,e=>{if(!zone.contains(e.relatedTarget))on(false)}));
+  zone.addEventListener('drop',e=>{e.preventDefault();on(false);take(e.dataTransfer)});
+  zone.addEventListener('paste',e=>{const dt=e.clipboardData;if(!dt)return;if([...dt.files||[]].some(x=>/^image\//.test(x.type))||/<img/i.test(dt.getData('text/html')||'')){e.preventDefault();take(dt)}})}
+const dropHint=()=>`<div class="drop-hint">⇩ ${t('adm_dropHint')}</div>`;
 const newQid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const qData=q=>q.kind==='quiz'?{q:q.q,a:q.a,t:q.t||20,img:q.img||'',aimg:q.aimg||'',x2:!!q.x2,qt:q.qt||'',alt:q.alt||[],en:q.en||null}:{q:q.q,a:q.a,f:q.f,alt:q.alt,img:q.img||'',aimg:q.aimg||''};
 async function admSave(list){
@@ -5314,7 +5331,7 @@ function adForm(a,done){a=a||{title:'',img:'',url:'',active:true,starts:null,end
   modal(`<form class="stack" id="adf"><h3>${a.id?t('aa_edit'):t('aa_new')}</h3>
     <label class="field">${t('aa_adv')}<input type="text" id="a-adv" maxlength="60" value="${esc(a.advertiser||'')}"></label>
     <label class="field">${t('aa_title')}<input type="text" id="a-t" maxlength="60" value="${esc(a.title||'')}"></label>
-    <label class="field">${t('aa_img')}<input type="url" id="f-img" dir="ltr" placeholder="https://…" value="${esc(a.img||'')}"></label>
+    <label class="field">${t('aa_img')}<input type="url" id="f-img" dir="ltr" placeholder="https://…" value="${esc(a.img||'')}">${dropHint()}</label>
     <div class="row wrap" style="gap:8px">${ACC.client()?`<label class="btn sm" style="cursor:pointer">${t('adm_upload')}<input type="file" id="f-up" accept="image/*" hidden></label>`:''}<img id="f-prev" alt="" style="max-height:50px;max-width:100%;border-radius:6px;${a.img?'':'display:none'}" src="${esc(a.img||'')}"></div>
     <p class="small muted" style="margin:0">${t('aa_size')}</p>
     <label class="field">${t('aa_url')}<input type="url" id="a-u" dir="ltr" placeholder="https://…" value="${esc(a.url||'')}"></label>
@@ -5327,6 +5344,7 @@ function adForm(a,done){a=a||{title:'',img:'',url:'',active:true,starts:null,end
     $$('[data-cc]',m).forEach(b=>b.onclick=()=>{const c=b.dataset.cc;if(ccs.has(c))ccs.delete(c);else ccs.add(c);b.classList.toggle('on',ccs.has(c))});
     fi.oninput=()=>{pv.src=fi.value;pv.style.display=fi.value?'':'none'};
     if(up)up.onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url){fi.value=url;pv.src=url;pv.style.display=''}};
+    imgDrop(fi.closest('.field')||fi.parentElement,url=>{fi.value=url;pv.src=url;pv.style.display=''});
     $('#adf',m).onsubmit=async e=>{e.preventDefault();const img=qn(fi.value),url=qn($('#a-u',m).value);if(!/^https:\/\//i.test(img)){toast(t('aa_needImg'));return}
       const d=v=>v?new Date(v+'T00:00:00').toISOString():null,de=v=>v?new Date(v+'T23:59:59').toISOString():null;
       const rec={title:qn($('#a-t',m).value),img,url:/^https?:\/\//i.test(url)?url:'',starts:d($('#a-s',m).value),ends:de($('#a-e',m).value),weight:Math.max(1,Math.min(10,+$('#a-w',m).value||1)),active:$('#a-on',m).checked,advertiser:qn($('#a-adv',m).value),countries:ccs.size?[...ccs]:null,max_impressions:+$('#a-max',m).value>0?Math.floor(+$('#a-max',m).value):null};
@@ -5640,21 +5658,22 @@ function redeemModal(done){modal(`<form class="stack" id="rdf"><h3>${t('rd_title
     close();sfx('win');confetti();toast(r.kind==='days'?t('rd_okDays',dN(r.days)):r.kind==='percent'?t('rd_okPct',r.percent):t('rd_okGames',(r.games||[]).map(g=>t('g_'+g)).join('، ')));done&&done()}})}
 
 /* ----- questions ----- */
-const imgFields=(q,a)=>{const p=a?'a':'',v=(a?q.aimg:q.img)||'';return`<label class="field">${t(a?'adm_aimg':'adm_img')}<input type="url" id="f-${p}img" dir="ltr" placeholder="https://… ${t('adm_opt')}" value="${esc(v)}"></label>
+const imgFields=(q,a)=>{const p=a?'a':'',v=(a?q.aimg:q.img)||'';return`<label class="field">${t(a?'adm_aimg':'adm_img')}<input type="url" id="f-${p}img" dir="ltr" placeholder="https://… ${t('adm_opt')}" value="${esc(v)}">${dropHint()}</label>
     <div class="row wrap" style="gap:8px">${ACC.client()?`<label class="btn sm" style="cursor:pointer">${t('adm_upload')}<input type="file" id="f-${p}up" accept="image/*" hidden></label>`:''}<img id="f-${p}prev" alt="" style="max-height:60px;border-radius:8px;${v?'':'display:none'}" src="${esc(v)}"></div>`};
 /* a picture for the picture games: image (upload, link or an emoji), the right answer and other accepted spellings */
 function admPicForm(kind,q,done,o){o=o||{};const isNew=!q;q=q||{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),cat:o.cat||'',a:[''],alt:[],img:'',emo:'',src:'r'};
   const cats=picCats();
   modal(`<form class="stack" id="pf"><h3>🖼 ${isNew?t('adm_add'):t('adm_edit')}</h3>
     <label class="field">${t('category')}<input type="text" id="p-cat" list="p-cats" maxlength="30" value="${esc(q.cat||o.cat||'')}"><datalist id="p-cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
-    <div class="pk-prev" id="p-prev">${q.img?`<img src="${esc(q.img)}" alt="">`:esc(q.emo||'🖼')}</div>
-    <div class="row wrap" style="gap:8px"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="p-up" accept="image/*" hidden></label><input type="url" id="p-img" placeholder="https://…" dir="ltr" value="${esc(q.img||'')}" style="flex:1;min-width:160px"><input type="text" id="p-emo" maxlength="8" placeholder="🙂" value="${esc(q.emo||'')}" style="width:70px;text-align:center"></div>
+    <div id="p-drop" class="drop-zone"><div class="pk-prev" id="p-prev">${q.img?`<img src="${esc(q.img)}" alt="">`:esc(q.emo||'🖼')}</div>
+    <div class="row wrap" style="gap:8px"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="p-up" accept="image/*" hidden></label><input type="url" id="p-img" placeholder="https://…" dir="ltr" value="${esc(q.img||'')}" style="flex:1;min-width:160px"><input type="text" id="p-emo" maxlength="8" placeholder="🙂" value="${esc(q.emo||'')}" style="width:70px;text-align:center"></div>${dropHint()}</div>
     <label class="field">${t('pk_answer')}<input type="text" id="p-a" maxlength="40" value="${esc(q.a[0]||'')}" dir="auto"></label>
     <label class="field">${t('pk_alt')}<input type="text" id="p-alt" maxlength="200" value="${esc((q.alt||[]).join('، '))}" dir="auto" placeholder="${t('pk_altPh')}"></label>
     <div class="row" style="justify-content:space-between;flex-wrap:wrap">${isNew?'<span></span>':`<button type="button" class="btn ghost sm" id="p-del" style="color:var(--bad)">${t('remove')}</button>`}<div class="row"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary">${t('save')}</button></div></div></form>`,(m,close)=>{
     const prev=()=>{const u=$('#p-img',m).value.trim(),e=$('#p-emo',m).value.trim();$('#p-prev',m).innerHTML=u?`<img src="${esc(u)}" alt="">`:esc(e||'🖼')};
     $('[data-c]',m).onclick=close;$('#p-img',m).oninput=prev;$('#p-emo',m).oninput=prev;
     $('#p-up',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url){$('#p-img',m).value=url;prev()}};
+    imgDrop($('#p-drop',m),url=>{$('#p-img',m).value=url;prev()});
     const del=$('#p-del',m);if(del)del.onclick=async()=>{close();if(await confirmBox(t('adm_delQ'),t('remove'))&&await admDelete(q)){toast(t('adm_deleted'));done()}};
     $('#pf',m).onsubmit=async e=>{e.preventDefault();const cat=qn($('#p-cat',m).value),img=qn($('#p-img',m).value),emo=qn($('#p-emo',m).value),a=qn($('#p-a',m).value);
       if(!cat||!a||(!img&&!emo)){toast(t('pk_need'));return}if(img&&!/^https:\/\//i.test(img)){toast(t('pk_need'));return}
@@ -5694,7 +5713,7 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     const ad=$('#adm-add');if(ad)ad.onclick=()=>FORM(st.tab,null,render,{cat:st.cat});
     const aq=$('#adm-addq');if(aq)aq.onclick=()=>FORM(st.tab,null,render,{});
     $$('[data-del]').forEach(b=>b.onclick=async()=>{const q=bankRaw(b.dataset.del);if(!q)return;if(await confirmBox(t('adm_delQ'),t('remove'))&&await admDelete(q)){toast(t('adm_deleted'));render()}});
-    const ci=$('#c-img');if(ci)ci.onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url&&await setCatImg(st.cat,url))render()};
+    const ci=$('#c-img');if(ci)imgDrop(ci.closest('.card')||ci.parentElement,async url=>{if(await setCatImg(st.cat,url))render()});if(ci)ci.onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url&&await setCatImg(st.cat,url))render()};
     const cx=$('#c-imgx');if(cx)cx.onclick=async()=>{if(await setCatImg(st.cat,''))render()};
     const cp=$('#c-prem');if(cp)cp.onclick=async()=>{if(await setFreeCat(st.cat,!freeCat(st.cat)))render()};
     const cr=$('#c-ren');if(cr)cr.onclick=()=>nameModal(t('cat_rename'),st.cat,async v=>{const n=await renameCat(st.cat,v);if(!n)return false;st.cat=n;toast(t('adm_saved'));render()});
@@ -5740,6 +5759,7 @@ function admForm(kind,q,done,o){
     $('#f-x',m).onclick=close;
     ['','a'].forEach(p=>{const up=$('#f-'+p+'up',m),fi=$('#f-'+p+'img',m),pv=$('#f-'+p+'prev',m);if(!fi)return;
       if(up)up.onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url){fi.value=url;pv.src=url;pv.style.display=''}};
+      imgDrop(fi.closest('.field')||fi.parentElement,url=>{fi.value=url;pv.src=url;pv.style.display=''});
       fi.oninput=()=>{pv.src=fi.value;pv.style.display=fi.value?'':'none'}});
     const del=$('#f-del',m);if(del)del.onclick=async()=>{close();if(await confirmBox(t('adm_delQ'),t('remove'))&&await (o.del||admDelete)(q)){toast(t('adm_deleted'));done()}};
     $('#qf',m).onsubmit=async e=>{e.preventDefault();if(!o.save&&q.src==='r'&&!admLive()){toast(t('adm_needLogin'));return}const cat=$('#f-cat',m).value;let nq;

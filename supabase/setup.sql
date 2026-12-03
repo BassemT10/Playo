@@ -469,3 +469,15 @@ drop policy if exists "own seen add" on public.user_seen;
 create policy "own seen read" on public.user_seen for select using (auth.uid()=user_id);
 create policy "own seen add" on public.user_seen for insert with check (auth.uid()=user_id);
 grant select,insert on public.user_seen to authenticated;
+
+-- question images: admins anywhere, players under u/<their id>/ (select is needed by the storage API)
+drop policy if exists "owner uploads question images" on storage.objects;
+drop policy if exists "owner updates question images" on storage.objects;
+drop policy if exists "owner reads question images" on storage.objects;
+create policy "owner uploads question images" on storage.objects for insert to authenticated
+  with check (bucket_id='qimg' and (public.is_admin() or ((storage.foldername(name))[1]='u' and (storage.foldername(name))[2]=auth.uid()::text)));
+create policy "owner updates question images" on storage.objects for update to authenticated
+  using (bucket_id='qimg' and (public.is_admin() or ((storage.foldername(name))[1]='u' and (storage.foldername(name))[2]=auth.uid()::text)));
+create policy "owner reads question images" on storage.objects for select to authenticated
+  using (bucket_id='qimg' and (public.is_admin() or ((storage.foldername(name))[1]='u' and (storage.foldername(name))[2]=auth.uid()::text)));
+update storage.buckets set file_size_limit=5242880, allowed_mime_types=array['image/jpeg','image/png','image/webp','image/gif'] where id='qimg';
