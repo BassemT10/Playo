@@ -332,6 +332,8 @@ table.lb tr:last-child td{border-bottom:0}
 .pk-ev{text-align:center;min-height:20px;margin:0;font-weight:700}
 .pk-who{text-align:center;font-weight:800;margin:0;padding:6px 10px;border-radius:12px}.pk-who.mine{background:var(--accent);color:#2B1900}
 .pk-end{text-align:center;padding:30px 0}
+.f4-p.lead .uc{box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.4)}.f4-lead{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:800;background:#fff;color:#1a2238;border-radius:6px;padding:0 5px;white-space:nowrap;z-index:2}
+.f4-need{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:8px;background:var(--uc);color:#fff;font-size:12px;font-weight:800}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
 .drop-hint{font-size:12px;color:var(--muted);text-align:center}
@@ -1162,13 +1164,13 @@ un_penY:['نسيت UNO! (+2)','You forgot UNO! (+2)'],un_daY:['رميت {0} أو
 un_you:['دورك','Your turn'],un_by:['لعبها','played by'],
 un_youWin:['فزت! 🎉','You win! 🎉'],un_wins:['{0} فاز','{0} wins'],un_youOut:['خرجت من اللعبة، تابع حتى النهاية','You are out, watch to the end'],un_light:['فاتح','Light'],un_dark:['داكن','Dark'],un_backs:['الوجه الآخر لأوراقهم:','Their other side:'],
 g_c400:['400 بورق الأونو','400 (UNO cards)'],g_c400D:['اطلب أكلاتك، الأحمر حكم، وأول فريق إلى 41 يفوز','Bid your tricks, red is trump, first team to 41 wins'],
-r_c400:[['4 لاعبين في فريقين: أنت وشريكك المقابل لك ضد اللاعبَين على جانبيك. العب ضد الكمبيوتر، أو مع أصدقائك كل واحد من بيته، أو أونلاين مع لاعبين آخرين. المقاعد الفارغة يأخذها الكمبيوتر.','52 ورقة أونو بأربعة ألوان (أحمر، أصفر، أخضر، أزرق)، 13 ورقة لكل لاعب. الأحمر هو الحكم.','القوة من الأعلى: 1 (الآص)، ثم ⊘ توقيف الدور (العجوز)، ثم +2 (المرأة)، ثم ⇄ عكس الدور (الشاب)، ثم 0 (العشرة)، ثم 9 حتى 2.','كل لاعب يطلب عدد الأكلات التي يتوقعها. أقل طلب 2 (3 من 30 نقطة، و4 من 40). مجموع الطلبات يجب أن يكون 11 على الأقل (12 إذا وصل أحد إلى 30، و13 إذا وصل إلى 40) وإلا تُعاد التوزيعة.','العب من لون الورقة الأولى إن كان معك، وإلا اقطع بالأحمر أو ارمِ أي ورقة. أعلى أحمر يأخذ الأكلة، وإلا أعلى ورقة من اللون الأول.','إذا صحّ طلبك تأخذ نقاطه: 2 و3 و4 كما هي، 5=10، 6=12، 7=14، 8=16، 9=27، و10 فأكثر=40 (بعد 30 نقطة: 5=5 و6=6). إذا لم يصح يُخصم الطلب من نقاطك.','يفوز الفريق عندما يصل أحد لاعبيه إلى الهدف (41) وتكون نقاط شريكه فوق الصفر.'],['4 players in two teams: you and the partner opposite you against the two at your sides. Play the computer, friends from their own homes, or other players online. Empty seats are taken by the computer.','52 UNO cards in four colours (red, yellow, green, blue), 13 each. Red is trump.','From high to low: 1 (ace), ⊘ skip (king), +2 (queen), ⇄ reverse (jack), 0 (ten), then 9 down to 2.','Everyone bids how many tricks they expect. Minimum bid 2 (3 from 30 points, 4 from 40). Bids must add up to at least 11 (12 once anyone has 30, 13 at 40) or the cards are redealt.','Follow the colour that was led if you can; otherwise trump with red or throw any card. The highest red wins the trick, otherwise the highest card of the led colour.','Make your bid and score it: 2, 3, 4 as is, 5=10, 6=12, 7=14, 8=16, 9=27, 10+=40 (from 30 points: 5=5, 6=6). Miss it and the bid is taken off your score.','A team wins when one player reaches the target (41) and the partner is above zero.']],
+r_c400:[['4 لاعبين في فريقين: أنت وشريكك المقابل لك ضد اللاعبَين على جانبيك. العب ضد الكمبيوتر، أو مع أصدقائك كل واحد من بيته، أو أونلاين مع لاعبين آخرين. المقاعد الفارغة يأخذها الكمبيوتر.','52 ورقة أونو بأربعة ألوان (أحمر، أصفر، أخضر، أزرق)، 13 ورقة لكل لاعب. الأحمر هو الحكم.','القوة من الأعلى: 1 (الآص)، ثم ⊘ توقيف الدور (العجوز)، ثم +2 (المرأة)، ثم ⇄ عكس الدور (الشاب)، ثم 0 (العشرة)، ثم 9 حتى 2.','كل لاعب يطلب عدد الأكلات التي يتوقعها. أقل طلب 2 (3 من 30 نقطة، و4 من 40). مجموع الطلبات يجب أن يكون 11 على الأقل (12 إذا وصل أحد إلى 30، و13 إذا وصل إلى 40) وإلا تُعاد التوزيعة.','العب من لون الورقة الأولى إن كان معك، وإلا اقطع بالأحمر أو ارمِ أي ورقة. أعلى أحمر يأخذ الأكلة، وإلا أعلى ورقة من اللون الأول.','إذا صحّ طلبك تأخذ نقاطه: 2 و3 و4 كما هي، 5=10، 6=12، 7=14، 8=16، 9=27، و10 فأكثر=40 (بعد 30 نقطة: 5=5 و6=6). إذا لم يصح يُخصم منك العدد نفسه (طلب 5 = ‎−10، وبعد 30 نقطة ‎−5).','يفوز الفريق عندما يصل أحد لاعبيه إلى الهدف (41) وتكون نقاط شريكه فوق الصفر.'],['4 players in two teams: you and the partner opposite you against the two at your sides. Play the computer, friends from their own homes, or other players online. Empty seats are taken by the computer.','52 UNO cards in four colours (red, yellow, green, blue), 13 each. Red is trump.','From high to low: 1 (ace), ⊘ skip (king), +2 (queen), ⇄ reverse (jack), 0 (ten), then 9 down to 2.','Everyone bids how many tricks they expect. Minimum bid 2 (3 from 30 points, 4 from 40). Bids must add up to at least 11 (12 once anyone has 30, 13 at 40) or the cards are redealt.','Follow the colour that was led if you can; otherwise trump with red or throw any card. The highest red wins the trick, otherwise the highest card of the led colour.','Make your bid and score it: 2, 3, 4 as is, 5=10, 6=12, 7=14, 8=16, 9=27, 10+=40 (from 30 points: 5=5, 6=6). Miss it and you lose the same amount (bid 5 = −10, or −5 from 30 points).','A team wins when one player reaches the target (41) and the partner is above zero.']],
 f4_41:['حتى 41 (كاملة)','To 41 (full)'],f4_31:['حتى 31 (سريعة)','To 31 (quick)'],f4_cpu:['كمبيوتر {0}','CPU {0}'],f4_bw:['{0} من {1}','{0} of {1}'],
 f4_yourBid:['كم أكلة تطلب؟','How many tricks do you bid?'],f4_waitBid:['بانتظار طلب {0}…','Waiting for {0} to bid…'],f4_yourTurn:['دورك: اختر ورقة','Your turn: pick a card'],f4_tapAgain:['اضغط الورقة مرة ثانية لرميها','Tap the card again to play it'],
 f4_turnOf:['دور {0}','{0} to play'],f4_took:['{0} أخذ الأكلة','{0} took the trick'],f4_youTook:['أخذتَ الأكلة!','You took the trick!'],f4_void:['مجموع الطلبات {0} أقل من {1}: إعادة توزيع','Bids total {0}, below {1}: redealing'],
 f4_tot:['مجموع الطلبات {0} (المطلوب {1} على الأقل)','Bids so far {0} (need at least {1})'],f4_minBid:['أقل طلب لك {0}','your minimum is {0}'],f4_round:['الجولة {0}','Round {0}'],f4_trump:['الحكم','Trump'],f4_target:['الهدف {0}','Target {0}'],
 f4_sum:['نتيجة الجولة {0}','Round {0} result'],f4_bid:['طلب','Bid'],f4_won:['أخذ','Won'],f4_pts:['نقاط','Points'],f4_total:['المجموع','Total'],f4_next:['الجولة التالية','Next round'],f4_nextSoon:['الجولة التالية بعد لحظات…','Next round in a moment…'],f4_waitOthers:['بانتظار الباقين…','Waiting for the others…'],
-f4_weWin:['🏆 فاز فريقكم!','🏆 Your team wins!'],f4_theyWin:['فاز الفريق الآخر','The other team wins'],f4_together:['نلعب معاً كفريق','We play as a team'],f4_vs:['ضد بعض','Against each other'],f4_teams:['الفرق','Teams'],
+f4_weWin:['🏆 فاز فريقكم!','🏆 Your team wins!'],f4_theyWin:['فاز الفريق الآخر','The other team wins'],f4_together:['نلعب معاً كفريق','We play as a team'],f4_vs:['ضد بعض','Against each other'],f4_teams:['الفرق','Teams'],f4_first:['الأولى','led'],f4_need:['اللون المطلوب: {0}','Colour to follow: {0}'],f4c_r:['أحمر','red'],f4c_y:['أصفر','yellow'],f4c_g:['أخضر','green'],f4c_b:['أزرق','blue'],f4_teamA:['فريق أ','Team A'],f4_teamB:['فريق ب','Team B'],f4_teamAuto:['تلقائي','Auto'],f4_teamFull:['هذا الفريق فيه لاعبان','That team already has two players'],f4_teamPick:['اختر فريق كل لاعب. المقاعد الفارغة يأخذها الكمبيوتر.','Pick each player’s team. Empty seats are taken by the computer.'],
 f4_teamSeek:['ابحثا عن خصمين أونلاين','Find two opponents online'],f4_teamSeekD:['أنتما فريق واحد ضد لاعبَين من أي مكان.','You two as one team against two players from anywhere.'],f4_partySearch:['تبحثان كفريق عن خصمين…','Searching for two opponents as a team…'],f4_partyBots:['العبا ضد الكمبيوتر','Play the computer'],
 sec_puzzle:['ألغاز الأشكال','Block Puzzle'],sec_puzzleD:['ركّب كل القطع داخل اللوح أولاً','Fit every piece first'],
 sec_feud:['عشرة أجوبة','Top Ten'],sec_feudD:['فرق وحكم: خمّنوا الأجوبة الأشهر','Teams and a judge: guess the top answers'],
@@ -2412,6 +2414,7 @@ SCREENS.lobby=function(p){
   <div class="panel stack" style="gap:10px"><div class="row between"><h3>${t('g_'+g.id)}</h3><span class="small muted">${dlabel(g.diffs[cfg.diffIdx]||g.diffs[g.def])}</span></div>
     ${NET.isHost?`<div class="chips">${GAMES.filter(x=>x.ready&&gameOn(x)&&(x.modes||['friends']).includes('friends')).map(x=>`<button class="chip ${x.id===g.id?'on':''}" data-lg="${x.id}">${t('g_'+x.id)}${gameLocked(x)?lockTag():''}</button>`).join('')}</div>
       <div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${cfg.diffIdx===i?'on':''}" data-ld="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div>`:`<p class="small muted">${t('hostPicks')}</p>`}</div>
+  ${g.id==='c400'&&list.length>=3?f4TeamPanel(list,cfg):''}
   ${g.id==='c400'&&list.length===2?`<div class="panel stack" style="gap:8px"><h3>${t('f4_teams')}</h3>${NET.isHost?`<div class="seg"><button data-f4t="mate" class="${(cfg.opts||{}).f4t!=='vs'?'on':''}">${t('f4_together')}</button><button data-f4t="vs" class="${(cfg.opts||{}).f4t==='vs'?'on':''}">${t('f4_vs')}</button></div>
     <button class="btn block" id="f4ts">${ic('globe')} ${t('f4_teamSeek')}</button><p class="small muted" style="margin:0">${t('f4_teamSeekD')}</p>`:`<p class="small muted" style="margin:0">${(cfg.opts||{}).f4t==='vs'?t('f4_vs'):t('f4_together')}</p>`}</div>`:''}
   ${cfg.voice&&!cfg.tv?`<p class="note" style="text-align:center">🎤 ${window.RijoVoice&&window.RijoVoice.supported()?t('vc_lobby'):t('vc_noSupport')}</p>`:''}
@@ -2430,6 +2433,9 @@ SCREENS.lobby=function(p){
   $$('[data-lg]').forEach(b=>b.onclick=()=>{const ng=GAME(b.dataset.lg);if(gameLocked(ng)){needPrem();return}NET.lobbyCfg={game:ng.id,diffIdx:diffLocked(ng,ng.diffs[ng.def])?Math.max(0,ng.diffs.findIndex(d=>!diffLocked(ng,d))):ng.def,opts:{cats:(cfg.opts||{}).cats||[]},cap:roomCap(ng.id),voice:cfg.voice};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   $$('[data-ld]').forEach(b=>b.onclick=()=>{if(diffLocked(g,g.diffs[+b.dataset.ld])){needPrem();return}NET.lobbyCfg={...cfg,diffIdx:+b.dataset.ld};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   const st=$('#start');if(st)st.onclick=()=>{sfx('tap');NET.hostStart()};
+  $$('[data-f4tm]').forEach(b=>b.onclick=()=>{const [pid,tm]=b.dataset.f4tm.split('|'),cur={...((cfg.opts||{}).tm||{})};
+    if(tm==='x')delete cur[pid];else{if(Object.keys(cur).filter(k=>k!==pid&&cur[k]===+tm&&list.some(x=>x.pid===k)).length>=2){toast(t('f4_teamFull'));return}cur[pid]=+tm}
+    sfx('tap');NET.lobbyCfg={...cfg,opts:{...(cfg.opts||{}),tm:cur}};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   $$('[data-f4t]').forEach(b=>b.onclick=()=>{NET.lobbyCfg={...cfg,opts:{...(cfg.opts||{}),f4t:b.dataset.f4t}};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   const f4ts=$('#f4ts');if(f4ts)f4ts.onclick=()=>{sfx('tap');f4ts.disabled=true;const pids=list.map(x=>x.pid).sort();
     NET.lobbyCfg={...cfg,tseek:{pids,t:Date.now()}};NET.set({lobby:NET.lobbyCfg});
@@ -3661,7 +3667,7 @@ function f4Apply(s,seat,m){
 function f4Next(s){s.last={t:s.trick,w:s.tw};s.hist=(s.hist||[]).concat([s.trick]);s.trick=[];
   if(s.hands[0].length){s.ph='play';s.turn=s.tw;s.lead=s.tw}else f4Score(s);s.k++}
 function f4Score(s){
-  s.res=[0,1,2,3].map(i=>{const b=s.bids[i],ok=s.won[i]>=b;return{b,w:s.won[i],ok,v:ok?f4Val(b,s.sc[i]):-b}});
+  s.res=[0,1,2,3].map(i=>{const b=s.bids[i],ok=s.won[i]>=b;return{b,w:s.won[i],ok,v:ok?f4Val(b,s.sc[i]):-f4Val(b,s.sc[i])}});
   s.res.forEach((r,i)=>s.sc[i]+=r.v);s.ph='sum';s.turn=-1;s.round++;   // redealt hands do not count as rounds
   /* a team wins when one of its players reaches the target and the partner is above zero */
   const best=[0,1].map(tm=>Math.max(...[tm,tm+2].filter(i=>s.sc[i]>=s.target&&s.sc[(i+2)%4]>0).map(i=>s.sc[i]),-1e9));
@@ -3690,8 +3696,8 @@ function f4Feats(h){const by={};F4.COL.forEach(c=>by[c]=[]);h.forEach(c=>by[f4C(
 const f4Est=h=>f4Feats(h).reduce((a,x,i)=>a+x*F4W[i],0);
 const f4Pge=(mu,b)=>{const z=(b-.5-mu)/F4.SIG;const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?p:1-p};
 function f4BotBid(s,seat){const mu=f4Est(s.hands[seat]),sc=s.sc[seat],mn=f4MinBid(sc);
-  /* pick the bid with the best expected score: made = its value, missed = minus the bid */
-  let best=mn,bv=-1e9;for(let b=mn;b<=13;b++){const p=f4Pge(mu,b),ev=p*f4Val(b,sc)-(1-p)*b;if(ev>bv){bv=ev;best=b}}
+  /* pick the bid with the best expected score: made = +its value, missed = −the same value */
+  let best=mn,bv=-1e9;for(let b=mn;b<=13;b++){const p=f4Pge(mu,b),ev=(2*p-1)*f4Val(b,sc);if(ev>bv){bv=ev;best=b}}
   const others=s.bids.filter((x,i)=>i!==seat&&x!=null);
   if(others.length===3){const need=f4MinTot(s)-others.reduce((a,x)=>a+x,0);if(need>best&&need<=13&&f4Pge(mu,need)>.3)best=need}   // last to bid: rescue the deal when there is a fair chance
   return clamp(best,mn,13)}
@@ -3779,7 +3785,7 @@ function f4Sample(s,seat,K,R){
     if(ok)return hands}
   return null}
 const f4Clone=w=>({...w,hands:w.hands.map(h=>h.slice()),bids:w.bids.slice(),won:w.won.slice(),trick:w.trick.slice(),played:w.played.slice(),hist:(w.hist||[]).slice(),sc:w.sc.slice()});
-function f4Util(w,seat){let u=0;for(let i=0;i<4;i++){const b=w.bids[i],v=w.won[i]>=b?f4Val(b,w.sc[i]):-b;u+=(i%2===seat%2?1:-1)*v}return u}
+function f4Util(w,seat){let u=0;for(let i=0;i<4;i++){const b=w.bids[i],v=(w.won[i]>=b?1:-1)*f4Val(b,w.sc[i]);u+=(i%2===seat%2?1:-1)*v}return u}
 function f4BotPlay(s,seat){
   const L=f4Legal(s,seat),base=f4Heur(s,seat);
   if(L.length===1||s.hands[seat].length<=1)return base;
@@ -3817,11 +3823,12 @@ function f4View(v,s,me,act){
   const myTurn=me>=0&&s.turn===me&&F4V.sent!==s.k;
   const seat=i=>{const b=s.bids[i];return`<div class="f4s f4-${pos(i)} ${team(i)} ${s.turn===i?'on':''}"><span class="f4av">${esc((s.seats[i]||{}).av||'🙂')}</span><div><b dir="auto">${nm(i)}</b><span class="tnum" dir="ltr">⭐${s.sc[i]} · 🃏${b==null?(s.ph==='bid'&&s.turn===i?'…':'–'):s.won[i]+'/'+b}</span></div></div>`};
   const shown=s.ph==='trick'?s.trick:s.trick.length?s.trick:[];
-  const mid=`<div class="f4-mid">${shown.map(x=>`<div class="f4-p f4-p${pos(x.s)} ${s.ph==='trick'&&x.s===s.tw?'win':''}">${f4Card(x.c,'sm')}</div>`).join('')}
+  const mid=`<div class="f4-mid">${shown.map((x,j)=>`<div class="f4-p f4-p${pos(x.s)} ${s.ph==='trick'&&x.s===s.tw?'win':''} ${j===0?'lead':''}">${j===0?`<em class="f4-lead">${t('f4_first')}</em>`:''}${f4Card(x.c,'sm')}</div>`).join('')}
 </div>`;
   let msg='';
   if(s.ph==='bid')msg=myTurn?t('f4_yourBid'):t('f4_waitBid',nm(s.turn));
   else if(s.ph==='play')msg=myTurn?(F4V.sel?t('f4_tapAgain'):t('f4_yourTurn')):t('f4_turnOf',nm(s.turn));
+  if(s.ph==='play'&&s.trick.length){const lc=f4C(s.trick[0].c);msg+=` <span class="f4-need" style="--uc:${F4HEX[lc]}">${t('f4_need',t('f4c_'+lc))}</span>`}
   else if(s.ph==='void')msg=t('f4_void',s.bids.reduce((a,b)=>a+(b||0),0),f4MinTot(s));
   const tot=s.bids.reduce((a,b)=>a+(b||0),0);
   const hand=me>=0?s.hands[me]:[],legal=myTurn&&s.ph==='play'?f4Legal(s,me):[];
@@ -3875,8 +3882,15 @@ async function gC400(){
   finish({order:M.players.map((p,i)=>({p,val:(i%2===s.win?1000:0)+s.sc[i],txt:(i%2===s.win?'🏆 ':'')+s.sc[i]}))})}
 
 /* ----- live room: the host's phone runs the table; empty seats are computer players ----- */
+function f4TeamPanel(list,cfg){const tm=(cfg.opts||{}).tm||{};
+  return `<div class="panel stack" style="gap:8px"><h3>${t('f4_teams')}</h3><p class="small muted" style="margin:0">${t('f4_teamPick')}</p>
+    ${list.slice(0,4).map(x=>{const v=tm[x.pid];return `<div class="row between" style="gap:8px"><b dir="auto">${esc(x.av||'🙂')} ${esc(x.nm||'?')}</b>${NET.isHost?`<div class="seg" style="flex:0 0 auto">${[['0','f4_teamA'],['1','f4_teamB'],['x','f4_teamAuto']].map(([k,l])=>`<button data-f4tm="${esc(x.pid)}|${k}" class="${(k==='x'?v==null:v===+k)?'on':''}">${t(l)}</button>`).join('')}</div>`:`<span class="small muted">${v==null?t('f4_teamAuto'):t(v?'f4_teamB':'f4_teamA')}</span>`}</div>`}).join('')}</div>`}
 function f4Seats(g){const o=g.cfg.opts||{},hum=g.order.slice(0,4),seats=[null,null,null,null],H=pid=>hum.find(h=>h.pid===pid);
   const put=(h,i)=>{seats[i]={nm:String(h.nm||'?').slice(0,16),av:h.av||'🙂',pid:h.pid}};
+  /* teams chosen in the room: team A sits at 0 and 2, team B at 1 and 3 */
+  if(o.tm&&hum.length>=3){const done=new Set();[0,1].forEach(tm=>{const sp=[tm,tm+2];hum.filter(h=>o.tm[h.pid]===tm).slice(0,2).forEach((h,k)=>{put(h,sp[k]);done.add(h.pid)})});
+    hum.filter(h=>!done.has(h.pid)).forEach(h=>{const i=[0,1,2,3].find(j=>!seats[j]);if(i!=null)put(h,i)});
+    let n=0;return seats.map(x=>x||{nm:t('f4_cpu',++n),av:['🤖','🦾','👾'][n-1],bot:true})}
   const pairs=(o.pairs||[]).filter(p=>Array.isArray(p)&&p.length===2&&p.every(H)),used=new Set();
   pairs.slice(0,2).forEach((p,k)=>{put(H(p[0]),k);put(H(p[1]),k+2);p.forEach(x=>used.add(x))});
   const rest=hum.filter(h=>!used.has(h.pid)),free=[0,1,2,3].filter(i=>!seats[i]);
@@ -3890,7 +3904,7 @@ async function f4Direct(g){
   const nextOf=pid=>{const a=pid===NET.pid?BZL.my:(NET.pres[pid]||{}).ba;return a&&a.gid===g.gid&&a.nx===s.k};
   BZD.st=null;await sleep(1200);
   await f4Run({s,R,ok:live,show:()=>pub({ph:'p',i:s.k,s}),
-    ask:async seat=>{const pid=s.seats[seat].pid;if(!pid||!here(pid)){await sleep(F4.BOT);return null}
+    ask:async seat=>{const pid=s.seats[seat].pid;if(!pid||!here(pid)){const t0=Date.now(),m=s.ph==='bid'?{t:'bid',n:f4BotBid(s,seat)}:{t:'play',c:f4BotPlay(s,seat)};await sleep(Math.max(0,F4.BOT-(Date.now()-t0)));return m}
       let m=null;await until(()=>{if(!live())return true;m=mvOf(pid);return !!m||!here(pid)},F4.TURN*1000);return m},
     wait:x=>x==='sum'?until(()=>!live()||s.seats.every(z=>!z.pid||!here(z.pid)||nextOf(z.pid)),s.win>=0?3000:F4.SUM*2):sleep(x)});
   if(!live())return;
@@ -4227,7 +4241,7 @@ const QZD={st:null,run:0,skip:false};
 const QZL={my:null,subs:new Set()};
 const qzNotify=()=>QZL.subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
 const qzState=()=>{if(NET.isHost)return QZD.st;const h=NET.host();return h&&h.qz};
-const until=(fn,ms)=>new Promise(res=>{const t0=Date.now();const tick=()=>{if(fn()||Date.now()-t0>=ms)res();else setTimeout(tick,120)};tick()});
+const until=(fn,ms)=>new Promise(res=>{const t0=Date.now();const tick=()=>{if(fn()||Date.now()-t0>=ms)res();else setTimeout(tick,60)};tick()});
 async function qzDirect(g){
   const run=++QZD.run,o=g.cfg.opts,qs=roomQs(o),n=qs.length,x2=new Set(o.x2||[]);
   const ps=g.order.map(x=>({pid:x.pid,score:0,cor:0,gain:0,bonus:0,ok:0,k:-1}));
