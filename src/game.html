@@ -337,6 +337,14 @@ table.lb tr:last-child td{border-bottom:0}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
 .drop-hint{font-size:12px;color:var(--muted);text-align:center}
+.art-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
+.hub-card .art .art-img,.gcard .art .art-img,.setup-art .art-img{border-radius:14px}
+.ag-secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ag-sec{background:var(--surface);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:4px;text-align:start;border:1px solid transparent}.ag-sec:hover{border-color:var(--tint)}
+.ag-sec .art{height:80px;border-radius:12px;background:color-mix(in srgb,var(--tint) 18%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden}.ag-sec .art svg{height:70px}
+.ag-sec.off,.ag-g.off{opacity:.5}
+.ag-art{width:96px;height:64px;border-radius:12px;background:color-mix(in srgb,var(--tint) 18%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}.ag-art svg{height:58px;width:auto}.ag-art.sm{width:64px;height:44px}.ag-art.sm svg{height:40px}
+.ag-g{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line,rgba(255,255,255,.06))}.ag-g:last-child{border-bottom:0}
 .ctier{font-size:11px;font-weight:800;padding:3px 8px;border-radius:9px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}.ctier.free{background:rgba(46,164,79,.18);color:var(--good)}.ctier.plus{background:rgba(255,181,71,.18);color:var(--accent)}.ctier.premium{background:rgba(157,140,255,.22);color:#B9ADFF}
 .adm-row.dim{opacity:.45}.icon-btn.sm{width:34px;height:34px;font-size:16px}
 .hj{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}
@@ -1051,7 +1059,7 @@ qzRankOf:['المركز {0} من {1}','Place {0} of {1}'],qzBoard:['الترتي
 qzHostLost:['انقطع اتصال المقدّم، انتهت الجولة','The host disconnected; the round ended'],qzFinal:['النتيجة النهائية','Final results'],qzNewRound:['جولة جديدة','New round'],
 qzCapNote:['حتى {0}','Up to {0}'],qzCapPrem:['حتى {0} مع بريميوم','up to {0} with Premium'],
 banned:['هذا الحساب موقوف','This account is suspended'],
-at_admin:['نظرة عامة','Overview'],at_admp:['اللاعبون','Players'],ap_contacts:['بيانات التواصل','Contact details'],ap_csv:['تنزيل CSV','Download CSV'],at_admq:['الأسئلة','Questions'],cat_img:['صورة الفئة','Category picture'],cat_imgDel:['حذف الصورة','Remove picture'],adm_delQ:['حذف هذا السؤال؟','Delete this question?'],adm_time:['وقت السؤال','Time for this question'],adm_pts:['النقاط','Points'],adm_ptsN:['عادية','Normal'],adm_ptsX2:['ضعف ×2','Double ×2'],at_admg:['الألعاب','Games'],at_admc:['الأكواد والخصومات','Codes & discounts'],at_admx:['محتوى الألعاب','Game content'],
+at_admin:['نظرة عامة','Overview'],at_admp:['اللاعبون','Players'],ap_contacts:['بيانات التواصل','Contact details'],ap_csv:['تنزيل CSV','Download CSV'],at_admq:['الأسئلة','Questions'],cat_img:['صورة الفئة','Category picture'],cat_imgDel:['حذف الصورة','Remove picture'],adm_delQ:['حذف هذا السؤال؟','Delete this question?'],adm_time:['وقت السؤال','Time for this question'],adm_pts:['النقاط','Points'],adm_ptsN:['عادية','Normal'],adm_ptsX2:['ضعف ×2','Double ×2'],at_admg:['الأقسام والألعاب','Sections & games'],at_admc:['الأكواد والخصومات','Codes & discounts'],at_admx:['محتوى الألعاب','Game content'],
 adm_demo:['بيانات تجريبية للعرض فقط. البيانات الحقيقية تظهر بعد ربط الخادم والدخول بحساب المدير.','Sample data for preview. Real data appears once the server is connected and you sign in with the admin account.'],
 admEntry:['دخول الإدارة','Admin sign-in'],adm_needLogin:['سجّل الدخول بحساب المدير','Sign in with the admin account'],adm_notAdmin:['الحساب {0} ليس حساب مدير.','{0} is not an admin account.'],
 ad_players:['اللاعبون','Players'],ad_7d:['هذا الأسبوع','this week'],ad_active1:['نشطون اليوم','Active today'],ad_active7:['نشطون 7 أيام','Active 7 days'],ad_premium:['مشتركون','Subscribers'],ad_matches1:['مباريات اليوم','Matches today'],ad_matches7:['مباريات 7 أيام','Matches 7 days'],
@@ -1238,7 +1246,7 @@ tvJoin:['ادخل من هاتفك','Join from your phone'],tvJoinHow:['امسح 
 tvWaitP:['بانتظار انضمام اللاعبين…','Waiting for players to join…'],tvFull:['ملء الشاشة','Full screen'],tvEnd:['إنهاء الجولة','End round'],tvEndQ:['إنهاء الجولة للجميع؟','End the round for everyone?'],
 tvGuest:['المقدّم يعرض الأسئلة على الشاشة، وأنت تجيب من هنا بالألوان.','The host shows the questions on the screen; you answer here by colour.'],
 catsPick:['اختر فئة أو أكثر','Pick one or more categories'],
-adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],cat_settings:['إعدادات الفئة','Category settings'],cat_key:['الاسم الداخلي','Internal name'],cat_label:['الاسم الظاهر للاعبين (عربي)','Name players see (Arabic)'],cat_labelEn:['الاسم بالإنجليزية','Name in English'],cat_who:['من يلعب هذه الفئة؟','Who can play this category?'],cat_t_free:['مجانية للجميع','Free for all'],cat_t_plus:['بلس','Plus'],cat_t_premium:['الكاملة','Premium'],cat_state:['الحالة','Status'],cat_on:['تعمل','On'],cat_off:['متوقفة','Off'],cat_offD:['الفئة المتوقفة لا تظهر لأي لاعب ولا تُستعمل أسئلتها، وتبقى محفوظة.','A switched-off category is hidden from every player and its questions aren’t used; nothing is deleted.'],cat_turnOff:['إيقاف الفئة','Switch off'],cat_turnOn:['تشغيل الفئة','Switch on'],cat_hint3:['اضغط ⚙ لتغيير اسم الفئة وصورتها، ومن يلعبها (مجانية، بلس أو الكاملة)، أو لإيقافها. اضغط على الفئة لرؤية أسئلتها.','Tap ⚙ to change a category’s name, picture, who can play it (free, Plus or Premium), or switch it off. Tap a category to see its questions.'],emo_sw:['صور الإيموجي المدمجة','Built-in emoji pictures'],emo_swD:['عند الإيقاف لا تظهر في ألعاب الصور، فقط الصور الحقيقية والأعلام.','When off they don’t appear in picture games; only real pictures and flags do.'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
+adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],cat_settings:['إعدادات الفئة','Category settings'],ag_game:['اللعبة','Game'],ag_sec:['القسم','Section'],ag_imgReset:['الصورة الأصلية','Original picture'],ag_name:['الاسم بالعربية','Name in Arabic'],ag_nameEn:['الاسم بالإنجليزية','Name in English'],ag_desc:['الوصف بالعربية','Description in Arabic'],ag_descEn:['الوصف بالإنجليزية','Description in English'],ag_who:['من يلعب هذه اللعبة؟','Who can play this game?'],ag_shown:['ظاهرة','Shown'],ag_hidden:['مخفية','Hidden'],ag_hiddenG:['اللعبة المخفية لا تظهر لأي لاعب.','A hidden game isn’t shown to any player.'],ag_hiddenS:['القسم المخفي يخفي كل ألعابه عن اللاعبين.','A hidden section hides all of its games from players.'],ag_hint2:['اختر قسماً لتعديل اسمه وصورته، ثم ألعابه: الاسم، الصورة، الوصف، من يلعبها، أو إخفاؤها.','Pick a section to edit its name and picture, then its games: name, picture, description, who can play, or hide them.'],ag_nGames:['{0} ألعاب','{0} games'],ag_allSecs:['كل الأقسام','All sections'],ag_editSec:['تعديل القسم','Edit section'],ag_cats:['الفئات والأسئلة في هذا القسم','Categories and questions in this section'],ag_games:['الألعاب','Games'],cat_key:['الاسم الداخلي','Internal name'],cat_label:['الاسم الظاهر للاعبين (عربي)','Name players see (Arabic)'],cat_labelEn:['الاسم بالإنجليزية','Name in English'],cat_who:['من يلعب هذه الفئة؟','Who can play this category?'],cat_t_free:['مجانية للجميع','Free for all'],cat_t_plus:['بلس','Plus'],cat_t_premium:['الكاملة','Premium'],cat_state:['الحالة','Status'],cat_on:['تعمل','On'],cat_off:['متوقفة','Off'],cat_offD:['الفئة المتوقفة لا تظهر لأي لاعب ولا تُستعمل أسئلتها، وتبقى محفوظة.','A switched-off category is hidden from every player and its questions aren’t used; nothing is deleted.'],cat_turnOff:['إيقاف الفئة','Switch off'],cat_turnOn:['تشغيل الفئة','Switch on'],cat_hint3:['اضغط ⚙ لتغيير اسم الفئة وصورتها، ومن يلعبها (مجانية، بلس أو الكاملة)، أو لإيقافها. اضغط على الفئة لرؤية أسئلتها.','Tap ⚙ to change a category’s name, picture, who can play it (free, Plus or Premium), or switch it off. Tap a category to see its questions.'],emo_sw:['صور الإيموجي المدمجة','Built-in emoji pictures'],emo_swD:['عند الإيقاف لا تظهر في ألعاب الصور، فقط الصور الحقيقية والأعلام.','When off they don’t appear in picture games; only real pictures and flags do.'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
 adm_cats:['فئات المشتركين','Premium categories'],adm_catsHint:['اضغط على الفئة لتصبح للمشتركين فقط (👑) أو لتعود مجانية.','Tap a category to make it Premium-only (👑) or free again.'],
 premActive:['أنت مشترك في بريميوم','You are a Premium member'],premUntil:['حتى {0}','Until {0}'],premLocked:['هذه الميزة في بريميوم','This is a Premium feature'],premGet:['الباقات','Plans'],
 premTest:['وضع التجربة','Test mode'],premTestD:['الدفع غير مربوط بعد لأنه يحتاج حسابات المتاجر. فعّل اشتراكاً تجريبياً لترى الميزات المفتوحة.','Payments are not connected yet; they need the store accounts. Turn on a test subscription to see the unlocked features.'],
@@ -1250,7 +1258,8 @@ accCodeSent:['أرسلنا رمزاً إلى {0} (إن لم تجده فابحث 
 accNoServer:['تسجيل الدخول يعمل بعد ربط الخادم. حتى ذلك الحين يُحفظ تقدمك على هذا الجهاز.','Sign-in works once the server is connected. Until then your progress is saved on this device.'],accSendFail:['تعذّر إرسال الرمز، حاول بعد قليل','Could not send the code; try again shortly'],accWelcome:['تم تسجيل الدخول','Signed in'],
 historyMore:['مع بريميوم ترى سجل مبارياتك كاملاً','Premium shows your full match history'],premBadge:['بريميوم','Premium'],
 };
-function t(k,...a){const v=STR[k];let s=v?(v[L()]??v[0]):k;if(typeof s==='string')a.forEach((x,i)=>{s=s.split('{'+i+'}').join(x)});return s}
+let TOVR={};
+function t(k,...a){const v=STR[k],o=TOVR[k];let s=o&&(o[L()]||o[0])?(o[L()]||o[0]):v?(v[L()]??v[0]):k;if(typeof s==='string')a.forEach((x,i)=>{s=s.split('{'+i+'}').join(x)});return s}
 
 /* ========= data ========= */
 const COUNTRIES=[['SA','🇸🇦','السعودية','Saudi Arabia'],['KW','🇰🇼','الكويت','Kuwait'],['AE','🇦🇪','الإمارات','UAE'],['QA','🇶🇦','قطر','Qatar'],['BH','🇧🇭','البحرين','Bahrain'],['OM','🇴🇲','عُمان','Oman'],['LB','🇱🇧','لبنان','Lebanon'],['JO','🇯🇴','الأردن','Jordan'],['SY','🇸🇾','سوريا','Syria'],['IQ','🇮🇶','العراق','Iraq'],['PS','🇵🇸','فلسطين','Palestine'],['EG','🇪🇬','مصر','Egypt'],['MA','🇲🇦','المغرب','Morocco'],['DZ','🇩🇿','الجزائر','Algeria'],['TN','🇹🇳','تونس','Tunisia'],['TR','🇹🇷','تركيا','Türkiye'],['US','🇺🇸','الولايات المتحدة','United States'],['GB','🇬🇧','بريطانيا','United Kingdom'],['FR','🇫🇷','فرنسا','France'],['DE','🇩🇪','ألمانيا','Germany']];
@@ -2082,13 +2091,25 @@ const setPerks=p=>{PERKS={games:p.games||[],discount:p.discount||0,banned:!!p.ba
 const gameOwned=id=>(PERKS.games||[]).includes(id);
 /* admin game settings (server: app_config "games"): {gameId:{off:true, prem:true|false}} */
 let GCFG=store.get('gcfg',{});
-const gameOn=g=>!(GCFG[g.id]&&GCFG[g.id].off);
+const gameOn=g=>!(GCFG[g.id]&&GCFG[g.id].off)&&!secOff(g.sec);
+const secCfg=x=>(GCFG._sec||{})[x]||{};
+const secOff=x=>!!secCfg(x).off;
+/* names, descriptions and pictures the admin set for games (GCFG[id]) and sections (GCFG._sec[id]) */
+function applyGcfg(){TOVR={};
+  const put=(k,ar,en)=>{if(ar||en)TOVR[k]=[ar||'',en||''];};
+  Object.entries(GCFG).forEach(([id,c])=>{if(id==='_sec'||!c)return;put('g_'+id,c.name,c.name_en);put('g_'+id+'D',c.desc,c.desc_en)});
+  Object.entries(GCFG._sec||{}).forEach(([x,c])=>{put('sec_'+x,c.name,c.name_en);put('sec_'+x+'D',c.desc,c.desc_en)})}
+const artImg=u=>`<img class="art-img" src="${esc(u)}" alt="" onerror="this.remove()">`;
+const gameArt=id=>(GCFG[id]&&GCFG[id].img)?artImg(GCFG[id].img):ART[id]||'';
+const secArt=x=>secCfg(x).img?artImg(secCfg(x).img):ART[x]||'';
+applyGcfg();
 const gamePrem=g=>GCFG[g.id]&&typeof GCFG[g.id].prem==='boolean'?GCFG[g.id].prem:(g.sec==='memory'&&!FREE.memory.includes(g.id));
 async function fetchGameCfg(){if(!SB_ON())return;
   try{const r=await fetch(ZKC.supabaseUrl+'/rest/v1/app_config?select=value&key=eq.games',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}});
-    if(!r.ok)return;const rows=await r.json();GCFG=(rows[0]&&rows[0].value)||{};store.set('gcfg',GCFG);if(current==='home'||current==='games')go(current,params)}catch(e){}}
+    if(!r.ok)return;const rows=await r.json();GCFG=(rows[0]&&rows[0].value)||{};store.set('gcfg',GCFG);applyGcfg();if(current==='home'||current==='games')go(current,params)}catch(e){}}
 fetchGameCfg();
-const gameLocked=g=>!isPrem()&&g.ready&&gamePrem(g)&&!gameOwned(g.id);
+const gameTier=g=>{const c=GCFG[g.id]||{};return c.tier||(gamePrem(g)?'plus':'free')};
+const gameLocked=g=>g.ready&&!gameOwned(g.id)&&gameTier(g)!=='free'&&!tierAtLeast(gameTier(g));
 const diffLocked=(g,d)=>{const need=DIFF_TIER[g.id]&&DIFF_TIER[g.id][d.k];return !!need&&!tierAtLeast(need)&&!gameOwned(g.id)};
 const catTier=c=>cm(c).tier||(freeCat(c)?'free':'plus');
 const catLocked=c=>{const need=catTier(c);return need!=='free'&&!hasPass('allcats')&&!tierAtLeast(need)};
@@ -2331,7 +2352,7 @@ SCREENS.home=function(){
     ${NATIVE?'':`<button class="tile" id="inst-btn">${ic('home')}<b>${t('getApp')}</b><span>${t('getAppD')}</span></button>`}</div>
   <div class="daily">${ic('star')}<div><b>${t('daily')}</b><span class="small muted">${done?t('dailyDone'):t('dailyD',t('g_'+dc.game)+' · '+dlabel(GAME(dc.game).diffs[dc.diffIdx]))}</span></div>${done?ic('check'):`<button class="btn primary sm" id="daily-go">${t('start')}</button>`}</div>
   <div class="section-title"><h3>${t('sections')}</h3><button class="btn ghost sm" data-go="games">${t('allGames')}</button></div>
-  <div class="hub">${SECTIONS.filter(x=>GAMES.some(g=>g.sec===x&&gameOn(g))).map(x=>`<button class="hub-card" style="--tint:${TINT[x]}" data-sec="${x}"><div class="art">${ART[x]}</div><b>${t('sec_'+x)}</b><span>${t('sec_'+x+'D')}</span></button>`).join('')}</div>
+  <div class="hub">${SECTIONS.filter(x=>GAMES.some(g=>g.sec===x&&gameOn(g))).map(x=>`<button class="hub-card" style="--tint:${TINT[x]}" data-sec="${x}"><div class="art">${secArt(x)}</div><b>${t('sec_'+x)}</b><span>${t('sec_'+x+'D')}</span></button>`).join('')}</div>
   <div class="nav4"><button data-go="leaderboard">${ic('trophy')}${t('leaderboard')}</button><button data-go="friends">${ic('users')}${t('friends')}</button><button data-go="profile">${ic('user')}${t('profile')}</button><button data-go="settings">${ic('gear')}${t('settings')}</button></div>`;
   const dg=$('#daily-go');if(dg)dg.onclick=()=>{sfx('tap');startMatch(dc)};
   const hc=$('#home-ct');if(hc)hc.onclick=()=>contactModal(()=>go('home'));
@@ -2342,7 +2363,7 @@ SCREENS.home=function(){
   bindGameCards();
   if(pendingJoin)setTimeout(tryPendingJoin,300);
 };
-function gameCard(g,mode){return `<button class="gcard ${g.ready?'':'locked'}" style="--tint:${TINT[g.id]}" data-game="${g.id}" ${g.ready?'':'aria-disabled="true"'}><div class="art">${ART[g.id]}</div>${g.ready?'':`<span class="lock-tag">${ic('lock')}${t('soon')}</span>`}${gameLocked(g)?`<span class="lock-tag prem">${CROWN}${t('premBadge')}</span>`:''}<b>${t('g_'+g.id)}</b><span>${t('g_'+g.id+'D')}</span></button>`}
+function gameCard(g,mode){return `<button class="gcard ${g.ready?'':'locked'}" style="--tint:${TINT[g.id]}" data-game="${g.id}" ${g.ready?'':'aria-disabled="true"'}><div class="art">${gameArt(g.id)}</div>${g.ready?'':`<span class="lock-tag">${ic('lock')}${t('soon')}</span>`}${gameLocked(g)?`<span class="lock-tag prem">${CROWN}${tierName(gameTier(g))}</span>`:''}<b>${t('g_'+g.id)}</b><span>${t('g_'+g.id+'D')}</span></button>`}
 function bindGameCards(mode){$$('[data-game]').forEach(b=>b.onclick=()=>{const g=GAME(b.dataset.game);if(!g.ready){toast(t('soon'));return}if(gameLocked(g)){needPrem();return}sfx('tap');go('setup',{game:g.id,mode:mode||params.mode||'solo',invite:params.invite||null})})}
 
 SCREENS.games=function(p){
@@ -2359,7 +2380,7 @@ SCREENS.setup=function(p){
   const st={cats:[],qts:qtDefault(),uset:p.uset||null,mode:MODES.includes(p.mode)&&!modeLocked(p.mode,g)?p.mode:(MODES.includes('solo')?'solo':MODES[0]),diff:diffLocked(g,g.diffs[g.def])?Math.max(0,g.diffs.findIndex(d=>!diffLocked(g,d))):g.def,count:g.id==='spy'?4:2,names:Array(10).fill(''),teams:2,tnames:['','','','',''],frounds:5,fsrc:'bank',set:'animals',size:2,cat:'all',invite:p.invite||null};
   const render=()=>{
     app.innerHTML=head(t('g_'+g.id),GAMES.filter(x=>x.sec===g.sec).length>1?'games':'home')+`<div class="stack">
-    <div class="setup-art" style="--tint:${TINT[g.id]}">${ART[g.id]}</div>
+    <div class="setup-art" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div>
     <div class="panel"><h3 style="margin-bottom:8px">${t('howTo')}</h3><ul class="rules">${t('r_'+g.id).map(r=>`<li>${r}</li>`).join('')}</ul></div>
     <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t('m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t('m_'+m+'D')}</span></button>`).join('')}</div></div>
       ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
@@ -5526,7 +5547,7 @@ SCREENS.adma=async function(){const bind=await admEnter();if(current!=='adma')re
     $$('[data-da]').forEach(b=>b.onclick=async()=>{if(await confirmBox(t('aa_delQ'),t('remove'))){await adDel(+b.dataset.da||b.dataset.da);render()}})};
   render()};
 
-const ADM_TABS=['admin','admp','admq','admx','admg','admc','adma'];
+const ADM_TABS=['admg','admin','admp','admq','admx','admc','adma'];
 const arN=(n,few,many,en)=>L()?n+' '+en:n+' '+(n>=3&&n<=10?few:many);
 const dN=n=>arN(n,'أيام','يوماً',n===1?'day':'days');
 const kp=(v,l,sub)=>`<div class="kpi"><b class="tnum">${v}</b><span>${l}</span>${sub?`<i>${sub}</i>`:''}</div>`;
@@ -5653,17 +5674,59 @@ function admPlayer(x,done){
 
 /* ----- games: show/hide and free/premium ----- */
 const defPrem=g=>g.sec==='memory'&&!FREE.memory.includes(g.id);
-SCREENS.admg=async function(){const bind=await admEnter();if(current!=='admg')return;
-  const cfg=JSON.parse(JSON.stringify(GCFG));
-  const render=()=>{app.innerHTML=admHead('admg')+`<div class="stack"><p class="small muted">${t('ag_hint')}</p>
-    ${SECTIONS.map(sec=>`<div class="panel"><h3 style="margin-bottom:4px">${t('sec_'+sec)}</h3>${GAMES.filter(g=>g.sec===sec&&g.ready).map(g=>{const c=cfg[g.id]||{},on=!c.off,pr=typeof c.prem==='boolean'?c.prem:defPrem(g);
-      return`<div class="ag-row"><b class="grow">${t('g_'+g.id)}</b><label>${t('ag_on')}<button class="sw ${on?'on':''}" data-on="${g.id}" aria-pressed="${on}" aria-label="${t('ag_on')}"></button></label><label>${CROWN} ${t('ag_prem')}<button class="sw ${pr?'on':''}" data-pr="${g.id}" aria-pressed="${pr}" aria-label="${t('ag_prem')}"></button></label></div>`}).join('')}</div>`).join('')}
-    <button class="btn primary block" id="ag-save">${t('save')}</button>
-    <div class="note">${t('ag_new')}</div></div>`;bind();
-    $$('[data-on]').forEach(b=>b.onclick=()=>{const id=b.dataset.on,c=cfg[id]||(cfg[id]={});c.off=!c.off;if(!c.off)delete c.off;render()});
-    $$('[data-pr]').forEach(b=>b.onclick=()=>{const g=GAME(b.dataset.pr),c=cfg[g.id]||(cfg[g.id]={}),cur=typeof c.prem==='boolean'?c.prem:defPrem(g);c.prem=!cur;render()});
-    $('#ag-save').onclick=async()=>{if(admLive()){const {error}=await admClient().from('app_config').upsert({key:'games',value:cfg});if(error){toast(error.message);return}}else if(ACC.client()){toast(t('adm_needLogin'));return}
-      GCFG=JSON.parse(JSON.stringify(cfg));store.set('gcfg',GCFG);toast(t('adm_saved'))}};
+/* sections → games. Everything here is saved at once in app_config "games" and reaches players in minutes. */
+const SEC_CONTENT={quiz:['admq',{tab:'quiz'}],deceit:['admq',{tab:'deceit'}],speed:['admq',{tab:'pics'}]};
+async function saveGcfg(cfg){if(admLive()){const {error}=await admClient().from('app_config').upsert({key:'games',value:cfg});if(error){toast(t('adm_saveFail',error.message));return false}}
+  else if(ACC.client()){toast(t('adm_needLogin'));return false}
+  GCFG=JSON.parse(JSON.stringify(cfg));store.set('gcfg',GCFG);applyGcfg();return true}
+/* one form for a game or a section: names, descriptions, picture, and (games) plan / (both) on-off */
+function agModal(kind,id,done){const cfg=JSON.parse(JSON.stringify(GCFG)),isG=kind==='g';
+  const c=isG?(cfg[id]||{}):((cfg._sec||{})[id]||{}),key=isG?'g_'+id:'sec_'+id,S=STR[key]||[id,id],SD=STR[key+'D']||['',''],g=isG?GAME(id):null;
+  let img=c.img||'',tier=isG?gameTier(g):'',off=!!c.off;
+  const pv=()=>img?artImg(img):(ART[id]||'');
+  modal(`<form class="stack" id="agf"><h3>⚙ ${isG?t('ag_game'):t('ag_sec')}: ${esc(S[0])}</h3>
+    <div id="ag-drop" class="drop-zone"><div class="row" style="gap:12px;align-items:center"><div class="ag-art" id="ag-pv" style="--tint:${TINT[id]||'var(--accent)'}">${pv()}</div>
+      <div class="stack" style="gap:6px;flex:1"><div class="row wrap" style="gap:6px"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="ag-up" accept="image/*" hidden></label><button type="button" class="btn ghost sm" id="ag-x">${t('ag_imgReset')}</button></div><input type="url" id="ag-url" dir="ltr" placeholder="https://…" value="${esc(img)}"></div></div>${dropHint()}</div>
+    <label class="field">${t('ag_name')}<input type="text" id="ag-n" maxlength="40" dir="auto" value="${esc(c.name||S[0])}"></label>
+    <label class="field">${t('ag_nameEn')}<input type="text" id="ag-ne" maxlength="40" dir="ltr" value="${esc(c.name_en||S[1])}"></label>
+    <label class="field">${t('ag_desc')}<input type="text" id="ag-d" maxlength="90" dir="auto" value="${esc(c.desc||SD[0])}"></label>
+    <label class="field">${t('ag_descEn')}<input type="text" id="ag-de" maxlength="90" dir="ltr" value="${esc(c.desc_en||SD[1])}"></label>
+    ${isG?`<div class="field">${t('ag_who')}<div class="seg" id="ag-t">${['free','plus','premium'].map(k=>`<button type="button" data-t="${k}" class="${tier===k?'on':''}">${t('cat_t_'+k)}</button>`).join('')}</div></div>`:''}
+    <div class="field">${t('cat_state')}<div class="seg"><button type="button" data-o="0" class="${off?'':'on'}">✓ ${t('ag_shown')}</button><button type="button" data-o="1" class="${off?'on':''}">⏸ ${t('ag_hidden')}</button></div><span class="small muted">${isG?t('ag_hiddenG'):t('ag_hiddenS')}</span></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
+    const show=()=>{$('#ag-pv',m).innerHTML=pv();$('#ag-url',m).value=img};
+    $('[data-c]',m).onclick=close;
+    $('#ag-up',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=await uploadImg(f);if(u){img=u;show()}};
+    $('#ag-x',m).onclick=()=>{img='';show()};$('#ag-url',m).oninput=e=>{img=e.target.value.trim();$('#ag-pv',m).innerHTML=pv()};
+    imgDrop($('#ag-drop',m),u=>{img=u;show()});
+    $$('[data-t]',m).forEach(b=>b.onclick=()=>{tier=b.dataset.t;$$('[data-t]',m).forEach(x=>x.classList.toggle('on',x===b))});
+    $$('[data-o]',m).forEach(b=>b.onclick=()=>{off=b.dataset.o==='1';$$('[data-o]',m).forEach(x=>x.classList.toggle('on',x===b))});
+    $('#agf',m).onsubmit=async e=>{e.preventDefault();if(img&&!/^https:\/\//i.test(img)){toast(t('pk_need'));return}
+      const v=(sel,def)=>{const x=qn($(sel,m).value);return x&&x!==def?x:undefined};
+      const n={...c,name:v('#ag-n',S[0]),name_en:v('#ag-ne',S[1]),desc:v('#ag-d',SD[0]),desc_en:v('#ag-de',SD[1]),img:img||undefined,off:off||undefined};
+      if(isG){n.tier=tier;n.prem=tier!=='free'}
+      Object.keys(n).forEach(k=>n[k]===undefined&&delete n[k]);
+      if(isG)cfg[id]=n;else{cfg._sec=cfg._sec||{};cfg._sec[id]=n}
+      if(await saveGcfg(cfg)){close();toast(t('adm_saved'));done&&done()}}})}
+SCREENS.admg=async function(p){const bind=await admEnter();if(current!=='admg')return;
+  const st={sec:(p&&p.sec)||null};
+  const tierChip=g=>{const k=gameTier(g);return `<span class="ctier ${k}">${k==='free'?'':CROWN+' '}${t('cat_t_'+k)}</span>`};
+  const render=()=>{if(current!=='admg')return;let body;
+    if(!st.sec){body=`<p class="small muted">${t('ag_hint2')}</p><div class="ag-secs">${SECTIONS.map(x=>{const gs=GAMES.filter(g=>g.sec===x&&g.ready);if(!gs.length)return'';
+        return `<button class="ag-sec ${secOff(x)?'off':''}" data-sec="${x}" style="--tint:${TINT[x]}"><div class="art">${secArt(x)}</div><b>${esc(t('sec_'+x))}</b><span class="small muted">${arN(gs.length,'ألعاب','لعبة','games')}${secOff(x)?' · ⏸ '+t('ag_hidden'):''}</span></button>`}).join('')}</div>`}
+    else{const x=st.sec,gs=GAMES.filter(g=>g.sec===x&&g.ready),ct=SEC_CONTENT[x];
+      body=`<button class="btn ghost sm" id="ag-back" style="align-self:flex-start">${ic('back','flip')} ${t('ag_allSecs')}</button>
+      <div class="panel row" style="gap:12px;align-items:center"><div class="ag-art" style="--tint:${TINT[x]}">${secArt(x)}</div><div class="grow"><h2 style="margin:0">${esc(t('sec_'+x))}</h2><span class="small muted">${esc(t('sec_'+x+'D'))}</span>${secOff(x)?`<br><b class="small" style="color:var(--bad)">⏸ ${t('ag_hidden')}</b>`:''}</div><button class="btn sm" id="ag-secset">⚙ ${t('ag_editSec')}</button></div>
+      ${ct?`<button class="btn block" id="ag-content">📚 ${t('ag_cats')}</button>`:''}
+      <h3 style="margin:4px 0 0">${t('ag_games')}</h3><div class="panel" style="padding:4px 10px">${gs.map(g=>{const off=!!(GCFG[g.id]||{}).off;
+        return `<div class="ag-g ${off?'off':''}"><div class="ag-art sm" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div><div class="grow" style="min-width:0"><b>${esc(t('g_'+g.id))}</b><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t('g_'+g.id+'D'))}</span></div>${tierChip(g)}<button class="sw ${off?'':'on'}" data-gon="${g.id}" aria-pressed="${!off}" aria-label="${t('ag_shown')}"></button><button class="icon-btn sm" data-gset="${g.id}" aria-label="${t('ag_game')}">⚙</button></div>`}).join('')}</div>`}
+    app.innerHTML=admHead('admg')+`<div class="stack">${body}</div>`;bind();
+    $$('[data-sec]').forEach(b=>b.onclick=()=>{st.sec=b.dataset.sec;render();window.scrollTo(0,0)});
+    const bk=$('#ag-back');if(bk)bk.onclick=()=>{st.sec=null;render()};
+    const ss=$('#ag-secset');if(ss)ss.onclick=()=>agModal('s',st.sec,render);
+    const cn=$('#ag-content');if(cn)cn.onclick=()=>{const [scr,pp]=SEC_CONTENT[st.sec];go(scr,pp)};
+    $$('[data-gset]').forEach(b=>b.onclick=()=>agModal('g',b.dataset.gset,render));
+    $$('[data-gon]').forEach(b=>b.onclick=async()=>{const cfg=JSON.parse(JSON.stringify(GCFG)),id=b.dataset.gon,c=cfg[id]||(cfg[id]={});if(c.off)delete c.off;else c.off=true;if(await saveGcfg(cfg)){toast(t('adm_saved'));render()}})};
   render()};
 
 /* ----- gift and discount codes ----- */
@@ -5946,7 +6009,7 @@ SCREENS.settings=function(){
   <div class="panel">${sw('s-sound',settings.sound,t('sound'))}${sw('s-music',settings.music,t('music'))}</div>
   <div class="panel"><h3 style="margin-bottom:4px">${t('gameplay')}</h3>${sw('s-xt',settings.extraTurn,t('extraTurn'))}</div>
   <div class="panel"><h3 style="margin-bottom:4px">${t('notifSet')}</h3>${['friend','invite','rank','ach','online'].map(k=>sw('n-'+k,settings.notif[k],t('nf_'+k))).join('')}</div>
-  ${ADM.ok?`<button class="btn block" data-go="admin">${ic('lock')} ${t('admin')}</button>`:''}<div class="panel stack" style="gap:8px"><button class="btn ghost block" id="pp">${t('privacy')}</button><button class="btn ghost block" id="tm">${t('terms')}</button><button class="btn ghost block" id="rs" style="color:var(--bad)">${t('reset')}</button></div></div>`;
+  ${ADM.ok?`<button class="btn block" data-go="admg">${ic('lock')} ${t('admin')}</button>`:''}<div class="panel stack" style="gap:8px"><button class="btn ghost block" id="pp">${t('privacy')}</button><button class="btn ghost block" id="tm">${t('terms')}</button><button class="btn ghost block" id="rs" style="color:var(--bad)">${t('reset')}</button></div></div>`;
   $$('[data-l]').forEach(b=>b.onclick=()=>{settings.lang=b.dataset.l;store.set('settings',settings);applyLang();SCREENS.settings()});
   const ai=$('#acc-in');if(ai)ai.onclick=accountModal;const ce=$('#ct-ed');if(ce)ce.onclick=()=>contactModal(()=>SCREENS.settings());
   const ap=$('#acc-pw');if(ap)ap.onclick=()=>modal(`<form class="stack" id="npw"><h3>${t('accNewPw')}</h3><input type="password" id="np1" minlength="6" autocomplete="new-password" dir="ltr" placeholder="${t('accPw')}"><p class="small" id="np-x" style="color:var(--bad);min-height:18px"></p><div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary">${t('save')}</button></div></form>`,(m,close)=>{
@@ -5974,8 +6037,8 @@ document.addEventListener('pointerdown',()=>{ac();if(settings.music&&!musicTimer
 if(!profile){SCREENS.onboard()}else{if(!social){social=seedSocial();store.set('social',social)}
   if(!profile.flags)profile.flags={};
   const on=social.friends.find(f=>f.online);if(on&&rnd()<.5)pushNotif('online',t('n_online',on.u));
-  if(location.hash==='#admin')go('admin');else{go('home');const gm=/^#g-(G[A-Z0-9]{6})$/i.exec(location.hash||'');if(gm)setTimeout(()=>openSetCode(gm[1]),600)}}
-addEventListener('hashchange',()=>{if(location.hash==='#admin'&&profile)go('admin')});
+  if(location.hash==='#admin')go('admg');else{go('home');const gm=/^#g-(G[A-Z0-9]{6})$/i.exec(location.hash||'');if(gm)setTimeout(()=>openSetCode(gm[1]),600)}}
+addEventListener('hashchange',()=>{if(location.hash==='#admin'&&profile)go('admg')});
 PAY.init().then(()=>ACC.init()).then(()=>{if(current==='home'||current==='settings')go(current,params)}).catch(()=>{});
 })();
 </script>
