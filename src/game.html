@@ -1423,7 +1423,7 @@ const BUILTIN_DECEIT=[
 const qn=s=>String(s==null?'':s).trim();
 /* optional English version of a question: {cat, q, a:[same order as the Arabic answers], alt} */
 const qEn=e=>e&&typeof e==='object'&&qn(e.q)?{cat:qn(e.cat),q:qn(e.q),a:(e.a||[]).map(qn),alt:(e.alt||[]).map(qn).filter(Boolean)}:null;
-function mkQuiz(id,cat,q,opts,tm,src,ex){ex=ex||{};return{id,kind:'quiz',cat:qn(cat)||'عام',q:qn(q),a:(opts||[]).map(qn).filter(Boolean),t:+ex.t>=5&&+ex.t<=120?Math.round(+ex.t):20,hidden:!!ex.hidden,img:/^https?:\/\//i.test(qn(ex.img))?qn(ex.img):'',aimg:/^https?:\/\//i.test(qn(ex.aimg))?qn(ex.aimg):'',x2:!!ex.x2,emo:qn(ex.emo).slice(0,16),alt:(ex.alt||[]).map(qn).filter(Boolean),qt:ex.qt==='order'||ex.qt==='type'?ex.qt:'',en:qEn(ex.en),src}}
+function mkQuiz(id,cat,q,opts,tm,src,ex){ex=ex||{};return{id,kind:'quiz',cat:qn(cat)||'عام',q:qn(q),a:(opts||[]).map(qn).filter(Boolean),t:+ex.t>=5&&+ex.t<=120?Math.round(+ex.t):20,hidden:!!ex.hidden,img:/^https?:\/\//i.test(qn(ex.img))?qn(ex.img):'',aimg:/^https?:\/\//i.test(qn(ex.aimg))?qn(ex.aimg):'',x2:!!ex.x2,lv:+ex.lv||0,emo:qn(ex.emo).slice(0,16),alt:(ex.alt||[]).map(qn).filter(Boolean),qt:ex.qt==='order'||ex.qt==='type'?ex.qt:'',en:qEn(ex.en),src}}
 function mkDeceit(id,cat,q,a,fakes,alt,src,ex){const img=qn(ex&&ex.img);return{id,kind:'deceit',cat:qn(cat)||'عام',q:qn(q),a:qn(a),f:(fakes||[]).map(qn).filter(Boolean),alt:(alt||[]).map(qn).filter(Boolean),img:/^https:\/\//i.test(img)?img:'',aimg:/^https:\/\//i.test(qn(ex&&ex.aimg))?qn(ex.aimg):'',src}}
 const BUILTIN_PIC=[
 ['حيوانات','🦒','زرافة'],['حيوانات','🐘','فيل'],['حيوانات','🦁','أسد'],['حيوانات','🐪','جمل','بعير'],['حيوانات','🐧','بطريق'],['حيوانات','🦓','حمار وحشي','حمار الوحش'],['حيوانات','🐢','سلحفاة','سلحفاه'],['حيوانات','🦉','بومة','بومه'],['حيوانات','🐬','دلفين','دولفين'],['حيوانات','🦋','فراشة','فراشه'],
@@ -1749,14 +1749,20 @@ const ordQ=(r,i)=>mkQuiz('bo'+(i+1),r[0],r[1],r.slice(2),20,'b',{qt:'order'});
 const BANK={quiz:[],deceit:[]};
 function loadBank(){
   if(!BUILT_IDS.size){BUILTIN_QUIZ.forEach((r,i)=>BUILT_IDS.add('bq'+(i+1)));BUILTIN_QUIZ2.forEach((r,i)=>BUILT_IDS.add('bq2_'+(i+1)));BUILTIN_DECEIT.forEach((r,i)=>BUILT_IDS.add('bd'+(i+1)));BUILTIN_PIC.forEach((r,i)=>BUILT_IDS.add('bp'+(i+1)));BUILTIN_PICS2.forEach((r,i)=>BUILT_IDS.add('bp2_'+(i+1)));FLAG_CODES.forEach(c=>BUILT_IDS.add('bf_'+c))}
+  QPACK.forEach(r=>BUILT_IDS.add(r[0]));
   const loc=store.get('bank_local',{quiz:[],deceit:[]}),rem=store.get('bank_remote',{quiz:[],deceit:[]});
-  BANK.quiz=[...BUILTIN_QUIZ.map((r,i)=>mkQuiz('bq'+(i+1),r[0],r[1],r.slice(2),20,'b')),...BUILTIN_QUIZ2.map((r,i)=>mkQuiz('bq2_'+(i+1),r[0],r[2],r[4],20,'b',{en:{cat:r[1],q:r[3],a:r[5]}})),...BUILTIN_PIC.map(picQ),...BUILTIN_PICS2.map((r,i)=>mkQuiz('bp2_'+(i+1),r[0],t('pc_q'),[r[2]],20,'b',{emo:r[1],alt:r.slice(3)})),...flagPics(),...BUILTIN_HUROOF.map(hfQ),...BUILTIN_ORDER.map(ordQ),...(rem.quiz||[]).map(x=>({...x,src:'r'})),...(loc.quiz||[]).map(x=>({...x,src:'l'}))];
+  BANK.quiz=[...BUILTIN_QUIZ.map((r,i)=>mkQuiz('bq'+(i+1),r[0],r[1],r.slice(2),20,'b')),...BUILTIN_QUIZ2.map((r,i)=>mkQuiz('bq2_'+(i+1),r[0],r[2],r[4],20,'b',{en:{cat:r[1],q:r[3],a:r[5]}})),...BUILTIN_PIC.map(picQ),...BUILTIN_PICS2.map((r,i)=>mkQuiz('bp2_'+(i+1),r[0],t('pc_q'),[r[2]],20,'b',{emo:r[1],alt:r.slice(3)})),...flagPics(),...QPACK.map(packQ),...BUILTIN_HUROOF.map(hfQ),...BUILTIN_ORDER.map(ordQ),...(rem.quiz||[]).map(x=>({...x,src:'r'})),...(loc.quiz||[]).map(x=>({...x,src:'l'}))];
   qzAuto();
   BANK.deceit=[...BUILTIN_DECEIT.map((r,i)=>mkDeceit('bd'+(i+1),r[0],r[1],r[2],r[3].split('|'),r[4]?r[4].split('|'):[],'b')),...(rem.deceit||[]).map(x=>({...x,src:'r'})),...(loc.deceit||[]).map(x=>({...x,src:'l'}))];
   ['quiz','deceit'].forEach(k=>{const over=new Set(BANK[k].filter(q=>q.src!=='b').map(q=>q.id));
     BANK[k]=BANK[k].filter(q=>!(q.src==='b'&&over.has(q.id))&&!q.hidden).map(q=>q.src!=='b'&&BUILT_IDS.has(q.id)?{...q,ov:1}:q)});
 }
 const BUILT_IDS=new Set();
+/* the big question pack (qpack.json, shipped with the site and the app): [id, category, level 1 easy · 2 medium · 3 hard, question, [answer, wrong…], question EN, [answer EN, wrong EN…]]
+   hard questions give double points and 30 seconds */
+let QPACK=[];
+const packQ=r=>mkQuiz(r[0],r[1],r[3],r[4],0,'b',{t:r[2]===3?30:20,x2:r[2]===3,lv:r[2],en:r[5]?{q:r[5],a:r[6]}:null});
+fetch('qpack.json').then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a)||!a.length)return;QPACK=a;QPACK.forEach(r=>BUILT_IDS.add(r[0]));loadBank();if(['home','games','setup'].includes(current))go(current,params)}).catch(()=>{});
 /* A multiple-choice question that only has its correct answer borrows wrong options from the answers of
    other questions in the same category. The pick depends only on the question ids, so every phone in a
    room shows the same options. */
