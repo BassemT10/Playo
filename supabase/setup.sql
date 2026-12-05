@@ -481,3 +481,9 @@ create policy "owner updates question images" on storage.objects for update to a
 create policy "owner reads question images" on storage.objects for select to authenticated
   using (bucket_id='qimg' and (public.is_admin() or ((storage.foldername(name))[1]='u' and (storage.foldername(name))[2]=auth.uid()::text)));
 update storage.buckets set file_size_limit=5242880, allowed_mime_types=array['image/jpeg','image/png','image/webp','image/gif'] where id='qimg';
+
+-- category display names, plan and on/off switch (set from the admin page)
+alter table public.categories add column if not exists label text;
+alter table public.categories add column if not exists label_en text;
+alter table public.categories add column if not exists tier text check (tier in ('free','plus','premium'));
+alter table public.categories add column if not exists off boolean not null default false;

@@ -337,6 +337,8 @@ table.lb tr:last-child td{border-bottom:0}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
 .drop-hint{font-size:12px;color:var(--muted);text-align:center}
+.ctier{font-size:11px;font-weight:800;padding:3px 8px;border-radius:9px;white-space:nowrap;display:inline-flex;align-items:center;gap:3px}.ctier.free{background:rgba(46,164,79,.18);color:var(--good)}.ctier.plus{background:rgba(255,181,71,.18);color:var(--accent)}.ctier.premium{background:rgba(157,140,255,.22);color:#B9ADFF}
+.adm-row.dim{opacity:.45}.icon-btn.sm{width:34px;height:34px;font-size:16px}
 .hj{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}
 .hj-top{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
 .hj-letter{width:64px;height:64px;border-radius:18px;background:var(--c-green,#22B573);color:#fff;font-family:var(--f-display);font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(34,181,115,.35)}
@@ -1235,7 +1237,7 @@ tvJoin:['ادخل من هاتفك','Join from your phone'],tvJoinHow:['امسح 
 tvWaitP:['بانتظار انضمام اللاعبين…','Waiting for players to join…'],tvFull:['ملء الشاشة','Full screen'],tvEnd:['إنهاء الجولة','End round'],tvEndQ:['إنهاء الجولة للجميع؟','End the round for everyone?'],
 tvGuest:['المقدّم يعرض الأسئلة على الشاشة، وأنت تجيب من هنا بالألوان.','The host shows the questions on the screen; you answer here by colour.'],
 catsPick:['اختر فئة أو أكثر','Pick one or more categories'],
-adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
+adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],cat_settings:['إعدادات الفئة','Category settings'],cat_key:['الاسم الداخلي','Internal name'],cat_label:['الاسم الظاهر للاعبين (عربي)','Name players see (Arabic)'],cat_labelEn:['الاسم بالإنجليزية','Name in English'],cat_who:['من يلعب هذه الفئة؟','Who can play this category?'],cat_t_free:['مجانية للجميع','Free for all'],cat_t_plus:['بلس','Plus'],cat_t_premium:['الكاملة','Premium'],cat_state:['الحالة','Status'],cat_on:['تعمل','On'],cat_off:['متوقفة','Off'],cat_offD:['الفئة المتوقفة لا تظهر لأي لاعب ولا تُستعمل أسئلتها، وتبقى محفوظة.','A switched-off category is hidden from every player and its questions aren’t used; nothing is deleted.'],cat_turnOff:['إيقاف الفئة','Switch off'],cat_turnOn:['تشغيل الفئة','Switch on'],cat_hint3:['اضغط ⚙ لتغيير اسم الفئة وصورتها، ومن يلعبها (مجانية، بلس أو الكاملة)، أو لإيقافها. اضغط على الفئة لرؤية أسئلتها.','Tap ⚙ to change a category’s name, picture, who can play it (free, Plus or Premium), or switch it off. Tap a category to see its questions.'],emo_sw:['صور الإيموجي المدمجة','Built-in emoji pictures'],emo_swD:['عند الإيقاف لا تظهر في ألعاب الصور، فقط الصور الحقيقية والأعلام.','When off they don’t appear in picture games; only real pictures and flags do.'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
 adm_cats:['فئات المشتركين','Premium categories'],adm_catsHint:['اضغط على الفئة لتصبح للمشتركين فقط (👑) أو لتعود مجانية.','Tap a category to make it Premium-only (👑) or free again.'],
 premActive:['أنت مشترك في بريميوم','You are a Premium member'],premUntil:['حتى {0}','Until {0}'],premLocked:['هذه الميزة في بريميوم','This is a Premium feature'],premGet:['الباقات','Plans'],
 premTest:['وضع التجربة','Test mode'],premTestD:['الدفع غير مربوط بعد لأنه يحتاج حسابات المتاجر. فعّل اشتراكاً تجريبياً لترى الميزات المفتوحة.','Payments are not connected yet; they need the store accounts. Turn on a test subscription to see the unlocked features.'],
@@ -1432,7 +1434,7 @@ const BUILTIN_PICS2=[
 const FLAG_CODES='DZ MA TN LY SD IQ SY JO PS QA BH OM YE MR SO DJ KM IR PK IN CN KR ID MY TH VN PH AF BD LK NP DE IT ES PT GB IE NL BE CH AT SE NO FI DK PL GR RU UA CZ HU RO HR RS US MX AR CL CO PE VE CU AU NZ ZA NG KE ET GH SN CM CI TZ UG'.split(' ');
 function flagPics(){let na=null,ne=null;try{na=new Intl.DisplayNames(['ar'],{type:'region'});ne=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){return[]}
   const fl=c=>String.fromCodePoint(...[...c].map(x=>127397+x.charCodeAt(0)));
-  return FLAG_CODES.map(c=>{const ar=na.of(c),en=ne.of(c);if(!ar||ar===c)return null;return mkQuiz('bf_'+c,'أعلام',t('pc_q'),[ar],20,'b',{emo:fl(c),alt:[en,ar.replace(/^ال/,'')].filter(Boolean)})}).filter(Boolean)}
+  return FLAG_CODES.map(c=>{const ar=na.of(c),en=ne.of(c);if(!ar||ar===c)return null;return mkQuiz('bf_'+c,'أعلام',t('pc_q'),[ar],20,'b',{img:'https://flagcdn.com/w320/'+c.toLowerCase()+'.png',alt:[en,ar.replace(/^ال/,'')].filter(Boolean)})}).filter(Boolean)}
 const picQ=(r,i)=>mkQuiz('bp'+(i+1),r[0],t('pc_q'),[r[2]],20,'b',{emo:r[1],alt:r.slice(3)});
 /* Huroof starter questions: [question, answer, other accepted answers…]; the letter is the answer's first letter */
 const BUILTIN_HUROOF=[
@@ -1764,7 +1766,13 @@ function qzAuto(){CAT_EN={};const by={},normA=x=>String(x||'').trim().toLowerCas
     if(num){const v=parseFloat(String(q.a[0]).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(',','.')),h=hash(q.id),step=Math.max(1,Math.round(Math.abs(v)*.15));
       for(let i=0;q.a.length+q.ax.length<4&&i<8;i++){const off=[1,-1,2,-2,3,-3,4,-4][(i+h)%8]*step,x=String(Math.round(v+off));if(Math.round(v+off)<0||seen.has(x))continue;seen.add(x);q.ax.push(x)}
       if(q.en)q.axe=q.ax.slice()}})}
-const catLabel=c=>L()&&CAT_EN[c]||c;
+/* admin settings per category (server: categories.label / label_en / tier / off) */
+let CMETA=store.get('cmeta',{});
+const cm=c=>CMETA[c]||{};
+const catLabel=c=>(L()?cm(c).label_en||CAT_EN[c]:cm(c).label)||c;
+const catOff=c=>!!cm(c).off;
+/* site switches (server: app_config "site") */
+let SITE=store.get('site',{emoPics:false});
 /* the copy a game shows: English text when the app is in English and the question has it, plus any borrowed options */
 function qL(q){if(!q||q.kind!=='quiz')return q;const ax=q.ax||[],e=L()&&q.en;
   const a=[...q.a,...ax].slice(0,4);if(!e&&!ax.length)return q;
@@ -1782,7 +1790,7 @@ async function fetchRemoteBank(){if(!SB_ON())return false;
     store.set('bank_remote',out);loadBank();return true}catch(e){return false}}
 fetchRemoteBank();
 const bankCats=kind=>[...new Set(BANK[kind].map(q=>q.cat))];
-const playCats=kind=>[...new Set(BANK[kind].filter(q=>usableQ(kind,q)).map(q=>q.cat))];
+const playCats=kind=>[...new Set(BANK[kind].filter(q=>usableQ(kind,q)&&!catOff(q.cat)).map(q=>q.cat))];
 const bankRaw=id=>BANK.quiz.find(q=>q.id===id)||BANK.deceit.find(q=>q.id===id);
 const bankById=id=>qL(bankRaw(id));
 const usableQ=(kind,q)=>kind==='quiz'?q.q&&(q.qt==='type'?!!q.a[0]:q.qt==='order'?q.a.length>=3:q.a.length+((q.ax||[]).length)>=2):q.q&&q.a&&q.f.length>=1;
@@ -1808,10 +1816,10 @@ function seenReport(pool,cats){const S=seenSet(),left=pool.filter(q=>!S.has(q.id
 function seenToast(out,got,n){if(!out.length&&got>=n)return;
   if(!got)toast(t('qOutAll'));else if(out.length)toast(t('qOut',out.map(catLabel).join('، ')));else toast(t('qFew',got))}
 function catDone(gid,c){const S=seenSet(),pic=gid==='pic'||gid==='clock',k=gid==='deceit'?'deceit':'quiz';
-  const a=BANK[k].filter(q=>q.cat===c&&(pic?usablePic(q):usableQ(k,q)&&(k!=='quiz'||qtAllowed(q))));return a.length>0&&a.every(q=>S.has(q.id))}
+  const a=BANK[k].filter(q=>q.cat===c&&(pic?picPlay(q):usableQ(k,q)&&(k!=='quiz'||qtAllowed(q))));return a.length>0&&a.every(q=>S.has(q.id))}
 function pickQuestions(kind,n,cat,shareable,qts){
   const cats=(Array.isArray(cat)?cat:(cat&&cat!=='all'?[cat]:[])).filter(c=>!catLocked(c));
-  const pool=BANK[kind].filter(q=>usableQ(kind,q)&&!catLocked(q.cat)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l')&&(kind!=='quiz'||qtAllowed(q,qts)));
+  const pool=BANK[kind].filter(q=>usableQ(kind,q)&&!catLocked(q.cat)&&!catOff(q.cat)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l')&&(kind!=='quiz'||qtAllowed(q,qts)));
   const {left,out:gone}=seenReport(pool,cats),order=a=>shuffle(a.filter(q=>left.includes(q)));
   let out;
   if(kind==='quiz'){const cs=shuffle(cats.length?cats.slice():[...new Set(left.map(q=>q.cat))]).slice(0,MAX_CATS),by=cs.map(c=>order(pool.filter(q=>q.cat===c)));out=[];
@@ -2081,7 +2089,8 @@ async function fetchGameCfg(){if(!SB_ON())return;
 fetchGameCfg();
 const gameLocked=g=>!isPrem()&&g.ready&&gamePrem(g)&&!gameOwned(g.id);
 const diffLocked=(g,d)=>{const need=DIFF_TIER[g.id]&&DIFF_TIER[g.id][d.k];return !!need&&!tierAtLeast(need)&&!gameOwned(g.id)};
-const catLocked=c=>!isPrem()&&!hasPass('allcats')&&!freeCat(c);
+const catTier=c=>cm(c).tier||(freeCat(c)?'free':'plus');
+const catLocked=c=>{const need=catTier(c);return need!=='free'&&!hasPass('allcats')&&!tierAtLeast(need)};
 const modeLocked=()=>false;
 const CROWN='<svg class="ic" viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;stroke:none" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
 const lockTag=()=>`<span class="ptag">${CROWN}</span>`;
@@ -2882,7 +2891,7 @@ const qzImg=(q,cls)=>q&&q.img?`<img class="${cls||'qimg'}" src="${esc(q.img)}" a
 /* ----- premium-only categories (the owner picks them in the question manager) ----- */
 let PCATS=new Set(store.get('pcats',['تاريخ','فن']));
 let FCATS=new Set(store.get('fcats',[]));   // categories open to free players (the admin picks up to 10)
-const freeCat=c=>FCATS.size?FCATS.has(c):!premCat(c);
+const freeCat=c=>CMETA[c]&&CMETA[c].tier?CMETA[c].tier==='free':FCATS.size?FCATS.has(c):!premCat(c);
 let CATS_ALL=new Set(store.get('cats_all',[]));   // categories the owner created (some may still be empty)
 const premCat=c=>PCATS.has(c);
 let CIMG=store.get('cimg',{});const catImg=c=>CIMG[c]||'';
@@ -2890,10 +2899,40 @@ async function setCatImg(c,url){if(admLive()){const {error}=await admClient().fr
   else if(ACC.client()){toast(t('adm_needLogin'));return false}
   if(url)CIMG[c]=url;else delete CIMG[c];store.set('cimg',CIMG);toast(t('adm_saved'));return true}
 async function fetchPremCats(){if(!SB_ON())return;
-  try{fetch(ZKC.supabaseUrl+'/rest/v1/categories?select=name,img',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}}).then(r=>r.ok?r.json():null).then(rows=>{if(!rows)return;CIMG={};rows.forEach(x=>{if(x.img)CIMG[x.name]=x.img});store.set('cimg',CIMG)}).catch(()=>{});
+  try{fetch(ZKC.supabaseUrl+'/rest/v1/categories?select=*',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}}).then(r=>r.ok?r.json():null).then(rows=>{if(!rows)return;CIMG={};CMETA={};rows.forEach(x=>{if(x.img)CIMG[x.name]=x.img;if(x.label||x.label_en||x.tier||x.off)CMETA[x.name]={label:x.label||'',label_en:x.label_en||'',tier:x.tier||'',off:!!x.off}});store.set('cimg',CIMG);store.set('cmeta',CMETA);if(['home','games','setup'].includes(current))go(current,params)}).catch(()=>{});
+    fetch(ZKC.supabaseUrl+'/rest/v1/app_config?select=value&key=eq.site',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}}).then(r=>r.ok?r.json():null).then(rows=>{if(rows&&rows[0]&&rows[0].value){SITE={emoPics:false,...rows[0].value};store.set('site',SITE)}}).catch(()=>{});
     const r=await fetch(ZKC.supabaseUrl+'/rest/v1/categories?select=name,premium',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}});
     if(!r.ok)return;const rows=await r.json();PCATS=new Set(rows.filter(x=>x.premium).map(x=>x.name));store.set('pcats',[...PCATS]);FCATS=new Set(rows.filter(x=>x.free).map(x=>x.name));store.set('fcats',[...FCATS]);CATS_ALL=new Set(rows.map(x=>x.name));store.set('cats_all',[...CATS_ALL])}catch(e){}}
 fetchPremCats();
+/* one place to change everything about a category */
+async function saveCatMeta(c,m){const row={name:c,label:m.label||null,label_en:m.label_en||null,tier:m.tier||null,off:!!m.off,free:m.tier==='free',premium:m.tier==='premium'};
+  if('img' in m)row.img=m.img||null;
+  if(admLive()){const {error}=await admClient().from('categories').upsert(row);if(error){toast(t('adm_saveFail',error.message));return false}}
+  else if(ACC.client()){toast(t('adm_needLogin'));return false}
+  CMETA[c]={label:m.label||'',label_en:m.label_en||'',tier:m.tier||'',off:!!m.off};store.set('cmeta',CMETA);
+  if('img' in m){if(m.img)CIMG[c]=m.img;else delete CIMG[c];store.set('cimg',CIMG)}
+  if(m.tier==='free')FCATS.add(c);else FCATS.delete(c);if(m.tier==='premium')PCATS.add(c);else PCATS.delete(c);store.set('fcats',[...FCATS]);store.set('pcats',[...PCATS]);
+  CATS_ALL.add(c);store.set('cats_all',[...CATS_ALL]);return true}
+function catModal(c,done){const m0=cm(c);let img=catImg(c),tier=catTier(c),off=catOff(c);
+  modal(`<form class="stack" id="cmf"><h3>⚙ ${t('cat_settings')}</h3><p class="small muted" style="margin:0">${t('cat_key')}: <b dir="auto">${esc(c)}</b></p>
+    <label class="field">${t('cat_label')}<input type="text" id="cm-l" maxlength="30" dir="auto" value="${esc(m0.label||c)}"></label>
+    <label class="field">${t('cat_labelEn')}<input type="text" id="cm-le" maxlength="30" dir="ltr" value="${esc(m0.label_en||CAT_EN[c]||'')}" placeholder="${esc(CAT_EN[c]||'')}"></label>
+    <div id="cm-drop" class="drop-zone"><div class="row" style="gap:10px;align-items:center"><span id="cm-prev">${img?`<img src="${esc(img)}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>'}</span>
+      <div class="row wrap" style="gap:6px;flex:1"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="cm-up" accept="image/*" hidden></label><button type="button" class="btn ghost sm" id="cm-x">${t('cat_imgDel')}</button><input type="url" id="cm-url" dir="ltr" placeholder="https://…" value="${esc(img)}" style="flex:1;min-width:140px"></div></div>${dropHint()}</div>
+    <div class="field">${t('cat_who')}<div class="seg" id="cm-t">${['free','plus','premium'].map(k=>`<button type="button" data-t="${k}" class="${tier===k?'on':''}">${t('cat_t_'+k)}</button>`).join('')}</div></div>
+    <div class="field">${t('cat_state')}<div class="seg" id="cm-o"><button type="button" data-o="0" class="${off?'':'on'}">✓ ${t('cat_on')}</button><button type="button" data-o="1" class="${off?'on':''}">⏸ ${t('cat_off')}</button></div><span class="small muted">${t('cat_offD')}</span></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
+    const prev=()=>{$('#cm-prev',m).innerHTML=img?`<img src="${esc(img)}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>';$('#cm-url',m).value=img};
+    $('[data-c]',m).onclick=close;
+    $('#cm-up',m).onchange=async e=>{const f=e.target.files[0];if(!f)return;const u=await uploadImg(f);if(u){img=u;prev()}};
+    $('#cm-x',m).onclick=()=>{img='';prev()};$('#cm-url',m).oninput=e=>{img=e.target.value.trim();$('#cm-prev',m).innerHTML=img?`<img src="${esc(img)}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>'};
+    imgDrop($('#cm-drop',m),u=>{img=u;prev()});
+    $$('[data-t]',m).forEach(b=>b.onclick=()=>{tier=b.dataset.t;$$('[data-t]',m).forEach(x=>x.classList.toggle('on',x===b))});
+    $$('[data-o]',m).forEach(b=>b.onclick=()=>{off=b.dataset.o==='1';$$('[data-o]',m).forEach(x=>x.classList.toggle('on',x===b))});
+    $('#cmf',m).onsubmit=async e=>{e.preventDefault();if(img&&!/^https:\/\//i.test(img)){toast(t('pk_need'));return}
+      const l=qn($('#cm-l',m).value),le=qn($('#cm-le',m).value);
+      if(await saveCatMeta(c,{label:l&&l!==c?l:'',label_en:le&&le!==CAT_EN[c]?le:'',tier,off,img})){close();toast(t('adm_saved'));done&&done()}}})}
+const tierTag=c=>{const k=catTier(c);return `<span class="ctier ${k}">${k==='free'?'':CROWN+' '}${t('cat_t_'+k)}</span>`};
 async function setPremCat(c,on){const sb=admClient();
   if(admLive()){const {error}=await sb.from('categories').upsert({name:c,premium:on});if(error){toast(t('adm_saveFail',error.message));return false}}
   else if(ACC.client()){toast(t('adm_needLogin'));return false}
@@ -2926,9 +2965,11 @@ async function delCat(c,force){if(!force&&ownQs(c).length){toast(t('ac_catNotEmp
 const PZ={T:20,GRACE:700};
 const RX={STAGES:3,PER:4,LVL:{easy:1,normal:.78,hard:.6}};
 const usablePic=q=>(q.img||q.emo)&&q.a&&q.a[0];
-const picCats=()=>[...new Set(BANK.quiz.filter(usablePic).map(q=>q.cat))];
+/* what players get: no switched-off categories, and the built-in emoji pictures only if the admin turns them on */
+const picPlay=q=>usablePic(q)&&(q.img||SITE.emoPics)&&!catOff(q.cat);
+const picCats=()=>[...new Set(BANK.quiz.filter(picPlay).map(q=>q.cat))];
 function picPick(n,cats,shareable){cats=Array.isArray(cats)?cats:[];
-  const pool=BANK.quiz.filter(q=>usablePic(q)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l'));
+  const pool=BANK.quiz.filter(q=>picPlay(q)&&!catLocked(q.cat)&&(!cats.length||cats.includes(q.cat))&&(!shareable||q.src!=='l'));
   const {left,out:gone}=seenReport(pool,cats),out=shuffle(left).slice(0,n);
   seenToast(gone,out.length,n);markSeen(out.map(q=>q.id));return out}
 function wrongTyped(inp,msg,val){if(msg){msg.textContent=t('pc_wrongWas',String(val).trim().slice(0,40));msg.style.color='var(--bad)'}
@@ -5697,7 +5738,7 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
   const st={tab:(p&&p.tab)||'quiz',q:'',cat:(p&&p.cat)||null};
   const KB=k=>k==='pics'?BANK.quiz.filter(usablePic):BANK[k],KK=k=>k==='pics'?'quiz':k,FORM=(k,...a)=>(k==='pics'?admPicForm:admForm)(KK(k),...a);
   const nQ=(c,kind)=>KB(kind).filter(q=>q.cat===c).length;
-  const qRow=q=>`<div class="adm-row">${st.tab==='pics'?`<span class="pk-thumb">${q.img?`<img src="${esc(q.img)}" alt="">`:esc(q.emo||'')}</span>`:''}<div class="grow"><div class="row" style="gap:6px;margin-bottom:2px"><span class="src ${q.src}">${t('adm_src_'+q.src)}</span>${st.cat?'':`<span class="small muted">${esc(q.cat)}${freeCat(q.cat)?'':' 👑'}</span>`}${q.img?'<span class="small">🖼</span>':''}${q.aimg?'<span class="small" style="color:var(--good)">🖼✓</span>':''}${q.x2?'<span class="small" style="color:var(--accent);font-weight:800">×2</span>':''}${q.qt?`<span class="small" style="color:var(--teal);font-weight:800">${t('qt_'+q.qt)}</span>`:''}${q.kind==='quiz'?`<span class="small muted">⏱ ${qT(q)}${L()?'s':'ث'}</span>`:''}</div><b>${esc(q.q)}</b><span class="small" style="color:var(--good)">✓ ${esc(Array.isArray(q.a)?q.a[0]:q.a)}</span> <span class="small muted">${esc(q.kind==='quiz'?q.a.slice(1).join(' · '):q.f.join(' · '))}</span></div><button class="btn sm ghost" data-ed="${q.id}">${t('adm_edit')}</button><button class="btn sm ghost" data-del="${q.id}" style="color:var(--bad)" aria-label="${t('remove')}">✕</button></div>`;
+  const qRow=q=>`<div class="adm-row ${st.tab==='pics'&&!q.img&&!SITE.emoPics?'dim':''}">${st.tab==='pics'?`<span class="pk-thumb">${q.img?`<img src="${esc(q.img)}" alt="">`:esc(q.emo||'')}</span>`:''}<div class="grow"><div class="row" style="gap:6px;margin-bottom:2px"><span class="src ${q.src}">${t('adm_src_'+q.src)}</span>${st.cat?'':`<span class="small muted">${esc(q.cat)}${freeCat(q.cat)?'':' 👑'}</span>`}${q.img?'<span class="small">🖼</span>':''}${q.aimg?'<span class="small" style="color:var(--good)">🖼✓</span>':''}${q.x2?'<span class="small" style="color:var(--accent);font-weight:800">×2</span>':''}${q.qt?`<span class="small" style="color:var(--teal);font-weight:800">${t('qt_'+q.qt)}</span>`:''}${q.kind==='quiz'?`<span class="small muted">⏱ ${qT(q)}${L()?'s':'ث'}</span>`:''}</div><b>${esc(q.q)}</b><span class="small" style="color:var(--good)">✓ ${esc(Array.isArray(q.a)?q.a[0]:q.a)}</span> <span class="small muted">${esc(q.kind==='quiz'?q.a.slice(1).join(' · '):q.f.join(' · '))}</span></div><button class="btn sm ghost" data-ed="${q.id}">${t('adm_edit')}</button><button class="btn sm ghost" data-del="${q.id}" style="color:var(--bad)" aria-label="${t('remove')}">✕</button></div>`;
   const nameModal=(title,val,cb)=>modal(`<form class="stack" id="cnf"><h3>${title}</h3><input type="text" id="cn-n" maxlength="30" placeholder="${t('cat_name')}" value="${esc(val||'')}"><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
     $('[data-c]',m).onclick=close;const i=$('#cn-n',m);i.focus();$('#cnf',m).onsubmit=async e=>{e.preventDefault();if(!qn(i.value))return;const r=await cb(i.value);if(r!==false)close()}});
   const render=async()=>{if(current!=='admq')return;
@@ -5705,13 +5746,13 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     let body;
     if(st.cat){const list=KB(st.tab).filter(q=>q.cat===st.cat).slice().reverse();
       body=`<div class="row wrap" style="gap:8px"><button class="btn ghost sm" id="c-back">${ic('back','flip')} ${t('cat_all')}</button></div>
-      <div class="panel stack" style="gap:10px"><div class="row between wrap"><div class="row" style="gap:10px">${catImg(st.cat)?`<img src="${esc(catImg(st.cat))}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>'}<h2>${freeCat(st.cat)?'':'👑 '}${esc(st.cat)}</h2></div><span class="small muted">${t('adm_'+st.tab)} · ${list.length}</span></div>
-        <div class="row wrap" style="gap:8px"><button class="btn primary sm" id="adm-add">${ic('plus')} ${t('cat_addQ')}</button><button class="btn sm" id="c-prem">${freeCat(st.cat)?CROWN+' '+t('cat_makePaid'):t('cat_makeFree')}</button><label class="btn ghost sm" style="cursor:pointer">🖼 ${t('cat_img')}<input type="file" id="c-img" accept="image/*" hidden></label>${catImg(st.cat)?`<button class="btn ghost sm" id="c-imgx">${t('cat_imgDel')}</button>`:''}<button class="btn ghost sm" id="c-ren">${t('cat_rename')}</button><button class="btn ghost sm" id="c-del" style="color:var(--bad)">${t('cat_del')}</button></div></div>
+      <div class="panel stack" style="gap:10px"><div class="row between wrap"><div class="row" style="gap:10px">${catImg(st.cat)?`<img src="${esc(catImg(st.cat))}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>'}<h2 dir="auto">${esc(catLabel(st.cat))}</h2>${tierTag(st.cat)}${catOff(st.cat)?`<b class="small" style="color:var(--bad)">⏸ ${t('cat_off')}</b>`:''}</div><span class="small muted">${t('adm_'+st.tab)} · ${list.length}</span></div>
+        <div class="row wrap" style="gap:8px"><button class="btn primary sm" id="adm-add">${ic('plus')} ${t('cat_addQ')}</button><button class="btn sm" id="c-set">⚙ ${t('cat_settings')}</button><button class="btn ghost sm" id="c-tog">${catOff(st.cat)?'▶ '+t('cat_turnOn'):'⏸ '+t('cat_turnOff')}</button><button class="btn ghost sm" id="c-del" style="color:var(--bad)">${t('cat_del')}</button></div></div>
       <div class="panel">${list.map(qRow).join('')||`<p class="muted">${t('cat_empty')}</p>`}</div>`}
     else if(st.q){const list=KB(st.tab).filter(q=>(q.q+' '+q.cat+' '+(Array.isArray(q.a)?q.a.join(' '):q.a)).toLowerCase().includes(st.q.toLowerCase())).slice().reverse(),shown=list.slice(0,150);
       body=`<div class="panel"><h3 style="margin-bottom:6px">${t('cat_search')} · ${list.length}</h3>${shown.map(qRow).join('')||'<p class="muted">—</p>'}</div>`}
     else{const cats=[...new Set([...(st.tab==='pics'?picCats():bankCats(st.tab)),...(st.tab==='pics'?[]:CATS_ALL)])].sort((a,b)=>a.localeCompare(b,'ar'));
-      body=`<p class="small muted">${t('cat_hint2')}</p><p class="small" style="font-weight:700">${t('cat_freeN',cats.filter(freeCat).length,MAX_CATS)}</p><div class="panel" style="padding:4px 10px">${cats.map(c=>`<div class="cat-row"><button class="grow" style="display:flex;flex-direction:row;align-items:center;gap:10px;text-align:start" data-open="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="cat-thumb">`:'<span class="cat-thumb ph">🖼</span>'}<span style="display:flex;flex-direction:column;min-width:0"><b>${esc(c)}</b><span class="small muted">${nQ(c,st.tab)} ${t('adm_'+st.tab)}${freeCat(c)?' · '+t('cat_isFree'):''}</span></span></button><button class="chip ${freeCat(c)?'on':''}" data-pc="${esc(c)}" aria-pressed="${freeCat(c)}">${freeCat(c)?'✓ '+t('cat_isFree'):CROWN+' '+t('cat_isPaid')}</button></div>`).join('')}</div>`}
+      body=`<p class="small muted">${t('cat_hint3')}</p>${st.tab==='pics'?`<div class="panel row between" style="gap:10px"><span class="small"><b>${t('emo_sw')}</b><br><span class="muted">${t('emo_swD')}</span></span><button class="chip ${SITE.emoPics?'on':''}" id="emo-sw">${SITE.emoPics?t('cat_on'):t('cat_off')}</button></div>`:''}<div class="panel" style="padding:4px 10px">${cats.map(c=>`<div class="cat-row"><button class="grow" style="display:flex;flex-direction:row;align-items:center;gap:10px;text-align:start" data-open="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="cat-thumb">`:'<span class="cat-thumb ph">🖼</span>'}<span style="display:flex;flex-direction:column;min-width:0"><b dir="auto">${esc(catLabel(c))}${catLabel(c)!==c?` <span class="small muted">(${esc(c)})</span>`:''}</b><span class="small muted">${nQ(c,st.tab)} ${t('adm_'+st.tab)}${catOff(c)?` · <b style="color:var(--bad)">⏸ ${t('cat_off')}</b>`:''}</span></span></button>${tierTag(c)}<button class="icon-btn sm" data-cset="${esc(c)}" aria-label="${t('cat_settings')}">⚙</button></div>`).join('')}</div>`}
     app.innerHTML=admHead('admq')+`<div class="stack">${tabs}
       ${st.cat?'':`<div class="row wrap"><button class="btn primary sm" id="adm-addq">${ic('plus')} ${t('cat_addQ')}</button><button class="btn sm" id="c-new">${ic('plus')} ${t('cat_new')}</button><label class="btn sm" style="cursor:pointer">${t('adm_import')}<input type="file" id="adm-file" accept=".xlsx,.xls,.csv" hidden></label><button class="btn ghost sm" id="adm-exp">${t('adm_export')}</button><button class="btn ghost sm" id="adm-tpl">${t('adm_tpl')}</button></div>
       <input type="text" id="adm-q" placeholder="${t('adm_search')}" value="${esc(st.q)}">`}
@@ -5719,7 +5760,10 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     bind();
     $$('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;render()});
     $$('[data-open]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.open;render();window.scrollTo(0,0)});
-    $$('[data-pc]').forEach(b=>b.onclick=async()=>{const c=b.dataset.pc;if(await setFreeCat(c,!freeCat(c)))render()});
+    $$('[data-cset]').forEach(b=>b.onclick=()=>catModal(b.dataset.cset,render));
+    const cs=$('#c-set');if(cs)cs.onclick=()=>catModal(st.cat,render);
+    const ct=$('#c-tog');if(ct)ct.onclick=async()=>{const m=cm(st.cat);if(await saveCatMeta(st.cat,{label:m.label,label_en:m.label_en,tier:catTier(st.cat),off:!catOff(st.cat)})){toast(t('adm_saved'));render()}};
+    const ep=$('#emo-sw');if(ep)ep.onclick=async()=>{const v={...SITE,emoPics:!SITE.emoPics};if(admLive()){const {error}=await admClient().from('app_config').upsert({key:'site',value:v});if(error){toast(t('adm_saveFail',error.message));return}}else if(ACC.client()){toast(t('adm_needLogin'));return}SITE=v;store.set('site',SITE);toast(t('adm_saved'));render()};
     $$('[data-ed]').forEach(b=>b.onclick=()=>FORM(st.tab,bankRaw(b.dataset.ed),render,st.cat?{cat:st.cat}:undefined));
     const qi=$('#adm-q');if(qi)qi.oninput=()=>{st.q=qi.value;clearTimeout(qi._t);qi._t=setTimeout(()=>{render().then(()=>{const n=$('#adm-q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}})},250)};
     const cn=$('#c-new');if(cn)cn.onclick=()=>nameModal(t('cat_new'),'',async v=>{const n=await addCat(v);if(!n)return false;st.cat=n;render()});
@@ -5727,10 +5771,6 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     const ad=$('#adm-add');if(ad)ad.onclick=()=>FORM(st.tab,null,render,{cat:st.cat});
     const aq=$('#adm-addq');if(aq)aq.onclick=()=>FORM(st.tab,null,render,{});
     $$('[data-del]').forEach(b=>b.onclick=async()=>{const q=bankRaw(b.dataset.del);if(!q)return;if(await confirmBox(t('adm_delQ'),t('remove'))&&await admDelete(q)){toast(t('adm_deleted'));render()}});
-    const ci=$('#c-img');if(ci)imgDrop(ci.closest('.card')||ci.parentElement,async url=>{if(await setCatImg(st.cat,url))render()});if(ci)ci.onchange=async e=>{const f=e.target.files[0];if(!f)return;const url=await uploadImg(f);if(url&&await setCatImg(st.cat,url))render()};
-    const cx=$('#c-imgx');if(cx)cx.onclick=async()=>{if(await setCatImg(st.cat,''))render()};
-    const cp=$('#c-prem');if(cp)cp.onclick=async()=>{if(await setFreeCat(st.cat,!freeCat(st.cat)))render()};
-    const cr=$('#c-ren');if(cr)cr.onclick=()=>nameModal(t('cat_rename'),st.cat,async v=>{const n=await renameCat(st.cat,v);if(!n)return false;st.cat=n;toast(t('adm_saved'));render()});
     const cd=$('#c-del');if(cd)cd.onclick=async()=>{if(ownQs(st.cat).length){toast(t('ac_catNotEmpty'));return}if(await confirmBox(t('cat_delQ'),t('cat_del'))&&await delCat(st.cat)){st.cat=null;render()}};
     const af=$('#adm-file');if(af)af.onchange=async e=>{const f=e.target.files[0];if(!f)return;toast(t('adm_loading'));
       try{const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});const got=parseWorkbook(X,wb);const n=got.quiz.length+got.deceit.length;
