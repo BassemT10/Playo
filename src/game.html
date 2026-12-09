@@ -337,6 +337,10 @@ table.lb tr:last-child td{border-bottom:0}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
 .drop-hint{font-size:12px;color:var(--muted);text-align:center}
+.pc-img{width:86%;height:86%;object-fit:contain;border-radius:8px}.chip-img{width:18px;height:18px;object-fit:cover;border-radius:4px;vertical-align:middle}.chip-img.lg{width:30px;height:30px}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.ps-it{position:relative}.ps-it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.ps-it button{position:absolute;top:2px;inset-inline-end:2px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:6px;width:20px;height:20px;font-size:11px;cursor:pointer}
+.pb-row{display:grid;grid-template-columns:56px 1fr 1fr auto;gap:6px;align-items:center}.pb-row img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+@media (max-width:520px){.pb-row{grid-template-columns:56px 1fr auto}.pb-row [data-l]{grid-column:2/4}}
 .art-img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .hub-card .art .art-img,.gcard .art .art-img,.setup-art .art-img{border-radius:14px}
 .ag-secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
@@ -1246,7 +1250,7 @@ tvJoin:['ادخل من هاتفك','Join from your phone'],tvJoinHow:['امسح 
 tvWaitP:['بانتظار انضمام اللاعبين…','Waiting for players to join…'],tvFull:['ملء الشاشة','Full screen'],tvEnd:['إنهاء الجولة','End round'],tvEndQ:['إنهاء الجولة للجميع؟','End the round for everyone?'],
 tvGuest:['المقدّم يعرض الأسئلة على الشاشة، وأنت تجيب من هنا بالألوان.','The host shows the questions on the screen; you answer here by colour.'],
 catsPick:['اختر فئة أو أكثر','Pick one or more categories'],
-adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],cat_settings:['إعدادات الفئة','Category settings'],ag_game:['اللعبة','Game'],ag_sec:['القسم','Section'],ag_imgReset:['الصورة الأصلية','Original picture'],ag_name:['الاسم بالعربية','Name in Arabic'],ag_nameEn:['الاسم بالإنجليزية','Name in English'],ag_desc:['الوصف بالعربية','Description in Arabic'],ag_descEn:['الوصف بالإنجليزية','Description in English'],ag_who:['من يلعب هذه اللعبة؟','Who can play this game?'],ag_shown:['ظاهرة','Shown'],ag_hidden:['مخفية','Hidden'],ag_hiddenG:['اللعبة المخفية لا تظهر لأي لاعب.','A hidden game isn’t shown to any player.'],ag_hiddenS:['القسم المخفي يخفي كل ألعابه عن اللاعبين.','A hidden section hides all of its games from players.'],ag_hint2:['اختر قسماً لتعديل اسمه وصورته، ثم ألعابه: الاسم، الصورة، الوصف، من يلعبها، أو إخفاؤها.','Pick a section to edit its name and picture, then its games: name, picture, description, who can play, or hide them.'],ag_nGames:['{0} ألعاب','{0} games'],ag_allSecs:['كل الأقسام','All sections'],ag_editSec:['تعديل القسم','Edit section'],ag_cats:['الفئات والأسئلة في هذا القسم','Categories and questions in this section'],ag_games:['الألعاب','Games'],cat_key:['الاسم الداخلي','Internal name'],cat_label:['الاسم الظاهر للاعبين (عربي)','Name players see (Arabic)'],cat_labelEn:['الاسم بالإنجليزية','Name in English'],cat_who:['من يلعب هذه الفئة؟','Who can play this category?'],cat_t_free:['مجانية للجميع','Free for all'],cat_t_plus:['بلس','Plus'],cat_t_premium:['الكاملة','Premium'],cat_state:['الحالة','Status'],cat_on:['تعمل','On'],cat_off:['متوقفة','Off'],cat_offD:['الفئة المتوقفة لا تظهر لأي لاعب ولا تُستعمل أسئلتها، وتبقى محفوظة.','A switched-off category is hidden from every player and its questions aren’t used; nothing is deleted.'],cat_turnOff:['إيقاف الفئة','Switch off'],cat_turnOn:['تشغيل الفئة','Switch on'],cat_hint3:['اضغط ⚙ لتغيير اسم الفئة وصورتها، ومن يلعبها (مجانية، بلس أو الكاملة)، أو لإيقافها. اضغط على الفئة لرؤية أسئلتها.','Tap ⚙ to change a category’s name, picture, who can play it (free, Plus or Premium), or switch it off. Tap a category to see its questions.'],emo_sw:['صور الإيموجي المدمجة','Built-in emoji pictures'],emo_swD:['عند الإيقاف لا تظهر في ألعاب الصور، فقط الصور الحقيقية والأعلام.','When off they don’t appear in picture games; only real pictures and flags do.'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
+adm_x2:['سؤال بنقاط مضاعفة ×2','Double-points question ×2'],adm_img:['صورة السؤال','Question image'],adm_upload:['رفع صورة','Upload image'],cat_settings:['إعدادات الفئة','Category settings'],ag_game:['اللعبة','Game'],ag_sec:['القسم','Section'],ag_imgReset:['الصورة الأصلية','Original picture'],ag_name:['الاسم بالعربية','Name in Arabic'],ag_nameEn:['الاسم بالإنجليزية','Name in English'],ag_desc:['الوصف بالعربية','Description in Arabic'],ag_descEn:['الوصف بالإنجليزية','Description in English'],ag_who:['من يلعب هذه اللعبة؟','Who can play this game?'],ag_shown:['ظاهرة','Shown'],ag_hidden:['مخفية','Hidden'],ag_hiddenG:['اللعبة المخفية لا تظهر لأي لاعب.','A hidden game isn’t shown to any player.'],ag_hiddenS:['القسم المخفي يخفي كل ألعابه عن اللاعبين.','A hidden section hides all of its games from players.'],ag_hint2:['اختر قسماً لتعديل اسمه وصورته، ثم ألعابه: الاسم، الصورة، الوصف، من يلعبها، أو إخفاؤها.','Pick a section to edit its name and picture, then its games: name, picture, description, who can play, or hide them.'],ag_nGames:['{0} ألعاب','{0} games'],ag_allSecs:['كل الأقسام','All sections'],ag_editSec:['تعديل القسم','Edit section'],ag_cats:['محتوى هذا القسم (الفئات، الأسئلة، الصور، الكلمات)','This section’s content (categories, questions, pictures, words)'],ag_c_q:['الأسئلة','Questions'],ag_c_p:['الصور','Pictures'],ag_c_w:['الكلمات','Words'],ag_c_pl:['الأماكن','Places'],ag_noContent:['لا تحتاج محتوى','No content needed'],ct_t_hhj:['إنسان حيوان جماد','Name Animal Thing'],ct_t_pairs:['تطابق الصور','Picture pairs'],ct_hjInfo:['هذه الكلمات يعرفها قاموس اللعبة. أضف كلمات لكل خانة، أو اضغط على كلمة لإخفائها.','These are the words the game’s dictionary knows. Add words to each box, or tap a word to hide it.'],ct_hjField:['الخانة','Box'],ct_hjPh:['كلمة في كل سطر، أو افصل بينها بفاصلة','One word per line, or separate them with commas'],ct_pairsInfo:['مجموعات الصور في لعبة تطابق الصور. أنشئ مجموعة بصورك (8 صور على الأقل)، أو أخفِ مجموعات الإيموجي.','Picture sets for the pairs game. Make a set with your pictures (at least 8), or hide the emoji sets.'],ct_newSet:['مجموعة صور جديدة','New picture set'],ct_pics:['صورة','pictures'],ct_need8:['الأفضل 8 صور على الأقل','8 pictures or more is best'],ct_emojiSet:['مجموعة إيموجي مدمجة','Built-in emoji set'],ct_upMany:['اختر صوراً (يمكن عدة صور معاً)','Pick pictures (several at once)'],ct_setHint:['كل صورة تصبح بطاقتين متطابقتين في اللعبة.','Each picture becomes a matching pair of cards.'],pk_addPic:['إضافة صورة','Add a picture'],pk_addMany:['إضافة عدة صور معاً','Add many pictures'],pk_manyHint:['اسحب الصور إلى هنا أو اخترها، ثم اكتب الجواب الصحيح تحت كل صورة.','Drop or pick pictures, then type the right answer for each one.'],pk_needCat:['اكتب اسم الفئة','Type the category name'],pk_skipNoAns:['{0} صور بلا جواب لن تُحفظ. متابعة؟','{0} pictures without an answer won’t be saved. Continue?'],pk_savedN:['تم حفظ {0} صورة','Saved {0} pictures'],ag_games:['الألعاب','Games'],cat_key:['الاسم الداخلي','Internal name'],cat_label:['الاسم الظاهر للاعبين (عربي)','Name players see (Arabic)'],cat_labelEn:['الاسم بالإنجليزية','Name in English'],cat_who:['من يلعب هذه الفئة؟','Who can play this category?'],cat_t_free:['مجانية للجميع','Free for all'],cat_t_plus:['بلس','Plus'],cat_t_premium:['الكاملة','Premium'],cat_state:['الحالة','Status'],cat_on:['تعمل','On'],cat_off:['متوقفة','Off'],cat_offD:['الفئة المتوقفة لا تظهر لأي لاعب ولا تُستعمل أسئلتها، وتبقى محفوظة.','A switched-off category is hidden from every player and its questions aren’t used; nothing is deleted.'],cat_turnOff:['إيقاف الفئة','Switch off'],cat_turnOn:['تشغيل الفئة','Switch on'],cat_hint3:['اضغط ⚙ لتغيير اسم الفئة وصورتها، ومن يلعبها (مجانية، بلس أو الكاملة)، أو لإيقافها. اضغط على الفئة لرؤية أسئلتها.','Tap ⚙ to change a category’s name, picture, who can play it (free, Plus or Premium), or switch it off. Tap a category to see its questions.'],emo_sw:['صور الإيموجي المدمجة','Built-in emoji pictures'],emo_swD:['عند الإيقاف لا تظهر في ألعاب الصور، فقط الصور الحقيقية والأعلام.','When off they don’t appear in picture games; only real pictures and flags do.'],adm_dropHint:['اسحب صورة إلى هنا من جهازك أو من موقع آخر، أو الصقها (Ctrl+V)','Drag an image here from your computer or another website, or paste it (Ctrl+V)'],adm_dropOk:['تمت إضافة الصورة','Image added'],adm_dropNone:['لم أجد صورة فيما سحبته','No image found in what you dropped'],adm_upFail:['تعذّر رفع الصورة','Upload failed'],adm_upLogin:['سجّل دخول المدير لرفع الصور، أو ضع رابط صورة','Sign in as admin to upload, or paste an image link'],
 adm_cats:['فئات المشتركين','Premium categories'],adm_catsHint:['اضغط على الفئة لتصبح للمشتركين فقط (👑) أو لتعود مجانية.','Tap a category to make it Premium-only (👑) or free again.'],
 premActive:['أنت مشترك في بريميوم','You are a Premium member'],premUntil:['حتى {0}','Until {0}'],premLocked:['هذه الميزة في بريميوم','This is a Premium feature'],premGet:['الباقات','Plans'],
 premTest:['وضع التجربة','Test mode'],premTestD:['الدفع غير مربوط بعد لأنه يحتاج حسابات المتاجر. فعّل اشتراكاً تجريبياً لترى الميزات المفتوحة.','Payments are not connected yet; they need the store accounts. Turn on a test subscription to see the unlocked features.'],
@@ -2391,7 +2395,7 @@ SCREENS.setup=function(p){
     <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t('m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t('m_'+m+'D')}</span></button>`).join('')}</div></div>
       ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
       ${g.diffs.length<2?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
-      ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${Object.keys(PAIR_SETS).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
+      ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${(CONTENT.psets||[]).filter(x=>x[3]&&x[3].length>=4).map(x=>`<button class="chip ${st.set===x[0]?'on':''}" data-set="${esc(x[0])}"><img src="${esc(x[3][0])}" alt="" class="chip-img"> ${esc(L()?x[2]||x[1]:x[1])}</button>`).join('')}${Object.keys(PAIR_SETS).filter(k=>!(((CONTENT.off||{}).psets)||[]).includes(k)).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
         <div class="toggle" style="border:0;padding-bottom:0"><span>${t('extraTurn')}</span><button class="sw ${settings.extraTurn?'on':''}" id="xt" aria-pressed="${settings.extraTurn}" aria-label="${t('extraTurn')}"></button></div></div>`:''}
       ${g.id==='quiz'?`<div><h3 style="margin-bottom:8px">${t('qt_title')}</h3><div class="chips">${QTYPES.map(k=>`<button class="chip ${st.qts.includes(k)?'on':''}" data-qt="${k}">${t('qt_'+k)}${qtLocked(k)?lockTag():''}</button>`).join('')}</div></div>`:''}
       ${(g.id==='quiz'||g.id==='deceit'||g.id==='pic'||g.id==='clock'||g.id==='survive')?`<div><h3 style="margin-bottom:2px">${t('category')}</h3><p class="small muted" style="margin:0 0 8px">${t('catsPick')}</p><div class="chips"><button class="chip ${!st.cats.length&&!st.uset?'on':''}" data-cat="all">${t('allCats')}</button>${(g.id==='pic'||g.id==='clock'?picCats():playCats(g.id==='survive'?'quiz':g.id)).map(c=>`<button class="chip ${st.cats.includes(c)?'on':''}" data-cat="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="chip-img">`:''}${esc(catLabel(c))}${catLocked(c)?lockTag():''}${catDone(g.id,c)?`<span class="small muted"> · ${t('catDone')}</span>`:''}</button>`).join('')}</div></div>
@@ -2712,13 +2716,14 @@ async function gNumbers(){
 /* ---------- Game 3: pairs ---------- */
 async function gPairs(){
   const id=M.id,d=M.diff,np=d.cards/2;
-  const set=splitEmoji(PAIR_SETS[M.cfg.opts.set||'animals']);
+  const ps=(CONTENT.psets||[]).find(x=>x[0]===M.cfg.opts.set);let set=ps?ps[3].slice():splitEmoji(PAIR_SETS[M.cfg.opts.set]||PAIR_SETS.animals);
+  while(ps&&set.length<np)set=set.concat(ps[3]);   // a small set repeats its pictures
   const cards=gshuffle(gshuffle(set.slice()).slice(0,np).flatMap(e=>[e,e]));
   const extra=M.cfg.opts&&M.cfg.opts.extraTurn!=null?M.cfg.opts.extraTurn:settings.extraTurn;
   const matched=Array(cards.length).fill(null);let open=[],busy=true,moves=0,ended=false;
   M.players.forEach(p=>{p.score=0;if(p.isBot)p.mem={}});
   gameShell();const board=$('#gboard');board.className='gboard pairs';board.dataset.n=d.cards;
-  board.innerHTML=cards.map((e,i)=>`<button class="card" data-i="${i}" aria-label="${i+1}"><span class="bk"></span><span class="fc">${e}</span></button>`).join('');
+  board.innerHTML=cards.map((e,i)=>`<button class="card" data-i="${i}" aria-label="${i+1}"><span class="bk"></span><span class="fc">${/^https?:/.test(e)?`<img src="${esc(e)}" alt="" class="pc-img">`:e}</span></button>`).join('');
   renderPlayers();
   if(d.peek){$$('.card',board).forEach(c=>c.classList.add('flip'));if(!await countdown(id,d.peek+1,'memorize'))return;$$('.card',board).forEach(c=>c.classList.remove('flip'));sfx('flip');
     M.players.forEach(p=>{if(p.isBot)cards.forEach((e,i)=>{if(rnd()<p.skill*.25)p.mem[i]=e})});await sleep(400)}
@@ -3264,9 +3269,11 @@ c:'usa america uk england britain holland korea russia'}};
 let HJD=null;
 const hjNorm=w=>String(w||'').toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\p{L}\p{N} ]/gu,' ').replace(/^the /,'').replace(/\s+/g,'').trim();
 function hjDict(){if(HJD)return HJD;HJD={};const by={ar:{},en:{}};
-  HJ.F.forEach(f=>{const m=new Map();HJD[f]=m;const add=(w,lang)=>{const n=hjNorm(w);if(n.length<2)return;const id=/^ال/.test(n)&&n.length>3?n.slice(2):n;[n,id,'ال'+id].forEach(v=>{if(!m.has(v))m.set(v,id)});(by[lang][f]=by[lang][f]||[]).push(w)};
+  const hoff=new Set(((CONTENT.off||{}).hhj)||[]);
+  HJ.F.forEach(f=>{const m=new Map();HJD[f]=m;const add=(w,lang)=>{if(hoff.has(f+'|'+w))return;const n=hjNorm(w);if(n.length<2)return;const id=/^ال/.test(n)&&n.length>3?n.slice(2):n;[n,id,'ال'+id].forEach(v=>{if(!m.has(v))m.set(v,id)});(by[lang][f]=by[lang][f]||[]).push(w)};
     ['ar','en'].forEach(l=>HJW[l][f].split(/\s+/).forEach(w=>w&&add(w.replace(/_/g,' '),l)))
-    if(f==='c')COUNTRIES.forEach(c=>{if(c[2])add(c[2],'ar');if(c[3])add(c[3],'en')})});
+    if(f==='c')COUNTRIES.forEach(c=>{if(c[2])add(c[2],'ar');if(c[3])add(c[3],'en')});
+    (CONTENT.hhj||[]).forEach(x=>{if(x&&x[0]===f&&x[1])add(x[1],/[A-Za-z]/.test(x[1])?'en':'ar')})});
   HJD.by=by;return HJD}
 const hjLetterN=l=>hjNorm(l);
 function hjStarts(w,letter){const n=hjNorm(w),l=hjLetterN(letter);if(!n||!l)return false;return n.startsWith(l)||(/^ال/.test(n)&&n.slice(2).startsWith(l))}
@@ -4966,7 +4973,7 @@ const feudMatch=(ans,txt)=>{const n=normA(txt);if(!n)return false;return String(
     spy:[[cat,ar,en]], spyc:[[key,ar,en]], off:{land:[key],ctry:[key],cap:[key],feud:[key],spy:['cat|ar']}}  — off hides built-in items */
 const CT_B={land:MAPQ_LAND.slice(),ctry:MAPQ_CTRY.slice(),cap:MAPQ_CAP.slice(),feud:FEUD_BANK.slice(),spy:JSON.parse(JSON.stringify(SPY_W))};
 const ctKey={land:x=>x[0]+'|'+x[3],ctry:x=>x[0]+'|'+x[1],cap:x=>x[0]+'|'+x[3],feud:x=>x[0]};
-const ctEmpty=()=>({land:[],ctry:[],cap:[],feud:[],spy:[],spyc:[],off:{}});
+const ctEmpty=()=>({land:[],ctry:[],cap:[],feud:[],spy:[],spyc:[],hhj:[],psets:[],off:{}});
 const ctNorm=c=>{const e=ctEmpty(),o={...e,...(c&&typeof c==='object'?c:{})};for(const k in e)if(k!=='off'&&!Array.isArray(o[k]))o[k]=[];if(!o.off||typeof o.off!=='object')o.off={};return o};
 let CONTENT=ctNorm(store.get('content',{}));
 function applyContent(c){c=ctNorm(c);const off=c.off;
@@ -4976,7 +4983,8 @@ function applyContent(c){c=ctNorm(c);const off=c.off;
   Object.entries(CT_B.spy).forEach(([k,v])=>SPY_W[k]=v.filter(w=>!so.has(k+'|'+w[0])));
   c.spyc.forEach(x=>{if(x&&x[0]&&!SPY_W[x[0]])SPY_W[x[0]]=[]});
   c.spy.forEach(x=>{if(x&&SPY_W[x[0]])SPY_W[x[0]].push([x[1],x[2]||x[1]])});
-  SPY_CATS.length=0;SPY_CATS.push(...Object.keys(SPY_W).filter(k=>SPY_W[k].length>=8));CONTENT=c}
+  SPY_CATS.length=0;SPY_CATS.push(...Object.keys(SPY_W).filter(k=>SPY_W[k].length>=8));CONTENT=c;
+  if(typeof HJD!=='undefined')HJD=null}   // إنسان حيوان جماد rebuilds its dictionary with the admin's words
 const spyCatName=c=>{const x=(CONTENT.spyc||[]).find(y=>y[0]===c);return x?(L()?x[2]||x[1]:x[1]):t('spc_'+c)};
 async function fetchContent(){if(!SB_ON())return;
   try{const r=await fetch(ZKC.supabaseUrl+'/rest/v1/app_config?select=value&key=eq.content',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}});
@@ -5309,10 +5317,10 @@ async function uploadImg(file){const sb=ACC.client();if(!sb||!ACC.user){toast(t(
 function dropUrl(dt){if(!dt)return'';const h=dt.getData('text/html');if(h){const m=h.match(/<img[^>]+src=["']([^"']+)["']/i);if(m&&/^https?:/i.test(m[1]))return m[1].replace(/&amp;/g,'&')}
   const u=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split(/\s+/).find(x=>/^https?:\/\//i.test(x));return u||''}
 async function imgFromUrl(u){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;return await uploadImg(b)||u}catch(e){return u}}
-function imgDrop(zone,set){if(!zone)return;const on=v=>zone.classList.toggle('drop-on',v);
-  const take=async dt=>{const f=[...(dt.files||[])].find(x=>/^image\//.test(x.type));let url=null;zone.classList.add('drop-busy');
-    try{if(f)url=await uploadImg(f);else{const u=dropUrl(dt);if(u)url=await imgFromUrl(u);else toast(t('adm_dropNone'))}}finally{zone.classList.remove('drop-busy')}
-    if(url){set(url);toast(t('adm_dropOk'))}};
+function imgDrop(zone,set,multi){if(!zone)return;const on=v=>zone.classList.toggle('drop-on',v);
+  const take=async dt=>{const fs=[...(dt.files||[])].filter(x=>/^image\//.test(x.type));let n=0;zone.classList.add('drop-busy');
+    try{if(fs.length){for(const f of (multi?fs:fs.slice(0,1))){const u=await uploadImg(f);if(u){set(u);n++}}}else{const u=dropUrl(dt);if(u){set(await imgFromUrl(u));n++}else toast(t('adm_dropNone'))}}finally{zone.classList.remove('drop-busy')}
+    if(n)toast(t('adm_dropOk'))};
   ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';on(true)}));
   ['dragleave','dragend'].forEach(ev=>zone.addEventListener(ev,e=>{if(!zone.contains(e.relatedTarget))on(false)}));
   zone.addEventListener('drop',e=>{e.preventDefault();on(false);take(e.dataTransfer)});
@@ -5487,6 +5495,29 @@ function ctSpyForm(cat,done){const cats=SPY_CATS_ALL();
       const words=$('#cs-w',m).value.split(/\n+/).map(l=>l.split(/[|،,]/).map(qn)).filter(x=>x[0]&&!have.has(normA(x[0]))&&(have.add(normA(x[0])),true)).map(x=>[c,x[0],x[1]||x[0]]);
       if(!words.length){toast(t('ct_needWords'));return}
       if(await done(c,newCat,words))close()}})}
+/* words for إنسان حيوان جماد: one field, many words (one per line or separated by commas) */
+function ctHjForm(f,done){modal(`<form class="stack" id="ctf" style="gap:10px"><h3>${t('ct_addWords')} · ${t('g_hhj')}</h3>
+    <div class="field">${t('ct_hjField')}<div class="seg" id="hf-f">${HJ.F.map(k=>`<button type="button" data-f="${k}" class="${k===f?'on':''}">${t('hj_'+k)}</button>`).join('')}</div></div>
+    <label class="field">${t('ct_words')}<textarea id="hf-w" rows="8" placeholder="${t('ct_hjPh')}"></textarea></label>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-cx>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
+    $('[data-cx]',m).onclick=close;$$('[data-f]',m).forEach(b=>b.onclick=()=>{f=b.dataset.f;$$('[data-f]',m).forEach(x=>x.classList.toggle('on',x===b))});
+    $('#ctf',m).onsubmit=async e=>{e.preventDefault();const w=$('#hf-w',m).value.split(/[\n,،]+/).map(qn).filter(Boolean);if(!w.length){toast(t('ct_needWords'));return}if(await done(f,w))close()}})}
+/* picture set for the pairs game: name + pictures (upload many at once, drag, paste or links) */
+function ctSetForm(item,done){let imgs=item?item[3].slice():[];
+  modal(`<form class="stack" id="ctf" style="gap:10px"><h3>${t(item?'adm_edit':'ct_newSet')} · ${t('g_pairs')}</h3>
+    <div class="fgrid"><label class="field">${t('ct_catAr')}<input type="text" id="ps-a" maxlength="30" value="${esc(item?item[1]:'')}"></label><label class="field">${t('ct_catEn')}<input type="text" id="ps-e" maxlength="30" dir="ltr" value="${esc(item?item[2]:'')}"></label></div>
+    <div id="ps-drop" class="drop-zone"><div class="row wrap" style="gap:8px"><label class="btn sm" style="cursor:pointer">⬆ ${t('ct_upMany')}<input type="file" id="ps-up" accept="image/*" multiple hidden></label><span class="small muted" id="ps-n"></span></div>
+      <div class="ps-grid" id="ps-g"></div>${dropHint()}</div>
+    <p class="small muted" style="margin:0">${t('ct_setHint')}</p>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-cx>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
+    const draw=()=>{$('#ps-n',m).textContent=imgs.length+' '+t('ct_pics')+(imgs.length<8?' · '+t('ct_need8'):'');
+      $('#ps-g',m).innerHTML=imgs.map((u,i)=>`<span class="ps-it"><img src="${esc(u)}" alt=""><button type="button" data-x="${i}" aria-label="${t('remove')}">✕</button></span>`).join('');
+      $$('[data-x]',m).forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.x,1);draw()})};draw();
+    $('[data-cx]',m).onclick=close;
+    $('#ps-up',m).onchange=async e=>{for(const f of [...e.target.files]){const u=await uploadImg(f);if(u){imgs.push(u);draw()}}e.target.value=''};
+    imgDrop($('#ps-drop',m),u=>{imgs.push(u);draw()},true);
+    $('#ctf',m).onsubmit=async e=>{e.preventDefault();const a=qn($('#ps-a',m).value),en=qn($('#ps-e',m).value)||a;if(!a){toast(t('ct_needName'));return}if(imgs.length<4){toast(t('ct_need8'));return}
+      if(await done([item?item[0]:'ps'+Date.now().toString(36),a,en,[...new Set(imgs)]]))close()}})}
 const SPY_CATS_ALL=()=>Object.keys(CT_B.spy).concat((CONTENT.spyc||[]).map(x=>x[0]));
 SCREENS.admx=async function(p){const bind=await admEnter();if(current!=='admx')return;
   const st=Object.assign({tab:'map',kind:'land',cat:null,q:''},p||{});
@@ -5500,7 +5531,7 @@ SCREENS.admx=async function(p){const bind=await admEnter();if(current!=='admx')r
   const mineB=(k,i)=>`<span class="src l">${t('ct_mine')}</span><button class="btn ghost sm" data-ed="${k}" data-i="${i}">${t('adm_edit')}</button><button class="btn ghost sm" data-del="${k}" data-i="${i}" style="color:var(--bad)" aria-label="${t('remove')}">✕</button>`;
   const hit=s=>!st.q||normA(s).includes(normA(st.q));
   function render(){const c=CONTENT,off=c.off;let body='';
-    const tabs=`<div class="tabs">${['map','feud','spy'].map(x=>`<button data-tab="${x}" class="${st.tab===x?'on':''}">${t('ct_t_'+x)}</button>`).join('')}</div>`;
+    const tabs=`<div class="tabs">${['map','feud','spy','hhj','pairs'].map(x=>`<button data-tab="${x}" class="${st.tab===x?'on':''}">${t('ct_t_'+x)}</button>`).join('')}</div>`;
     if(st.tab==='map'){const k=st.kind,o=new Set(off[k]||[]),B=CT_B[k];
       const sub=x=>k==='land'?ctCName(x[0]):ctRegName(x[0]),nm=x=>k==='ctry'?(L()?x[3]:x[2]):(L()?x[4]:x[3]);
       const list=[...c[k].map((x,i)=>({x,i,mine:1})),...B.map(x=>({x}))].filter(e=>hit(nm(e.x)+' '+sub(e.x)));
@@ -5513,6 +5544,18 @@ SCREENS.admx=async function(p){const bind=await admEnter();if(current!=='admx')r
       body=`<p class="small muted">${t('ct_feudInfo',CT_B.feud.length-(off.feud||[]).length+c.feud.length)}</p>
         <div class="row wrap"><button class="btn primary sm" id="ct-add">${ic('plus')} ${t('adm_add')}</button><input type="text" id="ct-q" placeholder="${t('adm_search')}" value="${esc(st.q)}" style="flex:1;min-width:160px"></div>
         <div class="panel" style="padding:4px 10px">${list.map(e=>row(esc(nm(e.x)),esc(e.x[2].slice(0,4).map(a=>a[L()]).join(' · '))+' …',e.mine?mineB('feud',e.i):offB('feud',e.x[0],o.has(e.x[0])),!e.mine&&o.has(e.x[0]))).join('')||`<p class="muted">—</p>`}</div>`}
+    else if(st.tab==='hhj'){const f=st.hf||'p',ho=new Set(off.hhj||[]),mine=c.hhj.map((x,i)=>({x,i})).filter(e=>e.x[0]===f);
+      const base=[...HJW.ar[f].split(/\s+/),...HJW.en[f].split(/\s+/)].filter(Boolean).map(w=>w.replace(/_/g,' ')).filter(w=>hit(w));
+      body=`<p class="small muted">${t('ct_hjInfo')}</p>
+        <div class="row wrap" style="gap:6px">${HJ.F.map(k=>`<button class="chip ${k===f?'on':''}" data-hf="${k}">${t('hj_'+k)} · ${c.hhj.filter(x=>x[0]===k).length+HJW.ar[k].split(/\s+/).length+HJW.en[k].split(/\s+/).length-(off.hhj||[]).filter(x=>x.startsWith(k+'|')).length}</button>`).join('')}</div>
+        <div class="row wrap"><button class="btn primary sm" id="ct-add">${ic('plus')} ${t('ct_addWords')}</button><input type="text" id="ct-q" placeholder="${t('adm_search')}" value="${esc(st.q)}" style="flex:1;min-width:160px"></div>
+        <div class="ct-words">${mine.filter(e=>hit(e.x[1])).map(e=>`<span class="ct-w mine">${esc(e.x[1])}<button data-del="hhj" data-i="${e.i}" aria-label="${t('remove')}">✕</button></span>`).join('')}${base.slice(0,400).map(w=>{const key=f+'|'+w,hid=ho.has(key);return`<button class="ct-w ${hid?'off':''}" data-tg="hhj" data-key="${esc(key)}">${esc(w)}</button>`}).join('')}</div>
+        <p class="small muted">${t('ct_spyTap')}</p>`}
+    else if(st.tab==='pairs'){const po=new Set(off.psets||[]);
+      body=`<p class="small muted">${t('ct_pairsInfo')}</p>
+        <div class="row wrap"><button class="btn primary sm" id="ct-add">${ic('plus')} ${t('ct_newSet')}</button></div>
+        <div class="panel" style="padding:4px 10px">${c.psets.map((x,i)=>row(`<span class="row" style="gap:6px">${x[3].slice(0,6).map(u=>`<img src="${esc(u)}" alt="" class="chip-img lg">`).join('')}</span> ${esc(x[1])}`,`${x[3].length} ${t('ct_pics')}${x[3].length<8?' · ⚠ '+t('ct_need8'):''}`,`<span class="src l">${t('ct_mine')}</span><button class="btn ghost sm" data-ed="psets" data-i="${i}">${t('adm_edit')}</button><button class="btn ghost sm" data-del="psets" data-i="${i}" style="color:var(--bad)" aria-label="${t('remove')}">✕</button>`)).join('')}
+        ${Object.keys(PAIR_SETS).map(k=>row(`${splitEmoji(PAIR_SETS[k]).slice(0,6).join(' ')} ${t('set_'+k)}`,t('ct_emojiSet'),offB('psets',k,po.has(k)),po.has(k))).join('')}</div>`}
     else{const so=new Set(off.spy||[]),cats=SPY_CATS_ALL();if(!st.cat||!cats.includes(st.cat))st.cat=cats[0];const cat=st.cat;
       const n=k=>(SPY_W[k]||[]).length,mineW=c.spy.map((x,i)=>({x,i})).filter(e=>e.x[0]===cat),base=(CT_B.spy[cat]||[]);
       const isNew=!CT_B.spy[cat];
@@ -5526,12 +5569,15 @@ SCREENS.admx=async function(p){const bind=await admEnter();if(current!=='admx')r
     $$('[data-tab]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.tab;st.q='';render()});
     $$('[data-kind]').forEach(b=>b.onclick=()=>{st.kind=b.dataset.kind;st.q='';render()});
     $$('[data-cat]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.cat;render()});
+    $$('[data-hf]').forEach(b=>b.onclick=()=>{st.hf=b.dataset.hf;st.q='';render()});
     $$('[data-tg]').forEach(b=>b.onclick=()=>tog(b.dataset.tg,b.dataset.key));
     $$('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();del(b.dataset.del,+b.dataset.i)});
     const q=$('#ct-q');if(q)q.oninput=()=>{st.q=q.value;clearTimeout(q._t);q._t=setTimeout(()=>{render();const n=$('#ct-q');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)};
     const put=(k,i)=>async rec=>{const cc=ctClone();if(i==null)cc[k].unshift(rec);else cc[k][i]=rec;return save(cc)};
-    $$('[data-ed]').forEach(b=>b.onclick=()=>{const k=b.dataset.ed,i=+b.dataset.i;if(k==='feud')ctFeudForm(c.feud[i],put('feud',i));else ctMapForm(k,c[k][i],put(k,i))});
+    $$('[data-ed]').forEach(b=>b.onclick=()=>{const k=b.dataset.ed,i=+b.dataset.i;if(k==='feud')ctFeudForm(c.feud[i],put('feud',i));else if(k==='psets')ctSetForm(c.psets[i],put('psets',i));else ctMapForm(k,c[k][i],put(k,i))});
     const add=$('#ct-add');if(add)add.onclick=()=>{if(st.tab==='map')ctMapForm(st.kind,null,put(st.kind));else if(st.tab==='feud')ctFeudForm(null,put('feud'));
+      else if(st.tab==='pairs')ctSetForm(null,put('psets'));
+      else if(st.tab==='hhj')ctHjForm(st.hf||'p',async(f,words)=>{const cc=ctClone(),have=new Set(cc.hhj.filter(x=>x[0]===f).map(x=>hjNorm(x[1])));const add=words.filter(w=>{const k=hjNorm(w);if(!k||have.has(k))return false;have.add(k);return true}).map(w=>[f,w]);if(!add.length){toast(t('ct_needWords'));return false}cc.hhj.push(...add);st.hf=f;return save(cc,t('ct_addedW',add.length))});
       else ctSpyForm(st.cat,async(cat,newCat,words)=>{const cc=ctClone();if(newCat)cc.spyc.push(newCat);cc.spy.push(...words);st.cat=cat;return save(cc,t('ct_addedW',words.length))})};
     const dc=$('#ct-delcat');if(dc)dc.onclick=async()=>{if(!await confirmBox(t('ct_delCatQ',spyCatName(st.cat)),t('remove')))return;const cc=ctClone(),k=st.cat;cc.spyc=cc.spyc.filter(x=>x[0]!==k);cc.spy=cc.spy.filter(x=>x[0]!==k);st.cat=null;save(cc,t('adm_deleted'))}}
   render()};
@@ -5681,7 +5727,10 @@ function admPlayer(x,done){
 /* ----- games: show/hide and free/premium ----- */
 const defPrem=g=>g.sec==='memory'&&!FREE.memory.includes(g.id);
 /* sections → games. Everything here is saved at once in app_config "games" and reaches players in minutes. */
-const SEC_CONTENT={quiz:['admq',{tab:'quiz'}],deceit:['admq',{tab:'deceit'}],speed:['admq',{tab:'pics'}]};
+const SEC_CONTENT={quiz:['admq',{tab:'quiz'}],deceit:['admq',{tab:'deceit'}],speed:['admq',{tab:'pics'}],huroof:['admq',{tab:'quiz',cat:'حروف'}],feud:['admx',{tab:'feud'}],spy:['admx',{tab:'spy'}],maps:['admx',{tab:'map'}]};
+/* where each game's content is edited, and what it is called */
+const GAME_CONTENT={quiz:['admq',{tab:'quiz'},'q'],survive:['admq',{tab:'quiz'},'q'],huroof:['admq',{tab:'quiz',cat:'حروف'},'q'],deceit:['admq',{tab:'deceit'},'q'],
+  pic:['admq',{tab:'pics'},'p'],clock:['admq',{tab:'pics'},'p'],feud:['admx',{tab:'feud'},'q'],spy:['admx',{tab:'spy'},'w'],map:['admx',{tab:'map'},'pl'],hhj:['admx',{tab:'hhj'},'w'],pairs:['admx',{tab:'pairs'},'p']};
 async function saveGcfg(cfg){if(admLive()){const {error}=await admClient().from('app_config').upsert({key:'games',value:cfg});if(error){toast(t('adm_saveFail',error.message));return false}}
   else if(ACC.client()){toast(t('adm_needLogin'));return false}
   GCFG=JSON.parse(JSON.stringify(cfg));store.set('gcfg',GCFG);applyGcfg();return true}
@@ -5725,13 +5774,14 @@ SCREENS.admg=async function(p){const bind=await admEnter();if(current!=='admg')r
       <div class="panel row" style="gap:12px;align-items:center"><div class="ag-art" style="--tint:${TINT[x]}">${secArt(x)}</div><div class="grow"><h2 style="margin:0">${esc(t('sec_'+x))}</h2><span class="small muted">${esc(t('sec_'+x+'D'))}</span>${secOff(x)?`<br><b class="small" style="color:var(--bad)">⏸ ${t('ag_hidden')}</b>`:''}</div><button class="btn sm" id="ag-secset">⚙ ${t('ag_editSec')}</button></div>
       ${ct?`<button class="btn block" id="ag-content">📚 ${t('ag_cats')}</button>`:''}
       <h3 style="margin:4px 0 0">${t('ag_games')}</h3><div class="panel" style="padding:4px 10px">${gs.map(g=>{const off=!!(GCFG[g.id]||{}).off;
-        return `<div class="ag-g ${off?'off':''}"><div class="ag-art sm" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div><div class="grow" style="min-width:0"><b>${esc(t('g_'+g.id))}</b><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t('g_'+g.id+'D'))}</span></div>${tierChip(g)}<button class="sw ${off?'':'on'}" data-gon="${g.id}" aria-pressed="${!off}" aria-label="${t('ag_shown')}"></button><button class="icon-btn sm" data-gset="${g.id}" aria-label="${t('ag_game')}">⚙</button></div>`}).join('')}</div>`}
+        return `<div class="ag-g ${off?'off':''}"><div class="ag-art sm" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div><div class="grow" style="min-width:0"><b>${esc(t('g_'+g.id))}</b><span class="small muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(t('g_'+g.id+'D'))}</span></div>${GAME_CONTENT[g.id]?`<button class="btn sm" data-gc="${g.id}">📚 ${t('ag_c_'+GAME_CONTENT[g.id][2])}</button>`:''}${tierChip(g)}<button class="sw ${off?'':'on'}" data-gon="${g.id}" aria-pressed="${!off}" aria-label="${t('ag_shown')}"></button><button class="icon-btn sm" data-gset="${g.id}" aria-label="${t('ag_game')}">⚙</button></div>`}).join('')}</div>`}
     app.innerHTML=admHead('admg')+`<div class="stack">${body}</div>`;bind();
     $$('[data-sec]').forEach(b=>b.onclick=()=>{st.sec=b.dataset.sec;render();window.scrollTo(0,0)});
     const bk=$('#ag-back');if(bk)bk.onclick=()=>{st.sec=null;render()};
     const ss=$('#ag-secset');if(ss)ss.onclick=()=>agModal('s',st.sec,render);
     const cn=$('#ag-content');if(cn)cn.onclick=()=>{const [scr,pp]=SEC_CONTENT[st.sec];go(scr,pp)};
     $$('[data-gset]').forEach(b=>b.onclick=()=>agModal('g',b.dataset.gset,render));
+    $$('[data-gc]').forEach(b=>b.onclick=()=>{const [scr,pp]=GAME_CONTENT[b.dataset.gc];go(scr,pp)});
     $$('[data-gon]').forEach(b=>b.onclick=async()=>{const cfg=JSON.parse(JSON.stringify(GCFG)),id=b.dataset.gon,c=cfg[id]||(cfg[id]={});if(c.off)delete c.off;else c.off=true;if(await saveGcfg(cfg)){toast(t('adm_saved'));render()}})};
   render()};
 
@@ -5786,12 +5836,30 @@ function redeemModal(done){modal(`<form class="stack" id="rdf"><h3>${t('rd_title
 const imgFields=(q,a)=>{const p=a?'a':'',v=(a?q.aimg:q.img)||'';return`<label class="field">${t(a?'adm_aimg':'adm_img')}<input type="url" id="f-${p}img" dir="ltr" placeholder="https://… ${t('adm_opt')}" value="${esc(v)}">${dropHint()}</label>
     <div class="row wrap" style="gap:8px">${ACC.client()?`<label class="btn sm" style="cursor:pointer">${t('adm_upload')}<input type="file" id="f-${p}up" accept="image/*" hidden></label>`:''}<img id="f-${p}prev" alt="" style="max-height:60px;border-radius:8px;${v?'':'display:none'}" src="${esc(v)}"></div>`};
 /* a picture for the picture games: image (upload, link or an emoji), the right answer and other accepted spellings */
+/* many pictures at once: drop or pick them, type each answer, save all */
+function admPicBulk(cat,done){const items=[];const cats=picCats();
+  modal(`<form class="stack" id="pbf"><h3>🖼🖼 ${t('pk_addMany')}</h3>
+    <label class="field">${t('category')}<input type="text" id="pb-cat" list="pb-cats" maxlength="30" value="${esc(cat)}"><datalist id="pb-cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+    <div id="pb-drop" class="drop-zone"><label class="btn sm" style="cursor:pointer;align-self:flex-start">⬆ ${t('ct_upMany')}<input type="file" id="pb-up" accept="image/*" multiple hidden></label>${dropHint()}</div>
+    <div class="stack" id="pb-list" style="gap:8px;max-height:46vh;overflow:auto"></div>
+    <div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary" type="submit">${t('save')}</button></div></form>`,(m,close)=>{
+    const draw=()=>{$('#pb-list',m).innerHTML=items.map((x,i)=>`<div class="pb-row"><img src="${esc(x.img)}" alt=""><input type="text" data-a="${i}" maxlength="40" dir="auto" placeholder="${t('pk_answer')}" value="${esc(x.a)}"><input type="text" data-l="${i}" maxlength="200" dir="auto" placeholder="${t('pk_altPh')}" value="${esc(x.alt)}"><button type="button" class="btn ghost sm" data-x="${i}" aria-label="${t('remove')}">✕</button></div>`).join('')||`<p class="small muted">${t('pk_manyHint')}</p>`;
+      $$('[data-a]',m).forEach(el=>el.oninput=()=>items[+el.dataset.a].a=el.value);$$('[data-l]',m).forEach(el=>el.oninput=()=>items[+el.dataset.l].alt=el.value);
+      $$('[data-x]',m).forEach(b=>b.onclick=()=>{items.splice(+b.dataset.x,1);draw()})};draw();
+    const addImg=u=>{items.push({img:u,a:'',alt:''});draw();const el=$(`[data-a="${items.length-1}"]`,m);if(el)el.focus()};
+    $('[data-c]',m).onclick=close;
+    $('#pb-up',m).onchange=async e=>{for(const f of [...e.target.files]){const u=await uploadImg(f);if(u)addImg(u)}e.target.value=''};
+    imgDrop($('#pb-drop',m),addImg,true);
+    $('#pbf',m).onsubmit=async e=>{e.preventDefault();const c=qn($('#pb-cat',m).value);if(!c){toast(t('pk_needCat'));return}
+      const ok=items.filter(x=>qn(x.a));if(!ok.length){toast(t('pk_need'));return}if(ok.length<items.length&&!await confirmBox(t('pk_skipNoAns',items.length-ok.length),t('save')))return;
+      const list=ok.map(x=>mkQuiz('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),c,t('pk_q'),[qn(x.a)],20,'r',{qt:'type',img:x.img,alt:x.alt.split(/[,،]/).map(qn).filter(Boolean)}));
+      if(await admSave(list)){close();toast(t('pk_savedN',list.length));done()}}})}
 function admPicForm(kind,q,done,o){o=o||{};const isNew=!q;q=q||{id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),cat:o.cat||'',a:[''],alt:[],img:'',emo:'',src:'r'};
   const cats=picCats();
   modal(`<form class="stack" id="pf"><h3>🖼 ${isNew?t('adm_add'):t('adm_edit')}</h3>
     <label class="field">${t('category')}<input type="text" id="p-cat" list="p-cats" maxlength="30" value="${esc(q.cat||o.cat||'')}"><datalist id="p-cats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
     <div id="p-drop" class="drop-zone"><div class="pk-prev" id="p-prev">${q.img?`<img src="${esc(q.img)}" alt="">`:esc(q.emo||'🖼')}</div>
-    <div class="row wrap" style="gap:8px"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="p-up" accept="image/*" hidden></label><input type="url" id="p-img" placeholder="https://…" dir="ltr" value="${esc(q.img||'')}" style="flex:1;min-width:160px"><input type="text" id="p-emo" maxlength="8" placeholder="🙂" value="${esc(q.emo||'')}" style="width:70px;text-align:center"></div>${dropHint()}</div>
+    <div class="row wrap" style="gap:8px"><label class="btn sm" style="cursor:pointer">⬆ ${t('adm_upload')}<input type="file" id="p-up" accept="image/*" hidden></label><input type="url" id="p-img" placeholder="https://…" dir="ltr" value="${esc(q.img||'')}" style="flex:1;min-width:160px"><input type="hidden" id="p-emo" value="${esc(q.emo||'')}"></div>${dropHint()}</div>
     <label class="field">${t('pk_answer')}<input type="text" id="p-a" maxlength="40" value="${esc(q.a[0]||'')}" dir="auto"></label>
     <label class="field">${t('pk_alt')}<input type="text" id="p-alt" maxlength="200" value="${esc((q.alt||[]).join('، '))}" dir="auto" placeholder="${t('pk_altPh')}"></label>
     <div class="row" style="justify-content:space-between;flex-wrap:wrap">${isNew?'<span></span>':`<button type="button" class="btn ghost sm" id="p-del" style="color:var(--bad)">${t('remove')}</button>`}<div class="row"><button type="button" class="btn ghost" data-c>${t('cancel')}</button><button class="btn primary">${t('save')}</button></div></div></form>`,(m,close)=>{
@@ -5817,14 +5885,14 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     if(st.cat){const list=KB(st.tab).filter(q=>q.cat===st.cat).slice().reverse();
       body=`<div class="row wrap" style="gap:8px"><button class="btn ghost sm" id="c-back">${ic('back','flip')} ${t('cat_all')}</button></div>
       <div class="panel stack" style="gap:10px"><div class="row between wrap"><div class="row" style="gap:10px">${catImg(st.cat)?`<img src="${esc(catImg(st.cat))}" alt="" class="cat-thumb lg">`:'<span class="cat-thumb lg ph">🖼</span>'}<h2 dir="auto">${esc(catLabel(st.cat))}</h2>${tierTag(st.cat)}${catOff(st.cat)?`<b class="small" style="color:var(--bad)">⏸ ${t('cat_off')}</b>`:''}</div><span class="small muted">${t('adm_'+st.tab)} · ${list.length}</span></div>
-        <div class="row wrap" style="gap:8px"><button class="btn primary sm" id="adm-add">${ic('plus')} ${t('cat_addQ')}</button><button class="btn sm" id="c-set">⚙ ${t('cat_settings')}</button><button class="btn ghost sm" id="c-tog">${catOff(st.cat)?'▶ '+t('cat_turnOn'):'⏸ '+t('cat_turnOff')}</button><button class="btn ghost sm" id="c-del" style="color:var(--bad)">${t('cat_del')}</button></div></div>
+        <div class="row wrap" style="gap:8px"><button class="btn primary sm" id="adm-add">${ic('plus')} ${st.tab==='pics'?t('pk_addPic'):t('cat_addQ')}</button>${st.tab==='pics'?`<button class="btn sm" id="adm-bulk">🖼🖼 ${t('pk_addMany')}</button>`:''}<button class="btn sm" id="c-set">⚙ ${t('cat_settings')}</button><button class="btn ghost sm" id="c-tog">${catOff(st.cat)?'▶ '+t('cat_turnOn'):'⏸ '+t('cat_turnOff')}</button><button class="btn ghost sm" id="c-del" style="color:var(--bad)">${t('cat_del')}</button></div></div>
       <div class="panel">${list.map(qRow).join('')||`<p class="muted">${t('cat_empty')}</p>`}</div>`}
     else if(st.q){const list=KB(st.tab).filter(q=>(q.q+' '+q.cat+' '+(Array.isArray(q.a)?q.a.join(' '):q.a)).toLowerCase().includes(st.q.toLowerCase())).slice().reverse(),shown=list.slice(0,150);
       body=`<div class="panel"><h3 style="margin-bottom:6px">${t('cat_search')} · ${list.length}</h3>${shown.map(qRow).join('')||'<p class="muted">—</p>'}</div>`}
     else{const cats=[...new Set([...(st.tab==='pics'?picCats():bankCats(st.tab)),...(st.tab==='pics'?[]:CATS_ALL)])].sort((a,b)=>a.localeCompare(b,'ar'));
       body=`<p class="small muted">${t('cat_hint3')}</p>${st.tab==='pics'?`<div class="panel row between" style="gap:10px"><span class="small"><b>${t('emo_sw')}</b><br><span class="muted">${t('emo_swD')}</span></span><button class="chip ${SITE.emoPics?'on':''}" id="emo-sw">${SITE.emoPics?t('cat_on'):t('cat_off')}</button></div>`:''}<div class="panel" style="padding:4px 10px">${cats.map(c=>`<div class="cat-row"><button class="grow" style="display:flex;flex-direction:row;align-items:center;gap:10px;text-align:start" data-open="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="cat-thumb">`:'<span class="cat-thumb ph">🖼</span>'}<span style="display:flex;flex-direction:column;min-width:0"><b dir="auto">${esc(catLabel(c))}${catLabel(c)!==c?` <span class="small muted">(${esc(c)})</span>`:''}</b><span class="small muted">${nQ(c,st.tab)} ${t('adm_'+st.tab)}${catOff(c)?` · <b style="color:var(--bad)">⏸ ${t('cat_off')}</b>`:''}</span></span></button>${tierTag(c)}<button class="icon-btn sm" data-cset="${esc(c)}" aria-label="${t('cat_settings')}">⚙</button></div>`).join('')}</div>`}
     app.innerHTML=admHead('admq')+`<div class="stack">${tabs}
-      ${st.cat?'':`<div class="row wrap"><button class="btn primary sm" id="adm-addq">${ic('plus')} ${t('cat_addQ')}</button><button class="btn sm" id="c-new">${ic('plus')} ${t('cat_new')}</button><label class="btn sm" style="cursor:pointer">${t('adm_import')}<input type="file" id="adm-file" accept=".xlsx,.xls,.csv" hidden></label><button class="btn ghost sm" id="adm-exp">${t('adm_export')}</button><button class="btn ghost sm" id="adm-tpl">${t('adm_tpl')}</button></div>
+      ${st.cat?'':`<div class="row wrap"><button class="btn primary sm" id="adm-addq">${ic('plus')} ${st.tab==='pics'?t('pk_addPic'):t('cat_addQ')}</button>${st.tab==='pics'?`<button class="btn sm" id="adm-bulk">🖼🖼 ${t('pk_addMany')}</button>`:''}<button class="btn sm" id="c-new">${ic('plus')} ${t('cat_new')}</button><label class="btn sm" style="cursor:pointer">${t('adm_import')}<input type="file" id="adm-file" accept=".xlsx,.xls,.csv" hidden></label><button class="btn ghost sm" id="adm-exp">${t('adm_export')}</button><button class="btn ghost sm" id="adm-tpl">${t('adm_tpl')}</button></div>
       <input type="text" id="adm-q" placeholder="${t('adm_search')}" value="${esc(st.q)}">`}
       <p class="small muted">${admLive()?t('adm_where_r'):t('adm_where_l')}</p>${body}</div>`;
     bind();
@@ -5840,6 +5908,7 @@ SCREENS.admq=async function(p){const bind=await admEnter();if(current!=='admq')r
     const cb=$('#c-back');if(cb)cb.onclick=()=>{st.cat=null;render()};
     const ad=$('#adm-add');if(ad)ad.onclick=()=>FORM(st.tab,null,render,{cat:st.cat});
     const aq=$('#adm-addq');if(aq)aq.onclick=()=>FORM(st.tab,null,render,{});
+    const bk=$('#adm-bulk');if(bk)bk.onclick=()=>admPicBulk(st.cat||'',render);
     $$('[data-del]').forEach(b=>b.onclick=async()=>{const q=bankRaw(b.dataset.del);if(!q)return;if(await confirmBox(t('adm_delQ'),t('remove'))&&await admDelete(q)){toast(t('adm_deleted'));render()}});
     const cd=$('#c-del');if(cd)cd.onclick=async()=>{if(ownQs(st.cat).length){toast(t('ac_catNotEmpty'));return}if(await confirmBox(t('cat_delQ'),t('cat_del'))&&await delCat(st.cat)){st.cat=null;render()}};
     const af=$('#adm-file');if(af)af.onchange=async e=>{const f=e.target.files[0];if(!f)return;toast(t('adm_loading'));
