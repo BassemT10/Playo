@@ -678,6 +678,7 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 .hx-wrap{--w:min(66px,calc((100vw - 104px)/5.5));position:relative;margin:6px auto;padding:10px 14px;border-radius:18px;background:var(--surface);direction:ltr;width:max-content;max-width:100%;
   border-top:6px solid var(--hf1);border-bottom:6px solid var(--hf1);border-left:6px solid var(--hf2);border-right:6px solid var(--hf2)}
 .hx-wrap.n4{--w:min(74px,calc((100vw - 100px)/4.5))}
+.hx-wrap[style*="--n"]:not(.n4):not(.n5){--w:min(60px,calc((min(100vw,1180px) - 90px)/(var(--n) + .6)))}
 .hx-board{display:flex;flex-direction:column;align-items:flex-start}
 .hx-row{display:flex;gap:3px;margin-top:calc(var(--w)*-.27)}.hx-row:first-child{margin-top:0}.hx-row.odd{margin-left:calc(var(--w)/2 + 1.5px)}
 .hx{flex:none;padding:0;line-height:1;width:var(--w);height:calc(var(--w)*1.12);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);border:0;background:var(--bg2);color:var(--text);font:800 calc(var(--w)*.42) var(--f-display);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s}
@@ -711,7 +712,7 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 
 .tvm .qzv{max-width:1200px;margin:0 auto;font-size:1.25em}.tvm .game .gboard,.tvm .game .gfoot{max-width:1100px;margin-inline:auto}
 .tvm .pic-frame{width:min(44vh,520px)}.tvm .pic-emo{font-size:min(30vh,320px)}
-.tvm .hx-wrap{--w:min(9.5vh,96px)}.tvm .hx-wrap.n4{--w:min(11vh,110px)}
+.tvm .hx-wrap{--w:min(9.5vh,96px)}.tvm .hx-wrap[style*="--n"]:not(.n4):not(.n5){--w:min(calc(62vh/(var(--n)*.86)),96px)}.tvm .hx-wrap.n4{--w:min(11vh,110px)}
 .hf-tv{display:flex;flex-direction:column;align-items:center;gap:12px}.hf-tvrow{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}.hf-teams.tv{font-size:22px;width:100%}
 .tvm .wr-svg{width:min(78vh,760px)}.wr-legend.tv{font-size:20px}
 .rx-times.tv{max-width:700px;margin:10px auto;font-size:20px}
@@ -1148,7 +1149,7 @@ rx_stage:['المرحلة {0} من {1}','Stage {0} of {1}'],rx_faster:['أسرع
 rxg_goal:['اضغط عندما تصبح خضراء','Tap when it turns green'],rxg_wait:['انتظر…','Wait…'],rxg_now:['اضغط!','TAP!'],rxt_goal:['اضغط عند ظهور {0}','Tap when {0} appears'],rxc_goal:['اضغط عندما يطابق اللون الكلمة','Tap when the colour matches the word'],rxp_goal:['اضغط عندما تتطابق الصورتان','Tap when both pictures match'],
 sec_huroof:['حروف','Letters'],sec_huroofD:['خلية بخلية، أوصل طرفي اللوحة','Cell by cell, link the two sides'],g_huroof:['حروف','Letters'],g_huroofD:['جواب يبدأ بالحرف يكسب الخلية','An answer starting with the letter wins the cell'],
 r_huroof:[['لوحة من خلايا سداسية، في كل خلية حرف.','الفريق البرتقالي يحاول الوصل بين الأعلى والأسفل، والأخضر بين اليمين واليسار.','يختار الفريق صاحب الدور خلية، فيظهر سؤال جوابه يبدأ بذلك الحرف.','أول من يكتب الجواب الصحيح يأخذ الخلية لفريقه ويختار الخلية التالية.','وحدك تلعب ضد الكمبيوتر، وفي الغرفة يُقسم اللاعبون فريقين تلقائياً.'],['A board of hexagon cells, each holding a letter.','Orange tries to link top and bottom; green links left and right.','The side whose turn it is picks a cell, and a question appears whose answer starts with that letter.','The first player to type the right answer takes the cell for their side and picks the next one.','Alone you play the computer; in a room players are split into two sides automatically.']],
-hf_5:['لوحة 5×5','5×5 board'],hf_4:['لوحة 4×4 (أسرع)','4×4 board (quicker)'],hf_side1:['البرتقالي','Orange'],hf_side2:['الأخضر','Green'],hf_dir1:['↕ أعلى-أسفل','↕ top-bottom'],hf_dir2:['↔ يمين-يسار','↔ left-right'],
+hf_5:['لوحة 5×5','5×5 board'],hf_n:['لوحة {0}×{0}','{0}×{0} board'],hf_4:['لوحة 4×4 (أسرع)','4×4 board (quicker)'],hf_side1:['البرتقالي','Orange'],hf_side2:['الأخضر','Green'],hf_dir1:['↕ أعلى-أسفل','↕ top-bottom'],hf_dir2:['↔ يمين-يسار','↔ left-right'],
 hf_cpu:['الكمبيوتر','Computer'],hf_turn:['دور: {0}','Turn: {0}'],hf_pickNow:['اختر خلية','Pick a cell'],hf_waitPick:['{0} يختار خلية…','{0} is picking a cell…'],hf_cell:['حرف «{0}»','Letter “{0}”'],
 hf_type:['جواب يبدأ بحرف {0}…','An answer starting with {0}…'],hf_took:['{0} أخذ خلية «{1}»','{0} took “{1}”'],hf_youTook:['أخذتَ خلية «{0}»! +1','You took “{0}”! +1'],hf_won:['🏆 فاز {0}!','🏆 {0} wins!'],hf_winTag:['فاز · {0}','won · {0}'],hf_youAre:['أنت مع {0}','You are {0}'],
 qt_title:['نوع الأسئلة','Question types'],qt_mc:['اختيار من متعدد','Multiple choice'],qt_tf:['صح أو خطأ','True or false'],qt_order:['رتّب','Put in order'],qt_type:['اكتب الجواب','Write the answer'],qt_typeHint:['اكتب جوابك…','Type your answer…'],qt_orderHint:['اضغط العناصر بالترتيب الصحيح','Tap the items in the right order'],qt_undo:['تراجع','Undo'],qt_orderAdm:['العناصر بالترتيب الصحيح (3 على الأقل)','Items in the right order (at least 3)'],qt_needOrder:['اكتب السؤال و3 عناصر على الأقل بالترتيب','Write the question and at least 3 items in order'],qt_tvOrder:['رتّبها على هاتفك','Put them in order on your phone'],qt_tvType:['اكتب الجواب على هاتفك','Write the answer on your phone'],
@@ -1373,7 +1374,7 @@ GAMES.push(
 {id:'quiz',sec:'quiz',ready:true,def:0,modes:['solo','friends','tv','online'],diffs:[{k:'r30',lbl:['qzRound',30],n:30,mult:1.3},{k:'r40',lbl:['qzRound',40],n:40,mult:1.5}],run:()=>gQuiz()},
 {id:'sudoku',sec:'sudoku',ready:true,def:0,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'d_easy',holes:36,target:300,mult:1},{k:'normal',lbl:'d_normal',holes:46,target:480,mult:1.4},{k:'hard',lbl:'d_hard',holes:54,target:720,mult:1.8}],run:()=>gSudoku()},
 {id:'hhj',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'n15',lbl:'hj_d15',n:15,T:120,mult:1},{k:'n20',lbl:'hj_d20',n:20,T:120,mult:1.2},{k:'all',lbl:'hj_dall',n:99,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
-{id:'huroof',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2}],run:()=>gHuroof()},
+{id:'huroof',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2},...[7,8,9,10,12].map(n=>({k:'b'+n,lbl:['hf_n',n],n,mult:1.5+(n-5)*.12}))],run:()=>gHuroof()},
 {id:'wall',sec:'wall',ready:true,def:0,modes:TV_MODES,diffs:[{k:'face10',lbl:'wr_face10',mode:'face',walls:10,mult:1.3},{k:'face15',lbl:'wr_face15',mode:'face',walls:15,mult:1.4},{k:'race10',lbl:'wr_race',mode:'race',walls:10,mult:1.3},{k:'four',lbl:'wr_four',mode:'four',walls:6,mult:1.6}],run:()=>gWall()},
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
   {id:'pic',sec:'speed',ready:true,def:0,modes:TV_MODES,diffs:[{k:'full',lbl:'pc_full',n:15,mult:1.2,reveal:false},{k:'reveal',lbl:'pc_reveal',n:15,mult:1.4,reveal:true}],run:()=>gPic()},
@@ -3454,10 +3455,17 @@ async function gReactLive(){
 const HF={T:20,PICK:15,GRACE:600,LETTERS:'ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('')};
 /* the letter of an answer ignores the article: «القلب» belongs to ق */
 const hfLetter=a=>{let n=normA(a);if(n.length>3&&n.startsWith('ال'))n=n.slice(2);return HF.LETTERS.includes(n[0])?n[0]:null};
-const hfUsable=(q,share)=>q.a&&q.a[0]&&q.qt!=='order'&&!q.emo&&!q.img&&hfLetter(q.a[0])&&(!share||q.src!=='l');
+/* the letters board shows no category, so a question that only makes sense inside its category
+   («ماذا يعمل مجدي في المسلسل؟» — which series?) is left out, and so are long answers that are hard to type */
+const HF_VAGUE=/(ال(مسلسل|فيلم|فلم|برنامج|انمي|أنمي|كرتون|رسوم|حلقة|موسم|مسرحية|رواية|قصة|لعبة|شخصية|فرقة|اغنية|أغنية|كليب|سلسلة|جزء|عمل|مسابقة)(?=[\s؟?،,.]|$))|(هذا|هذه|هذي)\s|\b(the (show|series|movie|film|anime|episode|season|game|character))\b/i;
+/* categories about one series, film, anime or game: their questions need that title to make sense */
+const HF_SKIP=new Set(['Marvel & DC','Harry Potter','Friends','أنمي','Game Of Thrones','سبيستون','مسلسل الحفرة','Stranger Things','Prison Break','المحقق كونان','Star Wars','Disney','One piece','Peaky Blinder','Attack On Titan','Breaking Bad','THE BLACKLIST','Hunter X Hunter','شاهد','Death Note','La Casa De Papel','الهيبة','Netflix','قيامة أرطغل','ضيعة ضايعة','باب الحارة','PUBG','شخصيات الألعاب الإلكترونية','فن أجنبي','فن تركي','فن عربي','فن مصري','فن سوري','فن لبناني','فيروزيات','بنات']);
+const hfUsable=(q,share)=>!HF_SKIP.has(q.cat)&&q.a&&q.a[0]&&q.qt!=='order'&&!q.emo&&!q.img&&hfLetter(q.a[0])&&(!share||q.src!=='l')&&!HF_VAGUE.test(q.q)&&q.a[0].split(/\s+/).length<=3&&q.a[0].length<=22;
 function hfPool(share){const by={};BANK.quiz.forEach(q=>{if(!hfUsable(q,share))return;const l=hfLetter(q.a[0]);(by[l]=by[l]||[]).push(q)});return by}
-function hfBoardLetters(n,R,share){const by=hfPool(share),have=HF.LETTERS.filter(l=>by[l]&&by[l].length),out=[];
-  const bag=()=>have.slice().sort(()=>R()-.5);let b=bag();while(out.length<n*n){if(!b.length)b=bag();out.push(b.pop())}return out}
+/* every letter once, then again (big boards), never more times than the letter has questions */
+function hfBoardLetters(n,R,share){const by=hfPool(share),left={},out=[];HF.LETTERS.forEach(l=>left[l]=(by[l]||[]).length);
+  while(out.length<n*n){const b=HF.LETTERS.filter(l=>left[l]>0).sort(()=>R()-.5);if(!b.length)break;for(const l of b){if(out.length>=n*n)break;out.push(l);left[l]--}}
+  while(out.length<n*n)out.push(out[Math.floor(R()*out.length)]||'ا');return out.sort(()=>R()-.5)}
 const hfNb=(n,i)=>{const r=Math.floor(i/n),c=i%n,o=r%2?[[0,-1],[0,1],[-1,0],[-1,1],[1,0],[1,1]]:[[0,-1],[0,1],[-1,-1],[-1,0],[1,-1],[1,0]];
   return o.map(([dr,dc])=>[r+dr,c+dc]).filter(([a,b])=>a>=0&&b>=0&&a<n&&b<n).map(([a,b])=>a*n+b)};
 /* side 1 = orange (top→bottom), side 2 = green (left→right) */
@@ -3466,7 +3474,7 @@ function hfWins(own,n,side){const start=[...Array(n).keys()].map(k=>side===1?k:k
 const HF_COL={1:'var(--hf1)',2:'var(--hf2)'};
 function hfBoardHtml(L,own,n,pickable){const rows=[];for(let r=0;r<n;r++){rows.push(`<div class="hx-row${r%2?' odd':''}">${[...Array(n).keys()].map(c=>{const i=r*n+c,o=own[i];
     return`<button class="hx${o?' o'+o:''}" data-hx="${i}" ${pickable&&!o?'':'disabled'} aria-label="${L[i]}">${L[i]}</button>`}).join('')}</div>`)}
-  return`<div class="hx-wrap n${n}"><div class="hx-board">${rows.join('')}</div></div>`}
+  return`<div class="hx-wrap n${n}" style="--n:${n}"><div class="hx-board">${rows.join('')}</div></div>`}
 const hfSideName=(s,names)=>names&&names[s]?names[s]:t('hf_side'+s);
 /* asks one letter question on this phone; resolves {ms} on a right answer, {ms:null} on time-out / round closed */
 function hfAsk(box,q,letter,id,isStopped){return new Promise(res=>{const t0=performance.now();let done=false,raf=0;
