@@ -2044,9 +2044,9 @@ function voicePlace(x,y){const d=VC.el;if(!d)return;const w=d.offsetWidth||150,h
 function voiceDraw(s){const d=VC.el;if(!d||!s)return;
   const conn=s.peers.filter(p=>p.state==='connected').length;
   const m=d.querySelector('[data-v=mic]'),k=d.querySelector('[data-v=spk]'),p=d.querySelector('[data-v=ppl]');
-  m.className=(s.micOn?'on':'')+(s.meSpeaking?' talk':'');m.innerHTML=ic(s.micOn?'mic':'micoff');m.setAttribute('aria-label',s.micOn?t('vc_micOff'):t('vc_micOn'));
-  k.className=s.spkOn?'':'off';k.innerHTML=ic(s.spkOn?'vol':'voloff');k.setAttribute('aria-label',s.spkOn?t('vc_spkOff'):t('vc_spkOn'));
-  p.className='vb-ppl'+(s.peers.some(x=>x.speaking)?' talk':'');p.innerHTML=`${ic('users')}<span class="tnum">${conn}/${s.peers.length}</span>`;p.setAttribute('aria-label',t('vc_people'));
+  m.className=(s.micOn?'on':'')+(s.meSpeaking?' talk':'');setHTML(m,ic(s.micOn?'mic':'micoff'));m.setAttribute('aria-label',s.micOn?t('vc_micOff'):t('vc_micOn'));
+  k.className=s.spkOn?'':'off';setHTML(k,ic(s.spkOn?'vol':'voloff'));k.setAttribute('aria-label',s.spkOn?t('vc_spkOff'):t('vc_spkOn'));
+  p.className='vb-ppl'+(s.peers.some(x=>x.speaking)?' talk':'');setHTML(p,`${ic('users')}<span class="tnum">${conn}/${s.peers.length}</span>`);p.setAttribute('aria-label',t('vc_people'));
   if(VC.drawList)VC.drawList(s)}
 function voicePeople(){const RV=window.RijoVoice;
   modal(`<h3 style="margin-bottom:6px">${ic('mic')} ${t('vc_title')}</h3><p class="small muted" style="margin-bottom:12px">${t('vc_about')}</p><div class="stack" id="vlist" style="gap:8px"></div><button class="btn block" style="margin-top:14px" data-ok>${t('vc_close')}</button>`,(m,close)=>{
@@ -2472,7 +2472,7 @@ SCREENS.lobby=function(p){
   <p class="note">${ZKC.linkBase?t('liveNoteApp'):t('liveNote')}</p></div>`;
   /* the room screen is redrawn on every network update (several a second); only touch the page when something visible changed,
      otherwise the player list flickers */
-  if(NET._lobbyH===H&&app.querySelector('.room-code'))return;NET._lobbyH=H;app.innerHTML=H;
+  if(NET._lobbyH===H&&app.querySelector('.room-code'))return;const same=!!app.querySelector('.room-code');NET._lobbyH=H;if(same)morphHTML(app,H);else app.innerHTML=H;
   $('#cp-link').onclick=()=>copyText(link);$('#cp-code').onclick=()=>copyText(code);
   const ns=$('#nshare');if(ns)ns.onclick=()=>nativeShare(`${t('app')} · ${t('g_'+g.id)} — ${t('roomCode')}: ${code}`,link);
   $('#leave').onclick=()=>{NET.leave();go('home')};
@@ -2610,8 +2610,19 @@ function gameShell(){
   $('#gquit').onclick=async()=>{if(await confirmBox(t('quitQ'),t('quit'))){M.alive=false;clearInterval(M.tid);if(M.net)NET.leave();go('home')}};
   const id=M.id;clearInterval(M.tid);M.tid=setInterval(()=>{if(!alive(id)){clearInterval(M.tid);return}const s=Math.floor((Date.now()-M.t0)/1000),el=$('#gtimer');if(el)el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
 }
-function renderPlayers(){const pb=$('#pbar');if(!pb)return;pb.innerHTML=M.players.map((p,i)=>`<div class="pchip ${(!M.solo&&i===M.cur&&M.showTurn!==false)?'on':''}" style="--pcol:${p.col};${p.out?'opacity:.4':''}"><span class="pav">${esc(p.avatar)}</span><span class="pnm">${esc(p.name)}${p.isBot?'<i class="bot">BOT</i>':''}${M.net&&p.isMe?`<i class="bot">${t('youTag')}</i>`:''}</span><b class="psc tnum">${p.scoreText!=null?p.scoreText:p.score}</b></div>`).join('')}
-const status=h=>{const s=$('#gstatus');if(s)s.innerHTML=h};
+/* write HTML only when it changed: rewriting the same names restarts their animations and makes them blink */
+const setHTML=(el,h)=>{if(el&&el._h!==h){el._h=h;el.innerHTML=h}};
+/* update a screen in place: only the parts whose HTML changed are replaced, so names and pictures that stayed the same don't flash */
+function morphNode(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
+  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}if(a.nodeType!==1)return;
+  if(a.outerHTML===b.outerHTML)return;
+  if(a.tagName==='INPUT'||a.tagName==='TEXTAREA'||a.tagName==='SELECT'||a.childNodes.length!==b.childNodes.length){a.replaceWith(b);return}
+  [...a.attributes].forEach(x=>{if(!b.hasAttribute(x.name))a.removeAttribute(x.name)});[...b.attributes].forEach(x=>{if(a.getAttribute(x.name)!==x.value)a.setAttribute(x.name,x.value)});
+  const bc=[...b.childNodes];[...a.childNodes].forEach((c,i)=>morphNode(c,bc[i]))}
+function morphHTML(el,h){const tpl=document.createElement('template');tpl.innerHTML=h;const nb=[...tpl.content.childNodes];
+  if(nb.length!==el.childNodes.length){el.innerHTML=h;return}[...el.childNodes].forEach((c,i)=>morphNode(c,nb[i]))}
+function renderPlayers(){const pb=$('#pbar');if(!pb)return;setHTML(pb,M.players.map((p,i)=>`<div class="pchip ${(!M.solo&&i===M.cur&&M.showTurn!==false)?'on':''}" style="--pcol:${p.col};${p.out?'opacity:.4':''}"><span class="pav">${esc(p.avatar)}</span><span class="pnm">${esc(p.name)}${p.isBot?'<i class="bot">BOT</i>':''}${M.net&&p.isMe?`<i class="bot">${t('youTag')}</i>`:''}</span><b class="psc tnum">${p.scoreText!=null?p.scoreText:p.score}</b></div>`).join(''))}
+const status=h=>setHTML($('#gstatus'),h);
 const curP=()=>M.players[M.cur];
 const canAct=()=>{const p=curP();return !p.isBot&&!p.remote};
 const netAct=i=>{if(M.net)NET.act(i)};
@@ -4441,11 +4452,15 @@ function tvLobby(cfg){
   document.body.classList.add('tvm');
   const code=NET.code,link=roomLink(code),cap=cfg.cap||QZ.CAP_FREE,list=NET.players().filter(x=>x.pid!==NET.pid).slice(0,cap);
   const cats=(cfg.opts&&cfg.opts.cats)||[];
-  app.innerHTML=`<section class="tvs tv-lobby"><header class="tv-top"><button class="icon-btn" id="tvx" aria-label="${t('leaveRoom')}">${ic('x')}</button><b>${t('g_'+(cfg.game||'quiz'))} · ${t('m_tv')}</b><button class="icon-btn" id="tvfs" aria-label="${t('tvFull')}">${FS_IC}</button></header>
+  /* the TV lobby is drawn once; when players join or leave only their list changes (no blinking, the QR code stays) */
+  const chips=list.map(p=>`<span class="tvl-chip"><i>${esc(p.av||'🙂')}</i>${esc(p.nm||'?')}</span>`).join('')||`<p class="muted">${t('tvWaitP')}</p>`;
+  const sig=JSON.stringify([code,cfg.game,cap,cats]),old=app.querySelector('.tv-lobby');
+  if(old&&old.dataset.sig===sig){setHTML($('.tvl-chips',old),chips);const c=$('.tv-count',old);if(c)c.textContent=list.length+'/'+cap;const b=$('#tvgo',old);if(b)b.disabled=!list.length;return}
+  app.innerHTML=`<section class="tvs tv-lobby" data-sig="${esc(sig)}"><header class="tv-top"><button class="icon-btn" id="tvx" aria-label="${t('leaveRoom')}">${ic('x')}</button><b>${t('g_'+(cfg.game||'quiz'))} · ${t('m_tv')}</b><button class="icon-btn" id="tvfs" aria-label="${t('tvFull')}">${FS_IC}</button></header>
   <div class="tvl-grid"><div class="tvl-join panel"><h2>${t('tvJoin')}</h2><div class="tv-qr" id="tvqr"></div><div class="room-code tnum">${code}</div><code class="small" dir="ltr">${esc(link)}</code><p class="small muted">${t('tvJoinHow')}</p>
     <div class="row"><button class="btn sm" style="flex:1" id="cp-link">${ic('copy')} ${t('copyLink')}</button>${NATIVE?`<button class="btn sm" style="flex:1" id="nshare">${ic('share')} ${t('shareRoom')}</button>`:`<a class="btn sm" style="flex:1;text-decoration:none;background:#1F8F5C" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t('app')+' — '+t('roomCode')+': '+code+'\n'+link)}">${ic('share')} ${t('shareWA')}</a>`}</div></div>
    <div class="tvl-players panel"><div class="row between"><h2>${t('players')}</h2><b class="tnum tv-count">${list.length}/${cap}</b></div>
-    <div class="tvl-chips">${list.map(p=>`<span class="tvl-chip"><i>${esc(p.av||'🙂')}</i>${esc(p.nm||'?')}</span>`).join('')||`<p class="muted">${t('tvWaitP')}</p>`}</div>
+    <div class="tvl-chips">${chips}</div>
     <p class="small muted">${t('category')}: ${cats.length?cats.map(esc).join('، '):t('allCats')}</p>
     ${tierOf()==='premium'?'':`<p class="note">${t('qzCapNote',arN(cap,'لاعبين','لاعباً','players'))} · ${t(cfg.game==='clock'?'capUpPk':'capUp')}</p>`}
     <button class="btn primary block" id="tvgo" ${list.length?'':'disabled'}>${ic('play')} ${t('startMatch')}</button></div></div></section>`;
