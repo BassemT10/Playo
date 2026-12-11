@@ -365,6 +365,8 @@ table.lb tr:last-child td{border-bottom:0}
 .hj-u{background:rgba(157,140,255,.2)!important;cursor:pointer;outline:2px dashed rgba(157,140,255,.6)}.hj-u.rej{background:rgba(229,57,59,.25)!important;outline-color:var(--bad)}
 .hj-lb{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.hj-lb span{background:var(--surface);padding:4px 10px;border-radius:10px;font-size:13px}.hj-lb span.me{outline:2px solid var(--accent)}
 .hj.tv{max-width:1100px}
+.dc-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.dc-cat{background:var(--surface);border:2px solid transparent;border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;cursor:pointer;color:var(--text)}.dc-cat:hover{border-color:var(--accent)}.dc-cat img{width:100%;height:64px;object-fit:cover;border-radius:10px}
+.dc-wait{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 0}.dc-av{font-size:44px;animation:dcp 1.4s ease-in-out infinite}@keyframes dcp{50%{transform:scale(1.12)}}
 .hj-judge{text-align:center;margin:0;font-size:12px;font-weight:800;color:var(--accent)}
 .hj-vote{display:flex;gap:4px}.hj-vote button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.15));background:transparent;color:var(--text);font-weight:800;cursor:pointer}
 .hj-vote button[data-yes].on{background:var(--good);border-color:var(--good);color:#fff}.hj-vote button[data-no].on{background:var(--bad);border-color:var(--bad);color:#fff}
@@ -1046,7 +1048,7 @@ qOf:['سؤال {0} من {1}','Question {0} of {1}'],qRight:['صحيح! +{0} {1}'
 sdkMist:['أخطاء {0}','Mistakes {0}'],erase:['مسح','Erase'],sdkGen:['نجهّز اللوحة…','Preparing the board…'],sdkLeft:['متبقٍ {0} خانة','{0} cells left'],
 dcWrite:['اكتب إجابة مخادعة تقنع بها الآخرين','Write a fake answer to fool the others'],dcWritePh:['إجابتك المخادعة','Your fake answer'],dcSend:['إرسال','Submit'],dcTooTrue:['إجابة صحيحة! يرجى كتابة إجابة ثانية (خاطئة ومقنعة)','That is the correct answer! Please write a different (wrong) one'],
 dcPick:['أيّ إجابة هي الحقيقية؟','Which answer is the truth?'],dcYours:['إجابتك','Yours'],dcWaiting:['بانتظار: {0}','Waiting for: {0}'],dcTruth:['الحقيقة','The truth'],dcBy:['خداع {0}','{0}\'s lie'],
-dcFooled:['خدعت {0}! +{1}','You fooled {0}! +{1}'],dcGotTruth:['اكتشفت الحقيقة! +{0}','You found the truth! +{0}'],dcGotFooled:['خدعك {0}','{0} fooled you'],dcRound:['جولة {0} من {1}','Round {0} of {1}'],dcHostLeft:['انقطع المضيف، انتهت المباراة','The host disconnected; the match ended'],dcSoloPick:['اختر الإجابة الحقيقية','Pick the real answer'],dcBank:['خداع جاهز','Ready-made lie'],dcNoPick:['لم تختر','No pick'],
+dcFooled:['خدعت {0}! +{1}','You fooled {0}! +{1}'],dcGotTruth:['اكتشفت الحقيقة! +{0}','You found the truth! +{0}'],dcGotFooled:['خدعك {0}','{0} fooled you'],dcRound:['سؤال {0} من {1}','Question {0} of {1}'],dc_t1:['دورة واحدة','1 turn each'],dc_t2:['دورتان','2 turns each'],dc_t3:['3 دورات','3 turns each'],dc_catPick:['اختر فئة السؤال','Pick the question’s category'],dc_catWait:['{0} يختار فئة السؤال…','{0} is picking the category…'],dc_catOf:['الفئة: {0} (اختيار {1})','Category: {0} (picked by {1})'],dc_total:['المجموع','Totals'],dc_noQ:['انتهت أسئلة الفئات المختارة','No questions left in the chosen categories'],dc_soloN:['{0} أسئلة','{0} questions'],dcHostLeft:['انقطع المضيف، انتهت المباراة','The host disconnected; the match ended'],dcSoloPick:['اختر الإجابة الحقيقية','Pick the real answer'],dcBank:['خداع جاهز','Ready-made lie'],dcNoPick:['لم تختر','No pick'],
 missingQ:['أسئلة هذه المباراة غير موجودة على جهازك. حدّث التطبيق.','This match\'s questions are missing on your device. Update the app.'],noQ:['لا توجد أسئلة كافية في هذه الفئة','Not enough questions in this category'],
 admin:['لوحة الإدارة','Admin dashboard'],adm_quiz:['أسئلة','Quiz'],adm_deceit:['خداع','Deception'],adm_add:['إضافة','Add'],adm_import:['استيراد Excel','Import Excel'],adm_export:['تصدير Excel','Export Excel'],adm_search:['بحث في الأسئلة','Search questions'],
 adm_src_b:['مثال مدمج','Built-in sample'],adm_src_r:['الخادم','Server'],adm_src_l:['هذا الجهاز','This device'],adm_q:['السؤال','Question'],adm_correct:['الإجابة الصحيحة','Correct answer'],adm_wrong:['خيار خاطئ {0}','Wrong option {0}'],adm_time:['الوقت (ثانية)','Time (seconds)'],
@@ -1384,7 +1386,7 @@ GAMES.push(
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
   {id:'pic',sec:'speed',ready:true,def:0,modes:TV_MODES,diffs:[{k:'full',lbl:'pc_full',n:15,mult:1.2,reveal:false},{k:'reveal',lbl:'pc_reveal',n:15,mult:1.4,reveal:true}],run:()=>gPic()},
 ...['rx_green','rx_target','rx_color','rx_pair'].map(id=>({id,sec:'speed',ready:true,def:0,modes:TV_MODES,diffs:[{k:'easy',lbl:'d_easy',mult:1},{k:'normal',lbl:'d_normal',mult:1.3},{k:'hard',lbl:'d_hard',mult:1.6}],run:()=>gReact()})),
-{id:'deceit',sec:'deceit',ready:true,def:1,modes:TV_MODES,diffs:[{k:'r5',lbl:['nRounds',5],n:5,mult:1},{k:'r10',lbl:['nRounds',10],n:10,mult:1.3},{k:'r20',lbl:['nRoundsM',20],n:20,mult:1.6},{k:'r40',lbl:['nRoundsM',40],n:40,mult:2}],run:()=>gDeceit()});
+{id:'deceit',sec:'deceit',ready:true,def:0,modes:TV_MODES,diffs:[{k:'t1',lbl:'dc_t1',n:1,mult:1},{k:'t2',lbl:'dc_t2',n:2,mult:1.3},{k:'t3',lbl:'dc_t3',n:3,mult:1.6}],run:()=>gDeceit()});
 GAMES.push(
 {id:'map',sec:'maps',ready:true,def:0,modes:TV_MODES,diffs:[{k:'land',lbl:'mp_land',n:10,mult:1.3},{k:'ctry',lbl:'mp_ctry',n:10,mult:1.3},{k:'cap',lbl:'mp_cap',n:10,mult:1.3},{k:'mix',lbl:'mp_mix',n:10,mult:1.4}],run:()=>gMap()},
 {id:'survive',sec:'quiz',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'s10',lbl:'sv_10',n:10,mult:1.2},{k:'s20',lbl:'sv_20',n:20,mult:1.4},{k:'s30',lbl:'sv_30',n:30,mult:1.6}],run:()=>gSurvive()},
@@ -1864,7 +1866,8 @@ function hostOpts(cfg,extra){const o={...(cfg.opts||{}),extraTurn:extra};delete 
   if(cfg.game==='pic'){o.qids=picPick(GAME('pic').diffs[cfg.diffIdx].n,o.cats,true).map(q=>q.id);return o}
   if(cfg.game==='hhj'){o.lang=L()?'en':'ar';return o}
   if(cfg.game==='clock'){o.qids=picPick(PCK.DECK,o.cats,true).map(q=>q.id);return o}
-  if(cfg.game==='quiz'||cfg.game==='deceit'||cfg.game==='survive'){const n=GAME(cfg.game).diffs[cfg.diffIdx].n;const qs=pickQuestions(cfg.game==='survive'?'quiz':cfg.game,n,o.cats||o.cat,true,cfg.game==='survive'?['mc','tf']:o.qts);o.qids=qs.map(q=>q.id);if(cfg.game==='quiz')o.x2=qzDoubles(qs,Math.floor(Math.random()*2**31))}return o}
+  if(cfg.game==='deceit'){o.cats=(o.cats||[]).filter(c=>!catLocked(c));return o}
+  if(cfg.game==='quiz'||cfg.game==='survive'){const n=GAME(cfg.game).diffs[cfg.diffIdx].n;const qs=pickQuestions(cfg.game==='survive'?'quiz':cfg.game,n,o.cats||o.cat,true,cfg.game==='survive'?['mc','tf']:o.qts);o.qids=qs.map(q=>q.id);if(cfg.game==='quiz')o.x2=qzDoubles(qs,Math.floor(Math.random()*2**31))}return o}
 const normA=s=>String(s||'').trim().toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').replace(/[.,!؟?،]/g,'').replace(/\s+/g,' ');
 const isTruth=(q,txt)=>{const n=normA(txt);return !!n&&[q.a,...(q.alt||[])].some(x=>normA(x)===n)};
 
@@ -2095,12 +2098,12 @@ const PASSES=['room20','allcats','editor'];
 const hasPass=k=>(PASS[k]||0)>Date.now();
 const setPass=p=>{PASS=p||{};store.set('pass',PASS)};
 /* what each plan allows */
-const LIMITS={free:{quizCap:10,quizN:30,dcCap:10,dcN:10,sets:5},plus:{quizCap:20,quizN:30,dcCap:20,dcN:20,sets:20},premium:{quizCap:40,quizN:40,dcCap:40,dcN:40,sets:Infinity}};
+const LIMITS={free:{quizCap:10,quizN:30,dcCap:8,dcN:10,sets:5},plus:{quizCap:20,quizN:30,dcCap:20,dcN:20,sets:20},premium:{quizCap:40,quizN:40,dcCap:40,dcN:40,sets:Infinity}};
 const MAX_CATS=10,SET_QS=30;
 function LIM(){const l={...LIMITS[tierOf()]};if(hasPass('room20')){l.quizCap=Math.max(l.quizCap,20);l.dcCap=Math.max(l.dcCap,20)}if(hasPass('editor'))l.sets=Math.max(l.sets,20);return l}
 const canSets=()=>LIM().sets>0;
 const FREE={memory:['stones','numbers','pairs']};
-const DIFF_TIER={quiz:{r40:'premium'},deceit:{r20:'plus',r40:'premium'},wall:{four:'plus'}};   // round lengths that need a plan
+const DIFF_TIER={quiz:{r40:'premium'},deceit:{t3:'plus'},wall:{four:'plus'}};   // round lengths that need a plan
 /* extras the admin gives one player (server: profiles.games / discount / banned) */
 let PERKS=store.get('perks',{games:[],discount:0,banned:false});
 const setPerks=p=>{PERKS={games:p.games||[],discount:p.discount||0,banned:!!p.banned};store.set('perks',PERKS)};
@@ -3513,6 +3516,14 @@ const HF_COL={1:'var(--hf1)',2:'var(--hf2)'};
 function hfBoardHtml(L,own,n,pickable){const rows=[];for(let r=0;r<n;r++){rows.push(`<div class="hx-row${r%2?' odd':''}">${[...Array(n).keys()].map(c=>{const i=r*n+c,o=own[i];
     return`<button class="hx${o?' o'+o:''}" data-hx="${i}" ${pickable&&!o?'':'disabled'} aria-label="${L[i]}">${L[i]}</button>`}).join('')}</div>`)}
   return`<div class="hx-wrap n${n}" style="--n:${n}"><div class="hx-board">${rows.join('')}</div></div>`}
+/* big boards: size the hexagons from the space really available (phone, desktop, TV, live room) */
+function hfFit(w){const n=+(w.style.getPropertyValue('--n')||0);if(!n)return;const box=w.parentElement;if(!box||!box.clientWidth)return;
+  w.style.removeProperty('--w');const cell=w.querySelector('.hx');if(!cell)return;const cw=cell.getBoundingClientRect().width;
+  const availW=box.clientWidth-4,availH=document.body.classList.contains('tvm')?innerHeight*.78:Infinity;
+  const r=w.getBoundingClientRect(),sc=Math.min(1,availW/Math.max(r.width,w.scrollWidth),availH/r.height);if(sc<1)w.style.setProperty('--w',Math.floor(cw*sc*.97)+'px')}
+const hfFitAll=()=>$$('.hx-wrap').forEach(hfFit);
+new MutationObserver(ms=>{if(ms.some(m=>[...m.addedNodes].some(x=>x.nodeType===1&&(x.matches('.hx-wrap')||x.querySelector('.hx-wrap')))))requestAnimationFrame(hfFitAll)}).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',()=>requestAnimationFrame(hfFitAll));
 const hfSideName=(s,names)=>names&&names[s]?names[s]:t('hf_side'+s);
 /* asks one letter question on this phone; resolves {ms} on a right answer, {ms:null} on time-out / round closed */
 function hfAsk(box,q,letter,id,isStopped){return new Promise(res=>{const t0=performance.now();let done=false,raf=0;
@@ -5094,17 +5105,27 @@ const feudSetupHtml=st=>`<div><h3 style="margin-bottom:8px">${t('fd_teams')}</h3
 /* ---------- Deception ---------- */
 const DC={TRUTH:3,FOOL:1,CAP_FREE:8,CAP_PREM:12};
 function dqHtml(q){const parts=esc(q.q).split(/_{3,}/);return parts.length>1?parts.join('<mark>?</mark>'):esc(q.q)}
+/* categories this game may use (chosen before the start; empty = every category the host can open) and a fresh question from one */
+function dcAllowed(o){const all=playCats('deceit').filter(c=>!catLocked(c));const pick=(o&&o.cats||[]).filter(c=>all.includes(c));return pick.length?pick:all}
+function dcPool(cat,used,share){const S=seenSet();return BANK.deceit.filter(q=>q.cat===cat&&usableQ('deceit',q)&&!catOff(q.cat)&&(!share||q.src!=='l')&&!used.has(q.id)&&!S.has(q.id))}
+function dcCatsLeft(o,used,share){return dcAllowed(o).filter(c=>dcPool(c,used,share).length)}
+function dcTakeQ(cat,used,share){const a=dcPool(cat,used,share);if(!a.length)return null;const q=a[Math.floor(Math.random()*a.length)];used.add(q.id);markSeen([q.id]);return q.id}
+const dcCatButtons=cats=>`<div class="dc-cats">${cats.map(c=>`<button class="dc-cat" data-dcc="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="">`:''}<span>${esc(catLabel(c))}</span></button>`).join('')}</div>`;
+const dcTotals=(sc,players,me)=>`<div class="hj-lb2" style="margin-top:12px"><h4>${t('dc_total')}</h4>${players.slice().sort((a,b)=>(sc[b.id]||0)-(sc[a.id]||0)).map((p,i)=>`<div class="hj-lr ${p.id===me?'me':''}"><span class="hj-rk">${i===0?'👑':i+1}</span><b dir="auto">${esc(p.avatar||'')} ${esc(p.name)}</b><span class="tnum">${sc[p.id]||0}</span></div>`).join('')}</div>`;
 async function gDeceit(){
-  const id=M.id,d=M.diff,qs=getQs('deceit',d.n);if(!qs)return;
+  const id=M.id,d=M.diff;
   M.players.forEach(p=>{p.score=0;p.scoreText='0'});M.showTurn=false;gameShell();renderPlayers();
-  return M.players.length===1?deceitSolo(id,qs):deceitMulti(id,qs);
+  return M.players.length===1?deceitSolo(id,d.n*5):deceitMulti(id,d.n);
 }
-async function deceitSolo(id,qs){
-  const me=M.players[0],board=$('#gboard'),foot=$('#gfoot');let correct=0;foot.innerHTML='';
-  for(let i=0;i<qs.length;i++){const q=qs[i];
+/* alone: you pick the category before every question, then find the truth among ready-made lies */
+async function deceitSolo(id,n){
+  const me=M.players[0],board=$('#gboard'),foot=$('#gfoot'),o=M.cfg.opts||{},used=new Set();let correct=0,done=0;foot.innerHTML='';
+  for(let i=0;i<n;i++){const cats=dcCatsLeft(o,used,false);if(!cats.length){toast(t('dc_noQ'));break}
+    status(t('dcRound',i+1,n));board.innerHTML=`<p class="hj-sub" style="margin:8px 0">${t('dc_catPick')}</p>${dcCatButtons(cats)}`;
+    const cat=await new Promise(res=>$$('[data-dcc]',board).forEach(b=>b.onclick=()=>{sfx('tap');res(b.dataset.dcc)}));if(!alive(id))return;
+    const q=bankById(dcTakeQ(cat,used,false));if(!q)continue;done++;
     const opts=shuffle([{txt:q.a,truth:true},...shuffle(q.f.slice()).slice(0,4).map(txt=>({txt}))]);
-    status(t('dcRound',i+1,qs.length));
-    board.innerHTML=`<div class="qcard"><div class="qtimer"><i id="qbar"></i></div>${qzImg(q)}<p class="dq">${dqHtml(q)}</p></div><p class="small muted" style="text-align:center;margin:12px 0 8px">${t('dcSoloPick')}</p><div class="dopts">${opts.map((o,k)=>`<button class="dopt" data-k="${k}"><span>${esc(o.txt)}</span></button>`).join('')}</div>`;
+    board.innerHTML=`<p class="small muted" style="text-align:center;margin:0 0 6px">${esc(catLabel(cat))}</p><div class="qcard"><div class="qtimer"><i id="qbar"></i></div>${qzImg(q)}<p class="dq">${dqHtml(q)}</p></div><p class="small muted" style="text-align:center;margin:12px 0 8px">${t('dcSoloPick')}</p><div class="dopts">${opts.map((o,k)=>`<button class="dopt" data-k="${k}"><span>${esc(o.txt)}</span></button>`).join('')}</div>`;
     const limit=25,t0=performance.now(),k=await timedPick(id,board,'.dopt',limit,t0);if(!alive(id))return;
     const ok=k>=0&&opts[k].truth,gain=ok?DC.TRUTH:0;if(ok)correct++;
     me.score+=gain;me.scoreText=me.score;renderPlayers();
@@ -5112,30 +5133,37 @@ async function deceitSolo(id,qs){
     sfx(ok?'good':'bad');status(ok?t('dcGotTruth',gain):k<0?t('qTimeout'):t('qWrong'));
     const ai=showAImg(board,q);await sleep(2300+(ai?1200:0));if(!alive(id))return;
   }
-  finish({perf:correct/qs.length,metric:me.score,line:`${t('correctN',correct+'/'+qs.length)} · ${me.score} ${t('pts')}`});
+  finish({perf:done?correct/done:0,metric:me.score,line:`${t('correctN',correct+'/'+done)} · ${me.score} ${t('pts')}`});
 }
-/* Multiplayer: the host (room creator, or this device when playing virtual players) runs the round:
-   collects lies, builds the options, collects picks, scores, and publishes one state everyone renders. */
-async function deceitMulti(id,qs){
+/* Together: players take turns choosing the category; then everyone writes a lie, everyone picks, the truth and the
+   totals are shown, and the next player chooses. turns = how many times each player chooses.
+   The host (room creator, or this device with virtual players) runs it and publishes one state everyone renders. */
+async function deceitMulti(id,turns){
   const board=$('#gboard'),me=M.players.find(p=>p.isMe)||(M.tvHost?{id:'__tv',name:'TV'}:M.players[0]),host=!M.net||NET.isHost;
-  const gid=M.net?NET.game.gid:'local';
+  const gid=M.net?NET.game.gid:'local',o=M.cfg.opts||{};
   const nameOf=pid=>{const p=M.players.find(x=>x.id===pid);return p?p.name:'?'};
-  const myFake={},myPick={};let S=null,lastKey='',deadline=0;
+  const myFake={},myPick={},myCat={};let S=null,lastKey='',deadline=0;const QC={};
+  const curQ=()=>S&&S.qid?(QC[S.qid]||(QC[S.qid]=bankById(S.qid))):null;
   const tick=()=>{if(!alive(id))return;const bar=$('#qbar');if(bar&&S&&S.lim)bar.style.width=Math.max(0,(deadline-Date.now())/S.lim*100)+'%';requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  function render(){if(!alive(id)||!S)return;const q=qs[S.q];if(!q)return;
+  function render(){if(!alive(id)||!S)return;
     M.players.forEach(p=>{p.score=(S.sc&&S.sc[p.id])||0;p.scoreText=p.score});renderPlayers();
-    const key=[S.q,S.stage,(S.done||[]).join(','),myFake[S.q]!=null,myPick[S.q]!=null].join('|');if(key===lastKey)return;lastKey=key;
+    const key=[S.q,S.stage,(S.done||[]).join(','),myFake[S.q]!=null,myPick[S.q]!=null,myCat[S.q]!=null].join('|');if(key===lastKey)return;lastKey=key;
+    board.onclick=null;status(t('dcRound',S.q+1,S.n));
+    if(S.stage==='cat'){const mine=S.picker===me.id&&!M.tvHost;
+      board.innerHTML=mine&&myCat[S.q]==null?`<p class="hj-sub" style="margin:8px 0">${t('dc_catPick')}</p>${dcCatButtons(S.cats)}`:`<div class="dc-wait"><span class="dc-av">${esc((M.players.find(p=>p.id===S.picker)||{}).avatar||'🙂')}</span><p class="hj-sub">${t('dc_catWait',esc(nameOf(S.picker)))}</p></div>${dcTotals(S.sc,M.players,me.id)}`;
+      if(mine)$$('[data-dcc]',board).forEach(b=>b.onclick=()=>{if(myCat[S.q]!=null)return;myCat[S.q]=b.dataset.dcc;sfx('tap');submit();lastKey='';render()});
+      return}
+    const q=curQ();if(!q)return;
     const waiting=M.players.filter(p=>!p.out&&!(S.done||[]).includes(p.id)).map(p=>esc(p.name)).join('، ');
-    const qh=`<div class="qcard">${S.stage==='reveal'?'':'<div class="qtimer"><i id="qbar"></i></div>'}${S.stage==='reveal'&&q.aimg?qzAImg(q):qzImg(q)}<p class="dq">${dqHtml(q)}</p></div>`;
-    board.onclick=null;
-    if(S.stage==='write'){status(t('dcRound',S.q+1,qs.length));
+    const qh=`<p class="small muted" style="text-align:center;margin:0 0 6px">${t('dc_catOf',esc(catLabel(S.cat)),esc(nameOf(S.picker)))}</p><div class="qcard">${S.stage==='reveal'?'':'<div class="qtimer"><i id="qbar"></i></div>'}${S.stage==='reveal'&&q.aimg?qzAImg(q):qzImg(q)}<p class="dq">${dqHtml(q)}</p></div>`;
+    if(S.stage==='write'){
       if(myFake[S.q]==null&&!M.tvHost){
         board.innerHTML=qh+`<form class="stack" id="dcf" style="margin-top:12px;gap:8px"><p class="small muted" style="text-align:center">${t('dcWrite')}</p><div class="wbox"><input type="text" id="dci" maxlength="40" autocomplete="off" placeholder="${t('dcWritePh')}"><button class="btn primary" type="submit">${t('dcSend')}</button></div><p class="small" id="dce" style="color:var(--bad);min-height:18px"></p></form>`;
         $('#dcf').onsubmit=e=>{e.preventDefault();const v=$('#dci').value.trim();if(!v)return;if(isTruth(q,v)){$('#dce').textContent=t('dcTooTrue');sfx('bad');return}
           myFake[S.q]=v.slice(0,40);sfx('tap');submit();lastKey='';render()};
         setTimeout(()=>{const i=$('#dci');if(i)i.focus()},60)}
       else board.innerHTML=qh+`${M.tvHost?`<p class="tv-sub" style="text-align:center">${t('dc_tvWrite')}</p>`:''}<p class="note" style="margin-top:12px;text-align:center">${t('dcWaiting',waiting||'…')}</p>`}
-    else if(S.stage==='pick'){status(t('dcRound',S.q+1,qs.length));
+    else if(S.stage==='pick'){
       const mine=S.by.map(b=>Array.isArray(b)&&b.includes(me.id)),picked=myPick[S.q];
       board.innerHTML=qh+`<p class="small muted" style="text-align:center;margin:12px 0 8px">${picked!=null?t('dcWaiting',waiting||'…'):t('dcPick')}</p><div class="dopts">${S.opts.map((o,k)=>`<button class="dopt ${mine[k]?'mine':''} ${picked===k?'picked':''}" data-k="${k}" ${mine[k]||picked!=null?'disabled':''}><span>${esc(o)}</span>${mine[k]?`<span class="who"><span class="tag">${t('dcYours')}</span></span>`:''}</button>`).join('')}</div>`;
       if(picked==null&&!M.tvHost)board.onclick=e=>{const b=e.target.closest('.dopt');if(!b||b.disabled||myPick[S.q]!=null)return;myPick[S.q]=+b.dataset.k;sfx('tap');submit();lastKey='';render()}}
@@ -5144,20 +5172,20 @@ async function deceitMulti(id,qs){
       board.innerHTML=qh+`<div class="dopts" style="margin-top:12px">${S.opts.map((o,k)=>{const by=S.by[k];
         const tag=by===null?t('dcTruth'):by==='bank'?t('dcBank'):t('dcBy',by.map(nameOf).join('، '));
         const who=Object.keys(picks).filter(pid=>picks[pid]===k).map(pid=>{const p=M.players.find(x=>x.id===pid);return p?`<span>${esc(p.avatar)} ${esc(p.name)}</span>`:''}).join('');
-        return`<div class="dopt ${by===null?'truth':''}"><span>${esc(o)}</span><span class="who"><span class="tag">${esc(tag)}</span>${who}</span></div>`}).join('')}</div>`;
+        return`<div class="dopt ${by===null?'truth':''}"><span>${esc(o)}</span><span class="who"><span class="tag">${esc(tag)}</span>${who}</span></div>`}).join('')}</div>${dcTotals(S.sc,M.players,me.id)}`;
       const mp=picks[me.id];let line=mp==null?t('dcNoPick'):S.by[mp]===null?t('dcGotTruth',DC.TRUTH):Array.isArray(S.by[mp])?t('dcGotFooled',S.by[mp].map(nameOf).join('، ')):t('qWrong');
       const fooled=Object.keys(picks).filter(pid=>pid!==me.id&&Array.isArray(S.by[picks[pid]])&&S.by[picks[pid]].includes(me.id)).map(nameOf);
       if(fooled.length)line+=' · '+t('dcFooled',fooled.join('، '),fooled.length*DC.FOOL);
-      if(M.tvHost)status(t('dcRound',S.q+1,qs.length));else status(esc(line));sfx(((S.gain||{})[me.id]||0)>0?'good':'turn')}
+      if(!M.tvHost)status(esc(line));sfx(((S.gain||{})[me.id]||0)>0?'good':'turn')}
   }
   function endGame(){if(!alive(id))return;NET.onTick=null;M.players.forEach(p=>{p.score=(S&&S.sc&&S.sc[p.id])||0;p.scoreText=p.score});
     if(M.tvHost){const w={};M.players.forEach(p=>w[p.id]={nm:p.name,av:p.avatar});tvFinal(board,M.players.slice().sort((a,b)=>b.score-a.score).map(p=>[p.id,p.score]),w);return}
     finish({order:M.players.map(p=>({p,val:outVal(p,p.score),txt:p.score}))})}
 
-  /* ----- guest: render what the host publishes, send own lie/pick through presence ----- */
+  /* ----- guest: render what the host publishes, send own category / lie / pick through presence ----- */
   if(!host){
     let hostGoneAt=0;
-    var submit=()=>{const q=S?S.q:0;NET.set({dc:{gid,q,fake:myFake[q]==null?null:myFake[q],pick:myPick[q]==null?null:myPick[q]}})};
+    var submit=()=>{const q=S?S.q:0;NET.set({dc:{gid,q,fake:myFake[q]==null?null:myFake[q],pick:myPick[q]==null?null:myPick[q],cat:myCat[q]==null?null:myCat[q]}})};
     NET.onTick=()=>{if(!alive(id)){NET.onTick=null;return}const h=NET.host();
       if(h&&h.dl&&h.dl.gid===gid){hostGoneAt=0;const prevQ=S?S.q:-1;S=h.dl;deadline=Date.now()+(S.left||0);if(S.q!==prevQ)lastKey='';render();if(S.stage==='end')endGame()}
       else if(!h){if(!hostGoneAt)hostGoneAt=Date.now()}};
@@ -5166,13 +5194,15 @@ async function deceitMulti(id,qs){
     return}
 
   /* ----- host ----- */
-  const inputs={};const inp=q=>inputs[q]||(inputs[q]={fake:{},pick:{}});
+  const inputs={};const inp=q=>inputs[q]||(inputs[q]={fake:{},pick:{},cat:null});
   let waker=null;const wake=()=>{if(waker){const w=waker;waker=null;w()}};
-  const engineIn=(pid,kind,q,val)=>{const I=inp(q);if(kind==='fake'){if(I.fake[pid]==null&&typeof val==='string')I.fake[pid]=val.slice(0,40)}else if(I.pick[pid]==null&&typeof val==='number')I.pick[pid]=val;wake()};
-  var submit=()=>{const q=S.q;if(myFake[q]!=null)engineIn(me.id,'fake',q,myFake[q]);if(myPick[q]!=null)engineIn(me.id,'pick',q,myPick[q])};
+  const engineIn=(pid,kind,q,val)=>{const I=inp(q);if(kind==='fake'){if(I.fake[pid]==null&&typeof val==='string')I.fake[pid]=val.slice(0,40)}
+    else if(kind==='cat'){if(I.cat==null&&S&&S.q===q&&S.picker===pid&&S.cats.includes(val))I.cat=val}
+    else if(I.pick[pid]==null&&typeof val==='number')I.pick[pid]=val;wake()};
+  var submit=()=>{const q=S.q;if(myCat[q]!=null)engineIn(me.id,'cat',q,myCat[q]);if(myFake[q]!=null)engineIn(me.id,'fake',q,myFake[q]);if(myPick[q]!=null)engineIn(me.id,'pick',q,myPick[q])};
   if(M.net)NET.onTick=()=>{if(!alive(id)){NET.onTick=null;return}
     M.players.forEach(p=>{if(!p.remote)return;const x=NET.pres&&NET.pres[p.id],dc=x&&x.dc;if(!dc||dc.gid!==gid||typeof dc.q!=='number')return;
-      if(dc.fake!=null)engineIn(p.id,'fake',dc.q,String(dc.fake));if(dc.pick!=null)engineIn(p.id,'pick',dc.q,+dc.pick)});wake()};
+      if(dc.cat!=null)engineIn(p.id,'cat',dc.q,String(dc.cat));if(dc.fake!=null)engineIn(p.id,'fake',dc.q,String(dc.fake));if(dc.pick!=null)engineIn(p.id,'pick',dc.q,+dc.pick)});wake()};
   const pub=()=>{S.left=Math.max(0,deadline-Date.now());if(M.net)NET.set({dl:JSON.parse(JSON.stringify(S))});render()};
   const active=()=>M.players.filter(p=>!p.out);
   async function waitFor(cond,ms,doneOf){deadline=Date.now()+ms;S.lim=ms;S.done=[];pub();
@@ -5183,16 +5213,21 @@ async function deceitMulti(id,qs){
   const botsWrite=(qi,q)=>{const used=new Set();M.players.filter(p=>p.isBot).forEach(p=>{const f=shuffle(q.f.filter(x=>!used.has(x)))[0];if(!f)return;used.add(f);setTimeout(()=>alive(id)&&engineIn(p.id,'fake',qi,f),2500+rnd()*9000)})};
   const botsPick=qi=>{M.players.filter(p=>p.isBot).forEach(p=>setTimeout(()=>{if(!alive(id))return;const ok=S.by.map((b,k)=>k).filter(k=>!(Array.isArray(S.by[k])&&S.by[k].includes(p.id)));
     const truth=S.by.indexOf(null);engineIn(p.id,'pick',qi,rnd()<p.skill*.7?truth:pick(ok))},2000+rnd()*7000))};
-  S={gid,q:0,stage:'write',opts:null,by:null,picks:{},gain:{},sc:{},done:[],lim:0,left:0};M.players.forEach(p=>S.sc[p.id]=0);
-  for(let i=0;i<qs.length;i++){if(!alive(id))return;
-    const q=qs[i],I=inp(i);Object.assign(S,{q:i,stage:'write',opts:null,by:null,picks:{},gain:{}});lastKey='';
+  const order=M.players.slice(),total=turns*order.length,used=new Set(),share=!!M.net;
+  S={gid,q:0,n:total,stage:'cat',picker:null,cats:[],cat:null,qid:null,opts:null,by:null,picks:{},gain:{},sc:{},done:[],lim:0,left:0};M.players.forEach(p=>S.sc[p.id]=0);
+  for(let i=0;i<total;i++){if(!alive(id))return;
+    let picker=order[i%order.length];if(picker.out){const alt=active();if(!alt.length)break;picker=alt[i%alt.length]}
+    const cats=dcCatsLeft(o,used,share);if(!cats.length){toast(t('dc_noQ'));break}
+    const I=inp(i);Object.assign(S,{q:i,stage:'cat',picker:picker.id,cats,cat:null,qid:null,opts:null,by:null,picks:{},gain:{}});lastKey='';
+    if(picker.isBot)setTimeout(()=>alive(id)&&engineIn(picker.id,'cat',i,pick(cats)),1500+rnd()*1500);
+    await waitFor(()=>I.cat!=null,20000,p=>p.id===picker.id&&I.cat!=null);if(!alive(id))return;
+    const cat=I.cat||pick(cats),qid=dcTakeQ(cat,used,share),q=qid&&bankById(qid);if(!q){i--;continue}
+    QC[qid]=q;Object.assign(S,{stage:'write',cat,qid});lastKey='';
     botsWrite(i,q);
     await waitFor(()=>active().every(p=>I.fake[p.id]!=null),45000,p=>I.fake[p.id]!=null);if(!alive(id))return;
     const list=[{txt:q.a,by:null}];
     active().forEach(p=>{const f=I.fake[p.id];if(f==null||!f.trim()||isTruth(q,f))return;const ex=list.find(o=>normA(o.txt)===normA(f));if(ex){if(Array.isArray(ex.by))ex.by.push(p.id)}else list.push({txt:f.trim(),by:[p.id]})});
     const bank=shuffle(q.f.filter(f=>!list.some(o=>normA(o.txt)===normA(f))));
-    /* everyone wrote a lie → only the truth and their lies; each player who wrote nothing adds one ready-made wrong answer
-       (never one a player already wrote, since those were removed from the bank above) */
     let missing=active().filter(p=>{const f=I.fake[p.id];return f==null||!String(f).trim()||isTruth(q,f)}).length;
     while(missing>0&&bank.length){list.push({txt:bank.shift(),by:'bank'});missing--}
     if(list.length<2&&bank.length)list.push({txt:bank.shift(),by:'bank'});
@@ -5203,8 +5238,8 @@ async function deceitMulti(id,qs){
     Object.keys(I.pick).forEach(pid=>{const k=I.pick[pid];if(!(k>=0&&k<S.opts.length))return;const by=S.by[k];if(Array.isArray(by)&&by.includes(pid))return;picks[pid]=k;
       if(by===null)gain[pid]+=DC.TRUTH;else if(Array.isArray(by))by.forEach(a=>{if(a!==pid)gain[a]+=DC.FOOL})});
     Object.keys(gain).forEach(pid=>S.sc[pid]=(S.sc[pid]||0)+gain[pid]);
-    Object.assign(S,{stage:'reveal',picks,gain,done:[]});deadline=Date.now()+7000;S.lim=7000;lastKey='';pub();
-    await sleep(7000);
+    Object.assign(S,{stage:'reveal',picks,gain,done:[]});deadline=Date.now()+9000;S.lim=9000;lastKey='';pub();
+    await sleep(9000);
   }
   if(!alive(id))return;S.stage='end';pub();await sleep(400);endGame();
 }
