@@ -188,7 +188,7 @@ input[type=text],select{font:inherit;font-weight:500;background:var(--bg2);color
 .pairs[data-n="40"] .card .fc{font-size:clamp(16px,5vw,28px)}
 .card.flip{transform:rotateY(180deg)}
 .card.matched .fc{box-shadow:inset 0 0 0 3px var(--owner)}
-.card.matched{opacity:.8}
+.card.matched{opacity:.55}.card.matched .fc{filter:grayscale(1) brightness(.7)}
 
 /* drawing */
 .dgrid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px}
@@ -332,6 +332,12 @@ table.lb tr:last-child td{border-bottom:0}
 .pk-ev{text-align:center;min-height:20px;margin:0;font-weight:700}
 .pk-who{text-align:center;font-weight:800;margin:0;padding:6px 10px;border-radius:12px}.pk-who.mine{background:var(--accent);color:#2B1900}
 .pk-end{text-align:center;padding:30px 0}
+.vn-grid{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:8px;max-width:420px;margin:8px auto}.vn-c{aspect-ratio:1;border-radius:14px;background:var(--surface);border:2px solid transparent;font-size:clamp(28px,9vw,44px);display:flex;align-items:center;justify-content:center;color:inherit;padding:0}
+.vn-c.blank{background:var(--surface2)}.vn-c:not([disabled]){cursor:pointer}.vn-c.ok,.vn-o.ok{border-color:var(--good);background:rgba(46,164,79,.2)}.vn-c.bad,.vn-o.bad,.sh-b.bad{border-color:var(--bad);background:rgba(229,57,59,.2)}
+.vn-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:8px auto}.vn-opts.words{grid-template-columns:repeat(2,1fr)}.vn-o{border-radius:14px;background:var(--surface);border:2px solid transparent;font-size:34px;padding:10px 4px;cursor:pointer;color:var(--text)}.vn-opts.words .vn-o{font-size:18px;font-weight:800}
+.sh-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px auto;max-width:520px}.sh-i{width:clamp(34px,10vw,56px);height:clamp(34px,10vw,56px)}.sh-slot{width:clamp(38px,10.5vw,60px);height:clamp(38px,10.5vw,60px);border-radius:10px;border:2px dashed var(--line,rgba(255,255,255,.2));display:flex;align-items:center;justify-content:center}.sh-slot.miss{border-color:var(--bad)}
+.sh-pool{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px auto}.sh-b{background:var(--surface);border:2px solid transparent;border-radius:12px;padding:6px;cursor:pointer}.sh-b.used{opacity:.25}
+.wd-list{max-width:360px;margin:12px auto;padding:0 28px;font-size:22px;font-weight:800;line-height:1.9}.wd-list.done{opacity:.6;font-size:16px}
 .f4-p.lead .uc{box-shadow:0 0 0 3px #fff,0 4px 12px rgba(0,0,0,.4)}.f4-lead{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:10px;font-style:normal;font-weight:800;background:#fff;color:#1a2238;border-radius:6px;padding:0 5px;white-space:nowrap;z-index:2}
 .f4-need{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:8px;background:var(--uc);color:#fff;font-size:12px;font-weight:800}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
@@ -379,13 +385,13 @@ table.lb tr:last-child td{border-bottom:0}
 .hj-w{display:grid;grid-template-columns:56px 1fr auto;gap:8px;align-items:center;padding:4px 8px;border-radius:9px;background:var(--surface2)}
 .hj-wl{font-size:12px;font-weight:800;color:var(--muted)}.hj-ww{font-weight:700}.hj-ws{font-size:11px;white-space:nowrap}
 .hj-w.hj-d,.hj-w.hj-r{text-decoration:none}.hj-w.hj-d .hj-ww,.hj-w.hj-r .hj-ww{text-decoration:line-through}
-body.kb .pic-frame{width:var(--kbpic,150px)!important;height:var(--kbpic,150px)!important;margin:2px auto}
+body.kb .pic-frame{width:calc(var(--kbpic,150px)*1.33)!important;height:var(--kbpic,150px)!important;margin:2px auto;padding:4px}
 body.kb .pic-emo{font-size:calc(var(--kbpic,150px)*.62)!important}
 body.kb .pk{gap:6px}body.kb .pk-c{min-width:0;padding:3px 9px;border-radius:10px}body.kb .pk-c .pk-av{font-size:16px}body.kb .pk-c .pk-t{font-size:16px}body.kb .pk-c b{font-size:11px;max-width:70px}body.kb .pk-c .small{display:none}
 body.kb .pk-who{padding:3px 8px}body.kb .pk-ev{min-height:0;font-size:13px}
 body.kb #ad{display:none!important}
 body.kb .pic-form{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:6px 0}
-.pk.tv .pk-c{min-width:170px;padding:10px 16px}.pk.tv .pk-c .pk-t{font-size:34px}.pk.tv{max-width:1100px}.pk.tv .pk-pic .pic-frame{width:min(52vh,560px);height:min(52vh,560px)}.pk.tv .pic-emo{font-size:min(34vh,360px)}.pk.tv .pk-ev{font-size:22px}.pk.tv .pk-who{font-size:26px}
+.pk.tv .pk-c{min-width:170px;padding:10px 16px}.pk.tv .pk-c .pk-t{font-size:34px}.pk.tv{max-width:1100px}.pk.tv .pk-pic .pic-frame{width:min(72vh,760px);height:auto}.pk.tv .pic-emo{font-size:min(34vh,360px)}.pk.tv .pk-ev{font-size:22px}.pk.tv .pk-who{font-size:26px}
 .pk-thumb{width:46px;height:46px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:28px;flex:none;overflow:hidden}.pk-thumb img{width:100%;height:100%;object-fit:cover}
 .pk-prev{height:120px;border-radius:14px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:72px;overflow:hidden}.pk-prev img{max-height:100%;max-width:100%;object-fit:contain}
 /* UNO family */
@@ -661,8 +667,8 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 
 .vbars.money i{background:var(--teal)}
 .ad-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(127,127,127,.16)}.ad-row:last-child{border-bottom:0}.ad-row img{width:96px;height:32px;object-fit:cover;border-radius:6px;background:var(--bg2)}.ad-row .grow{display:flex;flex-direction:column;min-width:0}
-.adm-tabs,.tabs{overflow-x:auto;scrollbar-width:none}.pic-frame{width:min(260px,70vw);aspect-ratio:1;margin:6px auto 4px;border-radius:22px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pic-frame img{width:100%;height:100%;object-fit:cover}
+.adm-tabs,.tabs{overflow-x:auto;scrollbar-width:none}.pic-frame{width:min(360px,86vw);aspect-ratio:4/3;margin:6px auto 4px;border-radius:22px;background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
+.pic-frame img{width:100%;height:100%;object-fit:contain;border-radius:10px}
 .pic-emo{font-size:min(150px,40vw);line-height:1}
 .pic-frame.reveal>*{filter:blur(26px);transform:scale(1.25)}
 .pic-frame.reveal.go>*{filter:blur(0);transform:scale(1);transition:filter var(--rv,16s) linear,transform var(--rv,16s) linear}
@@ -718,7 +724,7 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 .wr-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-weight:800;font-size:13px}.wr-legend span{opacity:.7}.wr-legend span.on{opacity:1;text-decoration:underline}
 
 .tvm .qzv{max-width:1200px;margin:0 auto;font-size:1.25em}.tvm .game .gboard,.tvm .game .gfoot{max-width:1100px;margin-inline:auto}
-.tvm .pic-frame{width:min(44vh,520px)}.tvm .pic-emo{font-size:min(30vh,320px)}
+.tvm .pic-frame{width:min(62vh,700px)}.tvm .pic-emo{font-size:min(30vh,320px)}
 .tvm .hx-wrap{--w:min(9.5vh,96px)}.tvm .hx-wrap[style*="--n"]:not(.n4):not(.n5){--w:min(calc(62vh/(var(--n)*.86)),96px)}.tvm .hx-wrap.n4{--w:min(11vh,110px)}
 .hf-tv{display:flex;flex-direction:column;align-items:center;gap:12px}.hf-tvrow{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}.hf-teams.tv{font-size:22px;width:100%}
 .tvm .wr-svg{width:min(78vh,760px)}.wr-legend.tv{font-size:20px}
@@ -929,7 +935,7 @@ g_pairs:['تطابق الصور','Picture Pairs'],g_pairsD:['اقلب بطاقت
 g_drawing:['تذكّر وارسم','Recall & Draw'],g_drawingD:['احفظ الرسومات ومواقعها ثم أعد رسمها.','Memorize drawings and their spots, then redraw.'],
 g_sequence:['تسلسل الألوان','Color Sequence'],g_sequenceD:['كرّر تسلسلاً يطول كل جولة.','Repeat a sequence that grows each round.'],
 g_locations:['تذكّر المواقع','Spot Memory'],g_locationsD:['تضيء المربعات بترتيب، أعدها.','Squares light up in order. Repeat them.'],
-g_vanish:['أين اختفى الشيء؟',"What's Missing?"],g_vanishD:['اكتشف ما اختفى أو تغيّر مكانه.','Spot what vanished or moved.'],
+vn_n:['{0} أشياء','{0} objects'],vn_look:['احفظ الأشياء وأماكنها','Remember the objects and where they are'],vn_gone:['ما الشيء الذي اختفى؟','What disappeared?'],vn_added:['اضغط على الشيء الجديد','Tap the new object'],vn_moved:['اضغط على الشيء الذي تغيّر مكانه','Tap the object that moved'],sh_look:['احفظ ترتيب {0} أشكال','Remember the order of {0} shapes'],sh_put:['اضغط الأشكال بالترتيب الأصلي','Tap the shapes in the original order'],wd_nw:['{0} كلمات','{0} words'],wd_yes:['نعم','Yes'],wd_no:['لا','No'],wd_read:['اقرأ الكلمات واحفظ ترتيبها','Read the words and remember their order'],wd_seen:['هل ظهرت كلمة «{0}»؟','Did the word “{0}” appear?'],wd_first:['ما أول كلمة ظهرت؟','What was the first word?'],wd_last:['ما آخر كلمة ظهرت؟','What was the last word?'],wd_pos:['ما الكلمة رقم {0}؟','What was word number {0}?'],r_vanish:[['تظهر مجموعة أشياء لعدة ثوانٍ ثم تختفي.','بعدها يختفي شيء أو يُضاف شيء جديد أو يتغيّر مكان شيء.','اكتشف التغيير بسرعة: 10 نقاط + الثواني المتبقية.','8 جولات، والأعلى نقاطاً يفوز.'],['A group of objects shows for a few seconds, then hides.','Then one vanishes, a new one appears, or one moves.','Spot the change fast: 10 points + seconds left.','8 rounds; most points wins.']],r_shapes:[['يظهر صف من الأشكال الملوّنة لثوانٍ ثم يختفي.','أعد الأشكال بالترتيب نفسه.','يطول الصف كل جولتين، والخطأ يُنهي الجولة.','8 جولات، والأعلى نقاطاً يفوز.'],['A row of coloured shapes shows for a few seconds, then hides.','Put them back in the same order.','The row grows every two rounds; a mistake ends the round.','8 rounds; most points wins.']],r_words:[['تظهر قائمة كلمات لثوانٍ ثم تختفي.','أجب عن أسئلة: ما الكلمة رقم 3؟ هل ظهرت كلمة كذا؟ ما أول كلمة؟','كل إجابة صحيحة = 10 نقاط + الثواني المتبقية.','4 جولات، والأعلى نقاطاً يفوز.'],['A list of words shows for a few seconds, then hides.','Answer questions: what was word 3? Did this word appear? What was the first word?','Each right answer = 10 points + seconds left.','4 rounds; most points wins.']],g_vanish:['أين اختفى الشيء؟',"What's Missing?"],g_vanishD:['اكتشف ما اختفى أو تغيّر مكانه.','Spot what vanished or moved.'],
 g_shapes:['ترتيب الأشكال','Shape Order'],g_shapesD:['أعد الأشكال إلى ترتيبها الأصلي.','Put the shapes back in order.'],
 g_words:['الكلمات المخفية','Hidden Words'],g_wordsD:['احفظ الكلمات ثم أجب عن أسئلة حولها.','Memorize words, then answer questions.'],
 r_stones:[['تظهر ألوان الأحجار لثوانٍ، ثم تتشابه كلها.','يُرمى النرد فيظهر لون. اسحب الحجر الذي تظن أنه بهذا اللون.','صحيح: تحتفظ بالحجر وتأخذ نقطة. خطأ: يعود الحجر مكانه ويراه الجميع لحظة.','صاحب أكثر الأحجار يفوز.'],['Stone colors show for a few seconds, then they all look alike.','The die rolls a color. Lift the stone you think has it.','Right: keep it for a point. Wrong: it goes back, and everyone glimpses it.','Most stones wins.']],
@@ -1374,17 +1380,19 @@ const GAMES=[
 {id:'drawing',ready:true,def:0,diffs:[{k:'d12',lbl:['nDraw',12],n:12,cols:4,rows:4,view:25,mult:1},{k:'d15',lbl:['nDraw',15],n:15,cols:5,rows:4,view:30,mult:1.3},{k:'d20',lbl:['nDraw',20],n:20,cols:5,rows:5,view:35,mult:1.7}],run:()=>gDrawing()},
 {id:'sequence',ready:true,def:1,diffs:[{k:'easy',lbl:'d_easy',speed:720,mult:1},{k:'normal',lbl:'d_normal',speed:540,mult:1.3},{k:'hard',lbl:'d_hard',speed:400,mult:1.6}],run:()=>gSequence(false)},
 {id:'locations',ready:true,def:1,diffs:[{k:'g3',lbl:['nGrid','3×3'],grid:3,mult:1},{k:'g4',lbl:['nGrid','4×4'],grid:4,mult:1.3},{k:'g5',lbl:['nGrid','5×5'],grid:5,mult:1.6}],run:()=>gSequence(true)},
-{id:'vanish',ready:false},{id:'shapes',ready:false},{id:'words',ready:false}].map(g=>({sec:'memory',modes:['solo','local','friends','tv','online'],...g}));
+{id:'vanish',ready:true,def:1,diffs:[{k:'n6',lbl:['vn_n',6],n:6,view:6,mult:1,skill:.6},{k:'n9',lbl:['vn_n',9],n:9,view:6,mult:1.3,skill:.65},{k:'n12',lbl:['vn_n',12],n:12,view:7,mult:1.6,skill:.7}],run:()=>gVanish()},
+{id:'shapes',ready:true,def:1,diffs:[{k:'easy',lbl:'d_easy',start:3,per:1.6,mult:1},{k:'normal',lbl:'d_normal',start:4,per:1.2,mult:1.3},{k:'hard',lbl:'d_hard',start:5,per:.9,mult:1.6}],run:()=>gShapes()},
+{id:'words',ready:true,def:1,diffs:[{k:'w5',lbl:['wd_nw',5],n:5,per:1.6,mult:1},{k:'w7',lbl:['wd_nw',7],n:7,per:1.4,mult:1.3},{k:'w10',lbl:['wd_nw',10],n:10,per:1.2,mult:1.6}],run:()=>gWords()}].map(g=>({sec:'memory',modes:['solo','local','friends','tv','online'],...g}));
 const SOLO_MODES=['solo','friends','online'];
 const TV_MODES=['solo','friends','tv','online'];
 GAMES.push(
 {id:'quiz',sec:'quiz',ready:true,def:0,modes:['solo','friends','tv','online'],diffs:[{k:'r30',lbl:['qzRound',30],n:30,mult:1.3},{k:'r40',lbl:['qzRound',40],n:40,mult:1.5}],run:()=>gQuiz()},
 {id:'sudoku',sec:'sudoku',ready:true,def:0,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'d_easy',holes:36,target:300,mult:1},{k:'normal',lbl:'d_normal',holes:46,target:480,mult:1.4},{k:'hard',lbl:'d_hard',holes:54,target:720,mult:1.8}],run:()=>gSudoku()},
 {id:'hhj',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'n15',lbl:'hj_d15',n:15,T:120,mult:1},{k:'n20',lbl:'hj_d20',n:20,T:120,mult:1.2},{k:'all',lbl:'hj_dall',n:99,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
-{id:'huroof',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2},...[7,8,9,10,12].map(n=>({k:'b'+n,lbl:['hf_n',n],n,mult:1.5+(n-5)*.12}))],run:()=>gHuroof()},
+{id:'huroof',sec:'huroof',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2},...[7,8,9,10,12].map(n=>({k:'b'+n,lbl:['hf_n',n],n,mult:1.5+(n-5)*.12}))],run:()=>gHuroof()},
 {id:'wall',sec:'wall',ready:true,def:0,modes:TV_MODES,diffs:[{k:'face10',lbl:'wr_face10',mode:'face',walls:10,mult:1.3},{k:'face15',lbl:'wr_face15',mode:'face',walls:15,mult:1.4},{k:'race10',lbl:'wr_race',mode:'race',walls:10,mult:1.3},{k:'four',lbl:'wr_four',mode:'four',walls:6,mult:1.6}],run:()=>gWall()},
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
-  {id:'pic',sec:'speed',ready:true,def:0,modes:TV_MODES,diffs:[{k:'full',lbl:'pc_full',n:15,mult:1.2,reveal:false},{k:'reveal',lbl:'pc_reveal',n:15,mult:1.4,reveal:true}],run:()=>gPic()},
+  {id:'pic',sec:'speed',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'full',lbl:'pc_full',n:15,mult:1.2,reveal:false},{k:'reveal',lbl:'pc_reveal',n:15,mult:1.4,reveal:true}],run:()=>gPic()},
 ...['rx_green','rx_target','rx_color','rx_pair'].map(id=>({id,sec:'speed',ready:true,def:0,modes:TV_MODES,diffs:[{k:'easy',lbl:'d_easy',mult:1},{k:'normal',lbl:'d_normal',mult:1.3},{k:'hard',lbl:'d_hard',mult:1.6}],run:()=>gReact()})),
 {id:'deceit',sec:'deceit',ready:true,def:0,modes:TV_MODES,diffs:[{k:'t1',lbl:'dc_t1',n:1,mult:1},{k:'t2',lbl:'dc_t2',n:2,mult:1.3},{k:'t3',lbl:'dc_t3',n:3,mult:1.6}],run:()=>gDeceit()});
 GAMES.push(
@@ -1761,9 +1769,9 @@ const ordQ=(r,i)=>mkQuiz('bo'+(i+1),r[0],r[1],r.slice(2),20,'b',{qt:'order'});
 const BANK={quiz:[],deceit:[]};
 function loadBank(){
   if(!BUILT_IDS.size){BUILTIN_QUIZ.forEach((r,i)=>BUILT_IDS.add('bq'+(i+1)));BUILTIN_QUIZ2.forEach((r,i)=>BUILT_IDS.add('bq2_'+(i+1)));BUILTIN_DECEIT.forEach((r,i)=>BUILT_IDS.add('bd'+(i+1)));BUILTIN_PIC.forEach((r,i)=>BUILT_IDS.add('bp'+(i+1)));BUILTIN_PICS2.forEach((r,i)=>BUILT_IDS.add('bp2_'+(i+1)));FLAG_CODES.forEach(c=>BUILT_IDS.add('bf_'+c))}
-  QPACK.forEach(r=>BUILT_IDS.add(r[0]));
+  QPACK.forEach(r=>BUILT_IDS.add(r[0]));CSHAPES.forEach(r=>BUILT_IDS.add('bs_'+r[0]));
   const loc=store.get('bank_local',{quiz:[],deceit:[]}),rem=store.get('bank_remote',{quiz:[],deceit:[]});
-  BANK.quiz=[...BUILTIN_QUIZ.map((r,i)=>mkQuiz('bq'+(i+1),r[0],r[1],r.slice(2),20,'b')),...BUILTIN_QUIZ2.map((r,i)=>mkQuiz('bq2_'+(i+1),r[0],r[2],r[4],20,'b',{en:{cat:r[1],q:r[3],a:r[5]}})),...BUILTIN_PIC.map(picQ),...BUILTIN_PICS2.map((r,i)=>mkQuiz('bp2_'+(i+1),r[0],t('pc_q'),[r[2]],20,'b',{emo:r[1],alt:r.slice(3)})),...flagPics(),...QPACK.map(packQ),...BUILTIN_HUROOF.map(hfQ),...BUILTIN_ORDER.map(ordQ),...(rem.quiz||[]).map(x=>({...x,src:'r'})),...(loc.quiz||[]).map(x=>({...x,src:'l'}))];
+  BANK.quiz=[...BUILTIN_QUIZ.map((r,i)=>mkQuiz('bq'+(i+1),r[0],r[1],r.slice(2),20,'b')),...BUILTIN_QUIZ2.map((r,i)=>mkQuiz('bq2_'+(i+1),r[0],r[2],r[4],20,'b',{en:{cat:r[1],q:r[3],a:r[5]}})),...BUILTIN_PIC.map(picQ),...BUILTIN_PICS2.map((r,i)=>mkQuiz('bp2_'+(i+1),r[0],t('pc_q'),[r[2]],20,'b',{emo:r[1],alt:r.slice(3)})),...flagPics(),...QPACK.map(packQ),...CSHAPES.map(shapePic).filter(Boolean),...BUILTIN_HUROOF.map(hfQ),...BUILTIN_ORDER.map(ordQ),...(rem.quiz||[]).map(x=>({...x,src:'r'})),...(loc.quiz||[]).map(x=>({...x,src:'l'}))];
   qzAuto();
   BANK.deceit=[...BUILTIN_DECEIT.map((r,i)=>mkDeceit('bd'+(i+1),r[0],r[1],r[2],r[3].split('|'),r[4]?r[4].split('|'):[],'b')),...(rem.deceit||[]).map(x=>({...x,src:'r'})),...(loc.deceit||[]).map(x=>({...x,src:'l'}))];
   ['quiz','deceit'].forEach(k=>{const over=new Set(BANK[k].filter(q=>q.src!=='b').map(q=>q.id));
@@ -1773,6 +1781,12 @@ const BUILT_IDS=new Set();
 /* the big question pack (qpack.json, shipped with the site and the app): [id, category, level 1 easy · 2 medium · 3 hard, question, [answer, wrong…], question EN, [answer EN, wrong EN…]]
    hard questions give double points and 30 seconds */
 let QPACK=[];
+/* country outlines (shapes.json, from the map data): a picture category «أشكال الدول» */
+let CSHAPES=[];
+const shapePic=r=>{const c=COUNTRIES.find(x=>x[0]===r[0]);if(!c||!c[2])return null;const pad=12,vb=`${-pad} ${-pad} ${r[2]+pad*2} ${r[3]+pad*2}`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}"><path d="${r[1]}" fill="#22B573" stroke="#0E6B43" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/></svg>`;
+  const q=mkQuiz('bs_'+r[0],'أشكال الدول',t('pk_q'),[c[2]],20,'b',{qt:'type',alt:[c[3],c[2].replace(/^ال/,'')].filter(Boolean)});q.img='data:image/svg+xml,'+encodeURIComponent(svg);return q};
+fetch('shapes.json').then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a)||!a.length)return;CSHAPES=a;CCSHAPES.forEach(r=>BUILT_IDS.add('bs_'+r[0]));loadBank()}).catch(()=>{});
 const packQ=r=>mkQuiz(r[0],r[1],r[3],r[4],0,'b',{t:r[2]===3?30:20,x2:r[2]===3,lv:r[2],en:r[5]?{q:r[5],a:r[6]}:null});
 fetch('qpack.json').then(r=>r.ok?r.json():[]).then(a=>{if(!Array.isArray(a)||!a.length)return;QPACK=a;QPACK.forEach(r=>BUILT_IDS.add(r[0]));loadBank();if(['home','games','setup'].includes(current))go(current,params)}).catch(()=>{});
 /* A multiple-choice question that only has its correct answer borrows wrong options from the answers of
@@ -2872,6 +2886,105 @@ async function waitRemotes(id,fmt){const rem=M.players.filter(p=>p.remote);if(!r
   return alive(id)}
 
 /* ---------- Games 5 & 9: sequence engine ---------- */
+/* ---------- three memory games: أين اختفى الشيء؟ · ترتيب الأشكال · الكلمات المخفية ----------
+   Every player gets the same challenge (same seed); on one phone they take turns, in rooms each plays on their own phone
+   and the scores are compared at the end. */
+async function memRun(id,play,botScore,maxScore,unit){
+  if(M.tvHost)return memTvSim(id);
+  const seed=Math.floor(grnd()*2**31),humans=M.players.filter(p=>!p.isBot&&!p.remote).length;
+  M.players.forEach(p=>{p.score=0;p.scoreText='–'});
+  gameShell();const board=$('#gboard'),foot=$('#gfoot');renderPlayers();
+  const start=M.cur,turnList=M.net?[M.players.findIndex(p=>p.isMe)]:M.players.map((_,k)=>(start+k)%M.players.length);let mine=0;
+  for(let k=0;k<turnList.length;k++){const pi=turnList[k];M.cur=pi;renderPlayers();const p=M.players[pi];if(!alive(id))return;
+    if(p.isBot){status(t('botPlaying',esc(p.name)));await sleep(1500+rnd()*1200);if(!alive(id))return;p.score=botScore(p.skill||.6);p.scoreText=p.score;renderPlayers();continue}
+    if(humans>1||k===0){status(humans>1?t('handoff',esc(p.name)):t('tapStart'));board.innerHTML='';await new Promise(r=>{foot.innerHTML=`<button class="btn primary" id="ho">${humans>1?t('handoffGo',esc(p.name)):t('start')}</button>`;$('#ho').onclick=r});foot.innerHTML='';if(!alive(id))return}
+    const sc=await play(board,mulberry(seed),v=>{p.score=v;p.scoreText=v;renderPlayers()});if(sc==null||!alive(id))return;
+    p.score=sc;p.scoreText=sc;renderPlayers();mine=sc;if(M.net)NET.setRes(sc,String(sc));
+    board.innerHTML=`<div class="tv-center"><b class="tv-big tnum">${sc}</b><p class="tv-sub">${t('pts')}</p></div>`;await sleep(1300)}
+  if(M.net&&!await waitRemotes(id,v=>String(v)))return;
+  if(M.solo)finish({perf:clamp(mine/maxScore,0,1),metric:mine,line:`${mine} ${t('pts')}`});
+  else finish({order:M.players.map(p=>({p,val:outVal(p,p.score),txt:p.score}))})}
+const memPick=(R,a)=>a[Math.floor(R()*a.length)];
+const memShuf=(R,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* waits for a tap on sel inside el, or the time limit; resolves the element or null */
+function memTap(id,el,sel,secs){return new Promise(res=>{let done=false;const t0=performance.now();
+  const tick=()=>{if(done)return;if(!alive(id)){done=true;res(null);return}const left=secs-(performance.now()-t0)/1000,bar=$('#mbar',el);if(bar)bar.style.width=Math.max(0,left/secs*100)+'%';
+    if(left<=0){done=true;el.onclick=null;res(null)}else requestAnimationFrame(tick)};requestAnimationFrame(tick);
+  el.onclick=e=>{const b=e.target.closest(sel);if(!b||done||b.disabled)return;done=true;el.onclick=null;res({b,left:Math.max(0,secs-(performance.now()-t0)/1000)})}})}
+async function memShow(id,el,secs){const t0=performance.now();while(alive(id)){const l=secs-(performance.now()-t0)/1000,bar=$('#mbar',el);if(bar)bar.style.width=Math.max(0,l/secs*100)+'%';if(l<=0)break;await sleep(50)}return alive(id)}
+
+/* أين اختفى الشيء؟ — look at the objects, then find what vanished, what is new, or what moved */
+const VN_OBJ=['🍎','🚗','⚽','🎸','📚','🕰️','🔑','🎁','☂️','👓','🧸','🪴','🎈','📷','🧃','🍕','🐱','🐶','🦆','🚲','✈️','⌚','💡','🎩','🧦','🥕','🍩','🛼','🎺','🪁','🧲','🔔','🪑','🧯','🍉','🐟','🦋','🌵','🏀','🎲'];
+async function gVanish(){const id=M.id,d=M.diff,ROUNDS=8;
+  const play=async(board,R,live)=>{let sc=0;
+    for(let r=0;r<ROUNDS;r++){if(!alive(id))return null;const cols=d.n<=6?3:4,cells=cols*Math.ceil((d.n+3)/cols),pos=memShuf(R,[...Array(cells).keys()]),items=memShuf(R,VN_OBJ).slice(0,d.n+1);
+      const grid=new Array(cells).fill(null);items.slice(0,d.n).forEach((o,i)=>grid[pos[i]]=o);const extra=items[d.n];
+      const draw=(g,tap)=>`<div class="vn-grid" style="--c:${cols}">${g.map((o,i)=>`<button class="vn-c" data-k="${i}" ${tap?'':'disabled'}>${o||''}</button>`).join('')}</div>`;
+      status(t('round',r+1)+' · '+t('vn_look'));board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div>${draw(grid,false)}`;
+      if(!await memShow(id,board,d.view))return null;
+      board.innerHTML=`<div class="vn-grid" style="--c:${cols}">${grid.map(()=>'<span class="vn-c blank"></span>').join('')}</div>`;await sleep(700);if(!alive(id))return null;
+      const kind=memPick(R,['gone','added','moved']),g2=grid.slice();let ans;
+      const filled=g2.map((o,i)=>o?i:-1).filter(i=>i>=0),empty=g2.map((o,i)=>o?-1:i).filter(i=>i>=0);
+      if(kind==='gone'){const k=memPick(R,filled);ans=g2[k];g2[k]=null}
+      else if(kind==='added'){const k=memPick(R,empty);g2[k]=extra;ans=k}
+      else{const a=memPick(R,filled),b=memPick(R,empty);g2[b]=g2[a];g2[a]=null;ans=b}
+      if(kind==='gone'){const opts=memShuf(R,[ans,...memShuf(R,VN_OBJ.filter(o=>!grid.includes(o))).slice(0,3)]);
+        status(t('vn_gone'));board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div>${draw(g2,false)}<p class="hj-sub">${t('vn_gone')}</p><div class="vn-opts">${opts.map((o,k)=>`<button class="vn-o" data-k="${k}">${o}</button>`).join('')}</div>`;
+        const h=await memTap(id,board,'.vn-o',10);if(!alive(id))return null;const ok=h&&opts[+h.b.dataset.k]===ans;
+        $$('.vn-o',board).forEach((b,k)=>{b.disabled=true;if(opts[k]===ans)b.classList.add('ok');else if(h&&b===h.b)b.classList.add('bad')});
+        if(ok)sc+=10+Math.round(h.left);sfx(ok?'good':'bad')}
+      else{status(t(kind==='added'?'vn_added':'vn_moved'));board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div>${draw(g2,true)}<p class="hj-sub">${t(kind==='added'?'vn_added':'vn_moved')}</p>`;
+        const h=await memTap(id,board,'.vn-c',10);if(!alive(id))return null;const ok=h&&+h.b.dataset.k===ans;
+        $$('.vn-c',board).forEach(b=>b.disabled=true);board.querySelector(`[data-k="${ans}"]`).classList.add('ok');if(h&&!ok)h.b.classList.add('bad');
+        if(ok)sc+=10+Math.round(h.left);sfx(ok?'good':'bad')}
+      live(sc);await sleep(1300)}
+    return sc};
+  return memRun(id,play,s=>Math.round(ROUNDS*(s*.9)*(10+5*s)),ROUNDS*16)}
+
+/* ترتيب الأشكال — remember the row of shapes, then put them back in the same order; the row grows */
+const SH_SVG={c:'<circle cx="12" cy="12" r="9"/>',s:'<rect x="3.5" y="3.5" width="17" height="17" rx="2"/>',t:'<path d="M12 3l9.5 17h-19z"/>',d:'<path d="M12 2l9 10-9 10-9-10z"/>',h:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',x:'<path d="M12 2.5l2.8 6 6.6.7-5 4.4 1.4 6.5L12 16.8 6.2 20.1l1.4-6.5-5-4.4 6.6-.7z"/>'};
+const SH_COL=['#FF5A5F','#3D8BFF','#22B573','#FFC23D','#9D6BFF'];
+const shHtml=s=>`<svg viewBox="0 0 24 24" class="sh-i"><g fill="${SH_COL[s[1]]}">${SH_SVG[s[0]]}</g></svg>`;
+async function gShapes(){const id=M.id,d=M.diff,ROUNDS=8;
+  const play=async(board,R,live)=>{let sc=0;
+    for(let r=0;r<ROUNDS;r++){if(!alive(id))return null;const L=Math.min(9,d.start+Math.floor(r/2)),all=[];
+      Object.keys(SH_SVG).forEach(k=>SH_COL.forEach((_,c)=>all.push([k,c])));const row=memShuf(R,all).slice(0,L);
+      status(t('round',r+1)+' · '+t('sh_look',L));board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div><div class="sh-row">${row.map(shHtml).join('')}</div>`;
+      if(!await memShow(id,board,L*d.per))return null;
+      const pool=memShuf(R,row.map((s,i)=>i));let got=0,fail=false;
+      board.innerHTML=`<p class="hj-sub">${t('sh_put')}</p><div class="sh-row slots">${row.map(()=>'<span class="sh-slot"></span>').join('')}</div><div class="sh-pool">${pool.map(i=>`<button class="sh-b" data-k="${i}">${shHtml(row[i])}</button>`).join('')}</div><div class="qtimer"><i id="mbar"></i></div>`;
+      const t0=performance.now(),lim=4+L*2.2;
+      while(got<L){const h=await memTap(id,board,'.sh-b',Math.max(.5,lim-(performance.now()-t0)/1000));if(!alive(id))return null;
+        if(!h){fail=true;break}const k=+h.b.dataset.k;
+        if(k===got){h.b.disabled=true;h.b.classList.add('used');board.querySelectorAll('.sh-slot')[got].innerHTML=shHtml(row[k]);got++;sfx('tap')}
+        else{h.b.classList.add('bad');fail=true;break}}
+      if(fail){sfx('bad');board.querySelectorAll('.sh-slot').forEach((el,i)=>{if(i>=got){el.innerHTML=shHtml(row[i]);el.classList.add('miss')}});sc+=got*2}
+      else{sfx('good');sc+=L*5+Math.round(Math.max(0,lim-(performance.now()-t0)/1000))}
+      live(sc);await sleep(1500)}
+    return sc};
+  return memRun(id,play,s=>Math.round(ROUNDS*(d.start+2)*5*(s*.85)),ROUNDS*(d.start+2)*7)}
+
+/* الكلمات المخفية — read the words, they disappear, then answer questions about them */
+const WD_AR='تفاحة قمر بحر شمس كتاب قلم باب نافذة سيارة طائرة قطار مدرسة حديقة وردة شجرة جبل نهر مطر ثلج نار غيمة نجمة سمكة قطة حصان عصفور فراشة ساعة مفتاح كرسي طاولة هاتف مصباح سرير مرآة حقيبة حذاء قبعة خبز حليب عسل ليمون موز عنب زيتون جزر بطيخ مطبخ ملعب سوق مستشفى مكتبة جسر برج قلعة صحراء غابة جزيرة بحيرة شاطئ مدينة قرية طريق سفينة دراجة صاروخ كاميرا رسالة هدية بالون مظلة شمعة جرس طبل غيتار'.split(' ');
+const WD_EN='apple moon sea sun book pen door window car plane train school garden rose tree mountain river rain snow fire cloud star fish cat horse bird butterfly clock key chair table phone lamp bed mirror bag shoe hat bread milk honey lemon banana grape olive carrot melon kitchen stadium market hospital library bridge tower castle desert forest island lake beach city village road ship bike rocket camera letter gift balloon umbrella candle bell drum guitar'.split(' ');
+async function gWords(){const id=M.id,d=M.diff,ROUNDS=4,QN=3;
+  const play=async(board,R,live)=>{let sc=0;const W=L()?WD_EN:WD_AR,ord=n=>t('wd_n'+n);
+    for(let r=0;r<ROUNDS;r++){if(!alive(id))return null;const words=memShuf(R,W).slice(0,d.n);
+      status(t('round',r+1)+' · '+t('wd_read'));board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div><ol class="wd-list">${words.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`;
+      if(!await memShow(id,board,d.n*d.per))return null;
+      const kinds=memShuf(R,['pos','seen','first','last','pos','seen']).slice(0,QN);
+      for(const k of kinds){let q,opts,ans;
+        if(k==='seen'){const yes=R()<.5,w=yes?memPick(R,words):memPick(R,W.filter(x=>!words.includes(x)));q=t('wd_seen',w);opts=[t('wd_yes'),t('wd_no')];ans=yes?0:1}
+        else{const i=k==='first'?0:k==='last'?words.length-1:Math.floor(R()*words.length);q=k==='first'?t('wd_first'):k==='last'?t('wd_last'):t('wd_pos',i+1);
+          const o=memShuf(R,[words[i],...memShuf(R,words.filter((_,j)=>j!==i)).slice(0,3)]);opts=o;ans=o.indexOf(words[i])}
+        board.innerHTML=`<div class="qtimer"><i id="mbar"></i></div><p class="hj-sub" style="font-size:18px;margin:10px 0">${esc(q)}</p><div class="vn-opts words">${opts.map((o,j)=>`<button class="vn-o" data-k="${j}">${esc(o)}</button>`).join('')}</div>`;
+        const h=await memTap(id,board,'.vn-o',10);if(!alive(id))return null;const ok=h&&+h.b.dataset.k===ans;
+        $$('.vn-o',board).forEach((b,j)=>{b.disabled=true;if(j===ans)b.classList.add('ok');else if(h&&b===h.b)b.classList.add('bad')});
+        if(ok)sc+=10+Math.round(h.left);sfx(ok?'good':'bad');live(sc);await sleep(1000)}
+      board.innerHTML=`<ol class="wd-list done">${words.map(w=>`<li>${esc(w)}</li>`).join('')}</ol>`;await sleep(1600)}
+    return sc};
+  return memRun(id,play,s=>Math.round(ROUNDS*QN*s*.9*(10+5*s)),ROUNDS*QN*17)}
+
 async function gSequence(isLoc){
   if(M.tvHost)return memTvSim(M.id);
   const id=M.id,d=M.diff,n=isLoc?d.grid*d.grid:4,speed=isLoc?560:d.speed;
