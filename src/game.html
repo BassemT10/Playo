@@ -790,13 +790,13 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 .wr-svg{width:min(100%,460px);display:block;margin:6px auto;touch-action:manipulation;direction:ltr}
 .wr-c{fill:var(--surface)}.wr-c.gm{fill:color-mix(in srgb,var(--accent) 28%,var(--surface))}.wr-c.gc{fill:color-mix(in srgb,var(--accent) 45%,var(--surface))}
 .wr-mv{fill:var(--accent);opacity:.75}
-.wr-w{fill:#F4E6C8;stroke:#7A5B2E;stroke-width:.3}.wr-w.pv{fill:var(--good);opacity:.85}.wr-w.pv.bad{fill:var(--bad)}
+.wr-w{fill:#F4E6C8;stroke:#7A5B2E;stroke-width:.3}.wr-w.pv{fill:var(--good);opacity:.8}.wr-w.pv.bad{fill:var(--bad)}
 .wr-p{stroke:#fff;stroke-width:.6}.wr-p.on{stroke:var(--accent);stroke-width:1}
 .wr-bar{display:flex;align-items:center;gap:8px;justify-content:space-between;min-height:34px}.wr-bar .seg{flex:1;max-width:260px}.wr-bar b{font-size:20px;min-width:30px;text-align:center}.wr-bar b.low{color:var(--bad)}
 .wr-tray{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}.wr-pieces{display:flex;gap:8px}
 .wr-piece{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:var(--surface);border:2px solid transparent;color:var(--text);font:inherit;font-weight:700;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 .wr-piece.sel{border-color:var(--accent)}.wr-piece[disabled]{opacity:.4;cursor:default}
-.wr-piece i{display:block;background:#F4E6C8;border:1px solid #7A5B2E;border-radius:3px}.wr-piece.h i{width:36px;height:8px}.wr-piece.v i{width:8px;height:36px}
+.wr-piece i{display:block;background:var(--wc,#F4E6C8);border:1px solid #7A5B2E;border-radius:3px}.wr-piece.h i{width:36px;height:8px}.wr-piece.v i{width:8px;height:36px}
 .wr-ghost{position:fixed;z-index:80;pointer-events:none;background:#F4E6C8;border:1px solid #7A5B2E;border-radius:4px;opacity:.9;transform:translate(-50%,-50%)}
 .wr-okslot{min-height:48px;margin-top:6px}
 .wr-legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-weight:800;font-size:13px}.wr-legend span{opacity:.7}.wr-legend span.on{opacity:1;text-decoration:underline}
@@ -4193,7 +4193,7 @@ function wrWallOk(s,w){const [x,y,o]=w;if(x<1||y<1||x>=s.N||y>=s.N)return false;
 /* returns the next state, or null when the move is not allowed */
 function wrApply(s,i,mv){if(s.win>=0||i!==s.turn||!mv)return null;let n;
   if(mv.t==='m'){if(!wrMoves(s,i).some(([x,y])=>x===mv.x&&y===mv.y))return null;n={...s,pos:s.pos.map((p,j)=>j===i?[mv.x,mv.y]:p)};if(wrIsGoal(n,i,mv.x,mv.y))n.win=i}
-  else if(mv.t==='w'){const w=[mv.x,mv.y,mv.o==='v'?'v':'h'];if(s.left[i]<=0||!wrWallOk(s,w))return null;n={...s,walls:s.walls.concat([w]),left:s.left.map((l,j)=>j===i?l-1:l)}}
+  else if(mv.t==='w'){const w=[mv.x,mv.y,mv.o==='v'?'v':'h',i];if(s.left[i]<=0||!wrWallOk(s,w))return null;n={...s,walls:s.walls.concat([w]),left:s.left.map((l,j)=>j===i?l-1:l)}}
   else return null;
   n.last={i,...mv};n.k=s.k+1;if(n.win<0)n.turn=(s.turn+1)%s.pos.length;return n}
 /* computer player: walk the shortest path, or wall off whoever is closest to winning */
@@ -4209,12 +4209,12 @@ function wrSvg(s,me,ui){const N=s.N,C=10,moves=ui&&ui.moves||[],pv=ui&&ui.previe
   const cells=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const gi=s.goal.findIndex((g,i)=>wrIsGoal(s,i,x,y));const goalMe=me>=0&&wrIsGoal(s,me,x,y);
     cells.push(`<rect x="${x*C+.6}" y="${y*C+.6}" width="${C-1.2}" height="${C-1.2}" rx="1.6" class="wr-c${goalMe?' gm':gi>=0&&s.mode==='four'?' gc':''}"/>`)}
   const mv=moves.map(([x,y])=>`<circle cx="${x*C+5}" cy="${y*C+5}" r="1.8" class="wr-mv"/>`).join('');
-  const wall=(w,cls)=>w[2]==='h'?`<rect x="${(w[0]-1)*C+.4}" y="${w[1]*C-.9}" width="${2*C-.8}" height="1.8" rx=".9" class="${cls}"/>`:`<rect x="${w[0]*C-.9}" y="${(w[1]-1)*C+.4}" width="1.8" height="${2*C-.8}" rx=".9" class="${cls}"/>`;
+  const wall=(w,cls,col)=>{const f=col?` style="fill:${col}"`:'';return w[2]==='h'?`<rect x="${(w[0]-1)*C+.4}" y="${w[1]*C-.9}" width="${2*C-.8}" height="1.8" rx=".9" class="${cls}"${f}/>`:`<rect x="${w[0]*C-.9}" y="${(w[1]-1)*C+.4}" width="1.8" height="${2*C-.8}" rx=".9" class="${cls}"${f}/>`};
   const pawns=s.pos.map((p,i)=>`<circle cx="${p[0]*C+5}" cy="${p[1]*C+5}" r="3.4" fill="${WR_COL[i]}" class="wr-p${i===s.turn&&s.win<0?' on':''}${i===me?' me':''}"/>`).join('');
-  return`<svg class="wr-svg" viewBox="-1 -1 ${N*C+2} ${N*C+2}" id="wrsvg">${cells.join('')}${mv}${s.walls.map(w=>wall(w,'wr-w')).join('')}${pv?wall(pv,'wr-w pv'+(pv.ok?'':' bad')):''}${pawns}</svg>`}
+  return`<svg class="wr-svg" viewBox="-1 -1 ${N*C+2} ${N*C+2}" id="wrsvg">${cells.join('')}${mv}${s.walls.map(w=>wall(w,'wr-w',WR_COL[w[3]])).join('')}${pv?wall(pv,'wr-w pv'+(pv.ok?'':' bad'),pv.ok&&me>=0?WR_COL[me]:null):''}${pawns}</svg>`}
 const wrStatus=(s,names,me)=>s.win>=0?t('wr_won',names[s.win]):s.turn===me?t('wr_yourTurn'):t('wr_turnOf',names[s.turn]);
 /* the board area keeps one fixed layout (bar, board, wall tray, button slot) on every turn so the page never jumps */
-const wrTray=(s,me,dis)=>`<div class="wr-tray"><span class="small muted">${t('wr_dragWall')} · 🧱${me>=0?s.left[me]:0}</span><div class="wr-pieces">${['h','v'].map(o=>`<button class="wr-piece ${o}" data-wo="${o}" ${dis||me<0||s.left[me]<=0?'disabled':''}><i></i><span>${t(o==='h'?'wr_wallH':'wr_wallV')}</span></button>`).join('')}</div></div>`;
+const wrTray=(s,me,dis)=>`<div class="wr-tray"><span class="small muted">${t('wr_dragWall')} · 🧱${me>=0?s.left[me]:0}</span><div class="wr-pieces">${['h','v'].map(o=>`<button class="wr-piece ${o}" style="--wc:${me>=0?WR_COL[me]:'#F4E6C8'}" data-wo="${o}" ${dis||me<0||s.left[me]<=0?'disabled':''}><i></i><span>${t(o==='h'?'wr_wallH':'wr_wallV')}</span></button>`).join('')}</div></div>`;
 const wrIdle=(s,me,msg)=>`<div class="wr-bar"><span class="small">${msg||''}</span><b class="tnum"></b></div><div>${wrSvg(s,me)}</div>${wrTray(s,me,true)}<div class="wr-okslot"></div>`;
 /* one turn on this phone; resolves a move (or null on time-out).
    Move: tap a dot. Wall: drag a horizontal or vertical wall from the tray onto the board (it snaps to the nearest gap),
@@ -4255,12 +4255,12 @@ async function gWall(){
   while(M.players.length<np)M.players.push({id:'bot'+M.players.length,name:t('hf_cpu')+(np>2?' '+M.players.length:''),avatar:'🤖',col:PCOL[M.players.length%4],isBot:true,skill:.6,score:0});
   M.players=M.players.slice(0,np);M.solo=false;M.showTurn=false;
   let s=wrInit(d.mode,d.walls,np);const names=M.players.map(p=>p.isMe?t('youTag'):p.name),me=M.players.findIndex(p=>p.isMe);
-  gameShell();M.players.forEach((p,i)=>{p.col=WR_COL[i];p.scoreText=t('wr_steps',arN(wrDist(s,i),'خطوات','خطوة','steps'))});renderPlayers();const board=$('#gboard'),foot=$('#gfoot');
+  gameShell();M.players.forEach((p,i)=>{p.col=WR_COL[i];p.scoreText=t('wr_steps',arN(wrDist(s,i),'خطوات','خطوة','steps'))+' · 🧱'+s.left[i]});renderPlayers();const board=$('#gboard'),foot=$('#gfoot');
   while(s.win<0){status(wrStatus(s,names,me));foot.innerHTML='';
     let mv;if(s.turn===me){mv=await wrTurn(board,s,me,id);if(!alive(id))return;if(!mv)mv=wrBot(s,me,0)}
     else{board.innerHTML=wrIdle(s,me,wrStatus(s,names,me));await sleep(650);if(!alive(id))return;mv=wrBot(s,s.turn,M.players[s.turn].skill)}
     const n=wrApply(s,s.turn,mv)||wrApply(s,s.turn,wrBot(s,s.turn,0));if(!n)break;s=n;if(mv.t==='w')sfx('tap');
-    M.players.forEach((p,i)=>p.scoreText=t('wr_steps',arN(wrDist(s,i),'خطوات','خطوة','steps')));renderPlayers()}
+    M.players.forEach((p,i)=>p.scoreText=t('wr_steps',arN(wrDist(s,i),'خطوات','خطوة','steps'))+' · 🧱'+s.left[i]);renderPlayers()}
   board.innerHTML=wrIdle(s,me,wrStatus(s,names,me));status(wrStatus(s,names,me));if(s.win===me&&typeof confetti==='function')confetti();await sleep(1600);
   finish({order:M.players.map((p,i)=>({p,val:i===s.win?100:-wrDist(s,i),txt:i===s.win?t('wr_winTag'):t('wr_steps',arN(wrDist(s,i),'خطوات','خطوة','steps'))}))})}
 
