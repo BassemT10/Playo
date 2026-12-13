@@ -342,6 +342,11 @@ table.lb tr:last-child td{border-bottom:0}
 .f4-need{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:8px;background:var(--uc);color:#fff;font-size:12px;font-weight:800}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
+.tour-br{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;align-items:flex-start}.tour-col{flex:0 0 190px;display:flex;flex-direction:column;gap:8px}.tour-col h4{margin:0;font-size:14px;color:var(--muted)}
+.tour-m{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--card,rgba(255,255,255,.03))}.tour-m.me{border-color:var(--accent)}
+.tour-p{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tour-p.win{font-weight:800;color:var(--good)}.tour-p.lose{opacity:.5;text-decoration:line-through}
+.tour-draw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tour-seat{border:1px solid var(--line);border-radius:10px;padding:7px 8px;background:transparent;color:inherit;font:inherit;font-size:14px;text-align:start;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tour-seat.empty{border-style:dashed;color:var(--muted)}.tour-seat.on{outline:3px solid var(--accent);outline-offset:1px}.tour-champ{border:2px solid var(--accent)}
 .drop-hint{font-size:12px;color:var(--muted);text-align:center}
 .pc-img{width:86%;height:86%;object-fit:contain;border-radius:8px}.chip-img{width:18px;height:18px;object-fit:cover;border-radius:4px;vertical-align:middle}.chip-img.lg{width:30px;height:30px}
 .ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.ps-it{position:relative}.ps-it img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block}.ps-it button{position:absolute;top:2px;inset-inline-end:2px;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:6px;width:20px;height:20px;font-size:11px;cursor:pointer}
@@ -893,6 +898,88 @@ const L=()=>settings.lang==='en'?1:0;
 /* ========= i18n ========= */
 const STR={
 app:['Rijo','Rijo'],
+to_title:['البطولات','Tournaments'],
+to_tileD:['نظّم بطولة خروج المغلوب أو انضم إليها','Run or join a knockout tournament'],
+to_about:['بطولات خروج المغلوب: الفائز في كل مباراة يتأهل حتى يبقى بطل واحد. التنظيم للمشتركين (Plus حتى 16 لاعباً، Premium حتى 64)، والانضمام متاح للجميع بالكود أو الرابط.','Knockout tournaments: the winner of each match goes through until one champion is left. Subscribers organise them (Plus up to 16 players, Premium up to 64); anyone can join with the code or link.'],
+to_new:['بطولة جديدة','New tournament'],
+to_join:['انضم إلى بطولة بكود','Join a tournament with a code'],
+to_open:['فتح','Open'],
+to_mine:['بطولاتي','My tournaments'],
+to_none:['لا توجد بطولات بعد. أنشئ واحدة، أو انضم بالكود الذي يرسله لك المنظم.','No tournaments yet. Create one, or join with the code the organiser sends you.'],
+to_loading:['جارٍ التحميل…','Loading…'],
+to_needAcc:['سجّل الدخول أولاً لتشارك في البطولات','Sign in first to take part in tournaments'],
+to_noSrv:['البطولات تحتاج الاتصال بالخادم','Tournaments need the server connection'],
+to_name:['اسم البطولة','Tournament name'],
+to_namePh:['بطولة الأصدقاء','Friends cup'],
+to_game:['اللعبة','Game'],
+to_size:['عدد اللاعبين في كل مباراة','Players in each match'],
+to_sizeNote:['الفائز في كل مباراة يتأهل للدور التالي، والباقون يخرجون','The winner of each match goes through; the others are out'],
+to_max:['أقصى عدد للاعبين في البطولة','Most players in the tournament'],
+to_capNote:['من 3 إلى {0} لاعباً','From 3 to {0} players'],
+to_capUp:['Premium يسمح حتى 64 لاعباً','Premium allows up to 64 players'],
+to_play:['سأشارك باللعب أيضاً','I will play too'],
+to_create:['إنشاء البطولة','Create tournament'],
+to_code:['كود البطولة','Tournament code'],
+to_shareTxt:['انضم إلى بطولتي «{0}» في {1}','Join my tournament "{0}" in {1}'],
+to_s_open:['التسجيل مفتوح','Open for entries'],
+to_s_running:['جارية','In progress'],
+to_s_done:['انتهت','Finished'],
+to_nOf:['{0}/{1} لاعبين','{0}/{1} players'],
+to_inMatch:['{0} في كل مباراة','{0} per match'],
+to_ko:['خروج المغلوب','knockout'],
+to_players:['اللاعبون','Players'],
+to_noPlayers:['لم ينضم أحد بعد. شارك الكود أو الرابط.','Nobody has joined yet. Share the code or the link.'],
+to_joinBtn:['انضم إلى البطولة','Join the tournament'],
+to_leave:['انسحب من البطولة','Leave the tournament'],
+to_full:['البطولة ممتلئة','The tournament is full'],
+to_waitStart:['أنت مسجّل. تبدأ البطولة عندما يجري المنظم القرعة.','You are in. The tournament starts when the organiser makes the draw.'],
+to_organizer:['أنت المنظم','You organise it'],
+to_drawBtn:['إجراء القرعة','Make the draw'],
+to_need3:['تحتاج 3 لاعبين على الأقل','At least 3 players are needed'],
+to_drawT:['القرعة','The draw'],
+to_drawHint:['لا تعجبك؟ أعد القرعة، أو رتّبها بنفسك: اضغط على لاعب ثم على لاعب آخر أو خانة فارغة لتبديل مكانهما.','Not happy with it? Redraw, or arrange it yourself: tap a player, then another player or an empty seat, to swap them.'],
+to_redraw:['إعادة القرعة','Redraw'],
+to_empty:['خانة فارغة','Empty seat'],
+to_start:['ابدأ البطولة','Start the tournament'],
+to_startQ:['بعد البدء لا يمكن تغيير القرعة أو إضافة لاعبين. نبدأ؟','After the start the draw and the players cannot change. Start?'],
+to_match:['المباراة {0}','Match {0}'],
+to_bye:['تأهل مباشر','Straight through'],
+to_wait:['بانتظار المتأهلين','Waiting for winners'],
+to_ready:['جاهزة للعب','Ready to play'],
+to_final:['النهائي','Final'],
+to_semi:['نصف النهائي','Semi-finals'],
+to_quarter:['ربع النهائي','Quarter-finals'],
+to_round:['الدور {0}','Round {0}'],
+to_yourMatch:['مباراتك جاهزة!','Your match is ready!'],
+to_yourMatchD:['ضد {0}. ادخل الغرفة، وتبدأ المباراة وحدها عند حضور الجميع.','Against {0}. Enter the room; the match starts by itself when everyone is there.'],
+to_playBtn:['ادخل مباراتك','Go to your match'],
+to_waitNext:['أنت في البطولة. بانتظار مباراتك التالية.','You are still in. Waiting for your next match.'],
+to_out:['خرجت من البطولة. تابع النتائج هنا.','You are out. Follow the results here.'],
+to_champ:['بطل البطولة','Champion'],
+to_youChamp:['أنت بطل البطولة! 🎉','You won the tournament! 🎉'],
+to_setWin:['تحديد الفائز','Set the winner'],
+to_setWinD:['استخدمه إذا لم يحضر لاعب أو لتصحيح نتيجة. الأدوار التالية تتغير تبعاً لذلك.','Use it when a player did not show up, or to correct a result. Later rounds follow.'],
+to_delete:['حذف البطولة','Delete tournament'],
+to_deleteQ:['حذف البطولة نهائياً؟','Delete this tournament for good?'],
+to_deleted:['تم حذف البطولة','Tournament deleted'],
+to_notFound:['لم أجد بطولة بهذا الكود','No tournament with this code'],
+to_badCode:['الكود يبدأ بحرف T ثم 6 خانات','The code is T followed by 6 characters'],
+to_tie:['تعادل! يجب أن يفوز لاعب واحد، أعيدوا المباراة.','A tie! One player has to win: play the match again.'],
+to_back:['العودة إلى البطولة','Back to the tournament'],
+to_roomNote:['مباراة في بطولة «{0}» — تبدأ وحدها عند حضور كل لاعبيها.','A match of the "{0}" tournament: it starts by itself when all its players are here.'],
+to_e_need_plan:['تنظيم البطولات للمشتركين في Plus أو Premium','Organising tournaments needs Plus or Premium'],
+to_e_cap:['هذا العدد أكبر مما تسمح به باقتك','That is more players than your plan allows'],
+to_e_too_many:['لديك 10 بطولات لم تنتهِ بعد','You already have 10 unfinished tournaments'],
+to_e_not_found:['لم أجد بطولة بهذا الكود','No tournament with this code'],
+to_e_started:['بدأت البطولة ولم يعد التسجيل ممكناً','The tournament has started; entries are closed'],
+to_e_full:['البطولة ممتلئة','The tournament is full'],
+to_e_banned:['حسابك موقوف','Your account is suspended'],
+to_e_not_owner:['هذا للمنظم فقط','Only the organiser can do this'],
+to_e_few:['تحتاج 3 لاعبين على الأقل','At least 3 players are needed'],
+to_e_bad:['القرعة غير صحيحة، أعد المحاولة','The draw is not valid, try again'],
+to_e_not_in_match:['أنت لست في هذه المباراة','You are not in this match'],
+to_e_not_started:['لم تبدأ البطولة بعد','The tournament has not started yet'],
+to_e_x:['تعذّر التنفيذ، حاول مرة أخرى','That did not work, try again'],
 vc_hint:['🎤 الدردشة الصوتية متاحة في هذه الغرفة — اضغط الميكروفون لتتكلم','🎤 Voice chat is on in this room — tap the mic to talk'],
 vc_micOn:['افتح الميكروفون','Turn mic on'],vc_micOff:['أغلق الميكروفون','Turn mic off'],
 vc_spkOn:['تم تشغيل أصوات اللاعبين','Players\' voices on'],vc_spkOff:['تم كتم أصوات اللاعبين','Players\' voices muted'],
@@ -1922,7 +2009,7 @@ function ago(ts){const m=Math.floor((Date.now()-ts)/60000);if(m<1)return t('ago_
 
 /* ========= router ========= */
 let current='home',params={};
-const AD_SCREENS=new Set(['home','games','setup','profile','leaderboard','friends','settings','notifs','results','lobby','match']);
+const AD_SCREENS=new Set(['home','games','setup','profile','leaderboard','friends','settings','notifs','results','lobby','match','tours','tour']);
 function go(s,p){current=s;params=p||{};app.dataset.s=s;if(M&&s!=='game'){M.alive=false}document.body.classList.remove('tvm');
   const showAd=AD_SCREENS.has(s)&&!isPrem();document.body.classList.toggle('has-ad',showAd);$('#ad').hidden=!showAd;renderAd(showAd);
   (SCREENS[s]||SCREENS.home)(params);window.scrollTo(0,0)}
@@ -1959,10 +2046,10 @@ const myRank=scope=>lbRows(scope,'all',null,'points').find(r=>r.me).rank;
    The only thing sent is each player's own list of picks (in their presence),
    so all screens stay identical. Host starts games; nobody else has authority. */
 const NET={api:null,ok:false,pid:null,nr:null,code:null,isHost:false,peers:[],lobbyPeers:[],
-  cache:{},used:{},res:{},gone:{},waiters:[],myActs:[],game:null,lastGid:null,pending:null,autoStart:null,lobbyCfg:null,joinedAt:0,
+  cache:{},used:{},res:{},gone:{},waiters:[],myActs:[],game:null,lastGid:null,pending:null,autoStart:null,lobbyCfg:null,autoStartU:null,joinedAt:0,
   readyP:null};
 NET.pid=store.get('pid',null);if(!NET.pid){NET.pid=Math.random().toString(36).slice(2,12);store.set('pid',NET.pid)}
-const me0=()=>({pid:NET.pid,nm:profile?profile.name:'',av:profile?profile.avatar:'🙂',cc:profile?profile.country:''});
+const me0=()=>({pid:NET.pid,uid:ACC.user?ACC.user.id:null,nm:profile?profile.name:'',av:profile?profile.avatar:'🙂',cc:profile?profile.country:''});
 NET.readyP=new Promise(res=>{
   const u=window.claude&&window.claude.use;if(!u){res(false);return}
   window.claude.use('room').then(r=>{if(!r){res(false);return}
@@ -1984,7 +2071,7 @@ NET.join=async function(code,asHost,cfg,autoReady){
   nr.onPeers(ch=>NET.onPeers(ch),()=>{});
   setTimeout(()=>{if(NET.nr!==nr)return;const all=NET.players(),h=all.find(x=>x.host),cap=(h&&h.lobby&&h.lobby.cap)||4,list=all.filter(x=>!(x.host&&x.tv));const i=list.findIndex(x=>x.pid===NET.pid);if(i>=cap){toast(t('roomFullT'));NET.leave();if(current==='lobby')go('home')}},2500);
   return true};
-NET.leave=async function(){const nr=NET.nr;NET.nr=null;NET.code=null;NET.isHost=false;NET.peers=[];NET.game=null;NET.autoStart=null;NET.waiters.forEach(w=>w.res('OUT'));NET.waiters=[];voiceSync();if(nr){try{await nr.leave()}catch(e){}}};
+NET.leave=async function(){const nr=NET.nr;NET.nr=null;NET.code=null;NET.isHost=false;NET.peers=[];NET.game=null;NET.autoStart=null;NET.autoStartU=null;NET.waiters.forEach(w=>w.res('OUT'));NET.waiters=[];voiceSync();if(nr){try{await nr.leave()}catch(e){}}};
 NET.set=patch=>{if(NET.nr)NET.nr.presence(patch).catch(()=>{})};
 NET.onPeers=function(ch){
   NET.peers=ch.peers;const list=NET.players();const now=Date.now();voiceSync();
@@ -1996,23 +2083,25 @@ NET.onPeers=function(ch){
   NET.pres={};list.forEach(x=>{NET.pres[x.pid]=x});
   if(NET.onTick)try{NET.onTick()}catch(e){console.error(e)}
   let host=list.find(x=>x.host);
-  if(!host&&list.length&&list[0].pid===NET.pid&&now-NET.joinedAt>3000){NET.isHost=true;NET.set({host:true,rdy:true,lobby:NET.lobbyCfg||{game:'stones',diffIdx:1,opts:{}}});toast(t('nowHost'));host=null}
+  if(!host&&list.length&&list[0].pid===NET.pid&&now-NET.joinedAt>3000){NET.isHost=true;NET.set({host:true,rdy:true,lobby:NET.lobbyCfg||{game:'stones',diffIdx:1,opts:{}}});if(!(NET.lobbyCfg&&NET.lobbyCfg.tour))toast(t('nowHost'));host=null}
   if(host&&host.pid!==NET.pid){
     NET.lobbyCfg=host.lobby||NET.lobbyCfg;
     if(Array.isArray(host.kick)&&host.kick.includes(NET.pid)){toast(t('kicked'));NET.leave();if(current!=='game')go('home');return}
     const hg=host.game;
     if(hg&&hg.gid!==NET.lastGid&&Array.isArray(hg.order)&&hg.order.some(o=>o.pid===NET.pid)){
       if(current==='game')NET.pending=hg;else{NET.lastGid=hg.gid;NET.startLocal(hg)}}}
+  if(NET.isHost&&NET.autoStartU&&!NET.game){const ids=list.map(x=>x.uid);if(NET.autoStartU.every(u=>ids.includes(u))){NET.autoStartU=null;setTimeout(()=>{if(NET.nr&&!NET.game)NET.hostStart()},1500)}}
   if(NET.isHost&&NET.autoStart){const need=NET.autoStart;if(need.every(pid=>list.some(x=>x.pid===pid))){NET.autoStart=null;setTimeout(()=>NET.hostStart(),600)}}
   if(current==='lobby'&&!NET._raf){NET._raf=requestAnimationFrame(()=>{NET._raf=0;if(current==='lobby'&&!params.demo)SCREENS.lobby({})})}
 };
 NET.hostStart=function(cfg){
   cfg=cfg||NET.lobbyCfg;if(!cfg)return;
   const cap=cfg.cap||(NET.lobbyCfg&&NET.lobbyCfg.cap)||4,tv=!!cfg.tv;
-  const order=shuffle(NET.players().filter(x=>!(tv&&x.pid===NET.pid)).slice(0,cap).map(x=>({pid:x.pid,nm:String(x.nm||'').slice(0,16),av:x.av||'🙂'})));if(tv&&!order.length)return;if(cfg.game==='spy'&&order.length<3){toast(t('sp_min3'));return}
+  const tourP=cfg.tour&&cfg.tour.p;   // a tournament match: only its own players, whoever else opened the room
+  const order=shuffle(NET.players().filter(x=>!(tv&&x.pid===NET.pid)&&(!tourP||tourP.includes(x.uid))).slice(0,cap).map(x=>({pid:x.pid,uid:x.uid||null,nm:String(x.nm||'').slice(0,16),av:x.av||'🙂'})));if(tourP&&order.length<2){toast(t('startNeed'));return}if(tv&&!order.length)return;if(cfg.game==='spy'&&order.length<3){toast(t('sp_min3'));return}
   const extra=cfg.opts&&cfg.opts.extraTurn!=null?cfg.opts.extraTurn:settings.extraTurn;
   const ho=hostOpts(cfg,extra);if(Array.isArray(ho.qids)&&!ho.qids.length&&!(ho.uqs&&ho.uqs.length))return;   // this section has run out (toast already shown)
-  const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...ho,tv}},order};
+  const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...ho,tv}},order,tour:cfg.tour||null};
   NET.lastGid=g.gid;NET.set({game:g,lobby:{...cfg,cap,tv}});
   if(tv&&g.cfg.game==='quiz'){NET.game=g;NET.cache={};NET.used={};NET.res={};NET.gone={};NET.pending=null;go('tv',{g})}else NET.startLocal(g)};
 NET.startLocal=function(g){
@@ -2078,13 +2167,15 @@ const roomLink=c=>ART_URL+'#r-'+c;
 let pendingJoin=null;
 {const m=/^#r-([A-Za-z0-9]{6})$/.exec(location.hash||'');if(m)pendingJoin=m[1].toUpperCase()}
 addEventListener('hashchange',()=>{const m=/^#r-([A-Za-z0-9]{6})$/.exec(location.hash||'');if(m&&profile){pendingJoin=m[1].toUpperCase();tryPendingJoin()}});
+let pendingTour=null;{const m=/^#t-(T[A-Za-z0-9]{6})$/i.exec(location.hash||'');if(m)pendingTour=m[1].toUpperCase()}
+addEventListener('hashchange',()=>{const m=/^#t-(T[A-Za-z0-9]{6})$/i.exec(location.hash||'');if(m&&profile)go('tour',{id:m[1].toUpperCase()})});
 async function tryPendingJoin(){if(!pendingJoin||!profile)return;const code=pendingJoin;pendingJoin=null;toast(t('joining',code));
   const ok=await NET.readyP;if(!ok||!NET.ok){noLiveModal();return}
   if(await NET.join(code,false,null,false))go('lobby',{})}
 function noLiveModal(){modal(`<h3 style="margin-bottom:10px">${t('noLiveT')}</h3><p class="muted">${ZKC.linkBase?t('noNet'):t('noLive')}</p><button class="btn block" style="margin-top:14px" data-ok>${t('ok')}</button>`,(m,close)=>{$('[data-ok]',m).onclick=close})}
 function joinModal(){modal(`<form id="jf" class="stack"><h3>${t('joinRoom')}</h3><input type="text" id="jc" maxlength="7" placeholder="AB12CD" dir="ltr" autocomplete="off" style="font-family:var(--f-display);font-size:26px;letter-spacing:.2em;text-align:center;text-transform:uppercase"><p class="small" id="je" style="color:var(--bad);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-x>${t('cancel')}</button><button class="btn primary" type="submit">${t('join')}</button></div></form>`,(m,close)=>{
   $('[data-x]',m).onclick=close;$('#jc',m).focus();
-  $('#jf',m).onsubmit=async e=>{e.preventDefault();if(/^G[A-Z0-9]{6}$/i.test($('#jc',m).value.trim())){close();openSetCode($('#jc',m).value);return}const c=$('#jc',m).value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$('#je',m).textContent=t('badCode');return}
+  $('#jf',m).onsubmit=async e=>{e.preventDefault();if(/^G[A-Z0-9]{6}$/i.test($('#jc',m).value.trim())){close();openSetCode($('#jc',m).value);return}if(/^T[A-Z0-9]{6}$/i.test($('#jc',m).value.trim())){close();go('tour',{id:$('#jc',m).value.trim().toUpperCase()});return}const c=$('#jc',m).value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$('#je',m).textContent=t('badCode');return}
     close();const ok=await NET.readyP;if(!ok||!NET.ok){noLiveModal();return}toast(t('joining',c));if(await NET.join(c,false,null,false))go('lobby',{})}})}
 const APK_URL=ZKC.apkUrl||'https://github.com/BassemT10/Playo/releases/latest/download/playo.apk';
 function installModal(){modal(`<h3 style="margin-bottom:10px">${t('getApp')}</h3><div class="stack" style="gap:10px">
@@ -2382,7 +2473,8 @@ SCREENS.home=function(){
     <button class="tile t1" data-go="games" data-p='{"mode":"friends"}'>${ic('users')}<b>${t('playFriends')}</b><span>${t('playFriendsD')}</span></button>
     <button class="tile t2" data-go="games" data-p='{"mode":"online"}'>${ic('globe')}<b>${t('playOnline')}</b><span id="online-n">${NET.ok?t('onlineNow',NET.lobbyPeers.length||1):t('playOnlineD')}</span></button>
     <button class="tile" id="join-btn" ${NATIVE?'style="grid-column:1/-1"':''}>${ic('plus')}<b>${t('joinRoom')}</b><span>${t('joinRoomD')}</span></button>
-    ${NATIVE?'':`<button class="tile" id="inst-btn">${ic('home')}<b>${t('getApp')}</b><span>${t('getAppD')}</span></button>`}</div>
+    ${NATIVE?'':`<button class="tile" id="inst-btn">${ic('home')}<b>${t('getApp')}</b><span>${t('getAppD')}</span></button>`}
+    <button class="tile" data-go="tours" style="grid-column:1/-1">${ic('trophy')}<b>${t('to_title')}</b><span>${t('to_tileD')}</span></button></div>
   <div class="daily">${ic('star')}<div><b>${t('daily')}</b><span class="small muted">${done?t('dailyDone'):t('dailyD',t('g_'+dc.game)+' · '+dlabel(GAME(dc.game).diffs[dc.diffIdx]))}</span></div>${done?ic('check'):`<button class="btn primary sm" id="daily-go">${t('start')}</button>`}</div>
   <div class="section-title"><h3>${t('sections')}</h3><button class="btn ghost sm" data-go="games">${t('allGames')}</button></div>
   <div class="hub">${SECTIONS.filter(x=>GAMES.some(g=>g.sec===x&&gameOn(g))).map(x=>`<button class="hub-card" style="--tint:${TINT[x]}" data-sec="${x}"><div class="art">${secArt(x)}</div><b>${t('sec_'+x)}</b><span>${t('sec_'+x+'D')}</span></button>`).join('')}</div>
@@ -2395,6 +2487,7 @@ SCREENS.home=function(){
   $$('[data-sec]').forEach(b=>b.onclick=()=>{sfx('tap');const x=b.dataset.sec;if(GAMES.filter(g=>g.sec===x).length>1)go('games',{sec:x});else go('setup',{game:(GAMES.find(g=>g.sec===x)||{}).id||x,mode:'solo'})});
   bindGameCards();
   if(pendingJoin)setTimeout(tryPendingJoin,300);
+  if(pendingTour){const x=pendingTour;pendingTour=null;setTimeout(()=>go('tour',{id:x}),300)}
 };
 function gameCard(g,mode){return `<button class="gcard ${g.ready?'':'locked'}" style="--tint:${TINT[g.id]}" data-game="${g.id}" ${g.ready?'':'aria-disabled="true"'}><div class="art">${gameArt(g.id)}</div>${g.ready?'':`<span class="lock-tag">${ic('lock')}${t('soon')}</span>`}${gameLocked(g)?`<span class="lock-tag prem">${CROWN}${tierName(gameTier(g))}</span>`:''}<b>${t('g_'+g.id)}</b><span>${t('g_'+g.id+'D')}</span></button>`}
 function bindGameCards(mode){$$('[data-game]').forEach(b=>b.onclick=()=>{const g=GAME(b.dataset.game);if(!g.ready){toast(t('soon'));return}if(gameLocked(g)){needPrem();return}sfx('tap');go('setup',{game:g.id,mode:mode||params.mode||'solo',invite:params.invite||null})})}
@@ -2476,7 +2569,7 @@ SCREENS.lobby=function(p){
       const lbl=s.host?`<span class="st host">${t('host')}</span>`:s.rdy?`<span class="st ready">${t('readyS')}</span>`:`<span class="st wait">${t('notReady')}</span>`;
       return`<div class="slot"><div class="avatar sm" data-vpid="${esc(s.pid)}">${esc(s.av||'🙂')}</div><div class="grow"><b>${esc(s.nm||'?')} ${s.cc?flag(s.cc):''}${s.pid===NET.pid?` <span class="small muted">(${t('youTag')})</span>`:''}</b>${lbl}</div>${NET.isHost&&s.pid!==NET.pid?`<button class="kick" data-kick="${esc(s.pid)}" aria-label="×">${ic('x')}</button>`:''}</div>`}).join('')}</div></div>
   <div class="panel stack" style="gap:10px"><div class="row between"><h3>${t('g_'+g.id)}</h3><span class="small muted">${dlabel(g.diffs[cfg.diffIdx]||g.diffs[g.def])}</span></div>
-    ${NET.isHost?`<div class="chips">${GAMES.filter(x=>x.ready&&gameOn(x)&&(x.modes||['friends']).includes('friends')).map(x=>`<button class="chip ${x.id===g.id?'on':''}" data-lg="${x.id}">${t('g_'+x.id)}${gameLocked(x)?lockTag():''}</button>`).join('')}</div>
+    ${cfg.tour?`<p class="small" style="margin:0">🏆 ${t('to_roomNote',esc(cfg.tour.name||''))}</p>`:NET.isHost?`<div class="chips">${GAMES.filter(x=>x.ready&&gameOn(x)&&(x.modes||['friends']).includes('friends')).map(x=>`<button class="chip ${x.id===g.id?'on':''}" data-lg="${x.id}">${t('g_'+x.id)}${gameLocked(x)?lockTag():''}</button>`).join('')}</div>
       <div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${cfg.diffIdx===i?'on':''}" data-ld="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div>`:`<p class="small muted">${t('hostPicks')}</p>`}</div>
   ${g.id==='c400'&&list.length>=3?f4TeamPanel(list,cfg):''}
   ${g.id==='c400'&&list.length===2?`<div class="panel stack" style="gap:8px"><h3>${t('f4_teams')}</h3>${NET.isHost?`<div class="seg"><button data-f4t="mate" class="${(cfg.opts||{}).f4t!=='vs'?'on':''}">${t('f4_together')}</button><button data-f4t="vs" class="${(cfg.opts||{}).f4t==='vs'?'on':''}">${t('f4_vs')}</button></div>
@@ -2485,14 +2578,14 @@ SCREENS.lobby=function(p){
   ${hostTv?`<p class="note">${t('tvGuest')}</p>`:''}${inProg?`<p class="note">${t('inProgress')}</p>`:''}
   ${NET.isHost?`<button class="btn primary block" id="start" ${canStart?'':'disabled'}>${ic('play')} ${t('startMatch')}</button>${canStart?'':`<p class="small muted" style="text-align:center">${t('startNeed')}</p>`}`
    :hostTv?`<p class="small muted" style="text-align:center">${t('waitHost')}</p>`:`<button class="btn ${meX.rdy?'':'primary'} block" id="rdy">${meX.rdy?t('notReady'):t('imReady')}</button><p class="small muted" style="text-align:center">${t('waitHost')}</p>`}
-  <button class="btn ghost block" id="leave">${t('leaveRoom')}</button>
+  <button class="btn ghost block" id="leave">${cfg.tour?t('to_back'):t('leaveRoom')}</button>
   <p class="note">${ZKC.linkBase?t('liveNoteApp'):t('liveNote')}</p></div>`;
   /* the room screen is redrawn on every network update (several a second); only touch the page when something visible changed,
      otherwise the player list flickers */
   if(NET._lobbyH===H&&app.querySelector('.room-code'))return;const same=!!app.querySelector('.room-code');NET._lobbyH=H;if(same)morphHTML(app,H);else app.innerHTML=H;
   $('#cp-link').onclick=()=>copyText(link);$('#cp-code').onclick=()=>copyText(code);
   const ns=$('#nshare');if(ns)ns.onclick=()=>nativeShare(`${t('app')} · ${t('g_'+g.id)} — ${t('roomCode')}: ${code}`,link);
-  $('#leave').onclick=()=>{NET.leave();go('home')};
+  $('#leave').onclick=()=>{NET.leave();if(cfg.tour)go('tour',{id:cfg.tour.id});else go('home')};
   $$('[data-kick]').forEach(b=>b.onclick=()=>{const host0=NET.players().find(x=>x.pid===NET.pid)||{};const k=(host0.kick||[]).concat(b.dataset.kick).slice(-12);NET.set({kick:k})});
   $$('[data-lg]').forEach(b=>b.onclick=()=>{const ng=GAME(b.dataset.lg);if(gameLocked(ng)){needPrem();return}NET.lobbyCfg={game:ng.id,diffIdx:diffLocked(ng,ng.diffs[ng.def])?Math.max(0,ng.diffs.findIndex(d=>!diffLocked(ng,d))):ng.def,opts:{cats:(cfg.opts||{}).cats||[]},cap:roomCap(ng.id),voice:cfg.voice};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
   $$('[data-ld]').forEach(b=>b.onclick=()=>{if(diffLocked(g,g.diffs[+b.dataset.ld])){needPrem();return}NET.lobbyCfg={...cfg,diffIdx:+b.dataset.ld};NET.set({lobby:NET.lobbyCfg});SCREENS.lobby({})});
@@ -2543,6 +2636,168 @@ function lobbyDemo(p){
   if(p.invite){const f=social.friends.find(x=>x.id===p.invite);if(f)setTimeout(()=>addFriend(f),300)}
   render();
 };
+
+/* ========= tournaments (knockout) =========
+   Plus / Premium players organise them (Plus up to 16 players, Premium up to 64); anyone signed in joins with the code or link.
+   The bracket lives on the server (public.tournaments + the tour_* functions), which moves every winner up by itself.
+   Each match is played in a live room whose code comes from the tournament and the match; it starts by itself when all
+   its players are in, and every phone in it reports the same winner when it ends. */
+const TOUR_OFF=['feud','c400','spy','huroof'];   // team games and hidden roles have no single winner
+const tourGames=()=>GAMES.filter(g=>g.ready&&gameOn(g)&&!TOUR_OFF.includes(g.id)&&(g.modes||[]).includes('friends'));
+const tourSizes=g=>g.id==='wall'?[2,4]:[2,3,4];
+/* Wall Rush: 2 players face or race, 4 players in "four"; UNO: the round is set by the number of players */
+const tourDiffs=(g,n)=>g.diffs.map((d,i)=>({d,i})).filter(({d})=>g.id==='wall'?(d.mode==='four')===(n===4):/^uno/.test(g.id)?d.n===n:true);
+const tourCap=()=>ADM.ok||tierOf()==='premium'?64:tierAtLeast('plus')?16:0;
+const tourLink=id=>ART_URL+'#t-'+id;
+const tourRoom=(id,r,m)=>{let h=hash('tour|'+id+'|'+r+'|'+m),s='';for(let i=0;i<6;i++){s+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[h%32];h=i%2?hash(s+id+m):Math.floor(h/32)}return s};
+/* the draw: as few first-round matches as the bracket allows, full matches spread over both halves */
+function tourDraw(uids,size){const N=uids.length;let M=1,D=0;while(M*size<N){M*=size;D++}
+  const perm=[...Array(M)].map((_,i)=>{let x=i,r=0;for(let k=0;k<D;k++){r=r*size+x%size;x=Math.floor(x/size)}return r});
+  const ms=[...Array(M)].map(()=>[]);shuffle(uids.slice()).forEach((u,i)=>ms[perm[i%M]].push(u));return ms}
+const TOUR={
+  sb(){const sb=ACC.client();return sb&&ACC.user?sb:null},
+  async get(id){const sb=TOUR.sb();if(!sb)return null;const {data,error}=await sb.from('tournaments').select('*').eq('id',id).maybeSingle();if(error)throw error;return data},
+  async mine(){const sb=TOUR.sb();if(!sb)return[];const u=ACC.user.id,cols='id,name,game,status,players,max_players,owner,created_at';
+    const [a,b]=await Promise.all([sb.from('tournaments').select(cols).eq('owner',u).order('created_at',{ascending:false}).limit(30),
+      sb.from('tournaments').select(cols).contains('players',[{uid:u}]).order('created_at',{ascending:false}).limit(30)]);
+    const all=[...(a.data||[]),...(b.data||[])],seen={};return all.filter(x=>!seen[x.id]&&(seen[x.id]=1)).sort((x,y)=>(x.status==='done')-(y.status==='done')||String(y.created_at).localeCompare(x.created_at))},
+  err(e){const m=String((e&&e.message)||'');const k=(m.match(/need_plan|too_many|not_found|started|full|banned|not_owner|few|not_in_match|not_started|cap|bad/)||['x'])[0];toast(t('to_e_'+k)+(k==='x'&&m?' ('+m+')':''))},
+  async rpc(fn,args){const sb=TOUR.sb();if(!sb){toast(t('to_needAcc'));return null}const {data,error}=await sb.rpc(fn,args);if(error){TOUR.err(error);return null}return data===null?true:data}};
+const meP=()=>({nm:profile.name,av:profile.avatar,cc:profile.country});
+const tourSt=tr=>`<span class="lvl" style="flex:none">${t('to_s_'+tr.status)}</span>`;
+function tourNoAcc(back){app.innerHTML=head(t('to_title'),back)+`<div class="panel stack" style="gap:10px"><p>${SB_ON()?t('to_needAcc'):t('to_noSrv')}</p>${SB_ON()?`<button class="btn primary" id="to-acc">${t('signInShort')}</button>`:''}</div>`;
+  const a=$('#to-acc');if(a)a.onclick=()=>accountModal()}
+function tourCodeModal(){modal(`<form id="tjf" class="stack"><h3>${t('to_join')}</h3><input type="text" id="tjc" maxlength="7" placeholder="TAB12CD" dir="ltr" autocomplete="off" style="font-family:var(--f-display);font-size:24px;letter-spacing:.16em;text-align:center;text-transform:uppercase"><p class="small" id="tje" style="color:var(--bad);min-height:18px"></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-x>${t('cancel')}</button><button class="btn primary">${t('to_open')}</button></div></form>`,(m,close)=>{
+  $('[data-x]',m).onclick=close;$('#tjc',m).focus();
+  $('#tjf',m).onsubmit=e=>{e.preventDefault();const c=$('#tjc',m).value.trim().toUpperCase();if(!/^T[A-Z0-9]{6}$/.test(c)){$('#tje',m).textContent=t('to_badCode');return}close();go('tour',{id:c})}})}
+
+SCREENS.tours=async function(p){
+  if(!TOUR.sb()){tourNoAcc('home');return}
+  app.innerHTML=head(t('to_title'),'home')+`<div class="stack">
+    <div class="panel stack" style="gap:10px"><p class="small muted" style="margin:0">${t('to_about')}</p>
+      <div class="row wrap"><button class="btn primary" style="flex:1" id="to-new">${ic('plus')} ${t('to_new')}${tourCap()?'':lockTag()}</button><button class="btn" style="flex:1" id="to-join">${t('to_join')}</button></div></div>
+    <div class="section-title"><h3>${t('to_mine')}</h3></div><div class="stack" id="to-list" style="gap:8px"><p class="small muted">${t('to_loading')}</p></div></div>`;
+  $('#to-new').onclick=()=>{if(!tourCap()){needPrem();return}sfx('tap');go('tournew')};
+  $('#to-join').onclick=()=>{sfx('tap');tourCodeModal()};
+  let list=[];try{list=await TOUR.mine()}catch(e){}
+  if(current!=='tours'||params!==p)return;const me=ACC.user.id;
+  $('#to-list').innerHTML=list.length?list.map(x=>`<button class="panel row between tour-li" data-tid="${esc(x.id)}" style="gap:10px;text-align:start;cursor:pointer;width:100%">
+      <div style="min-width:0"><b dir="auto">🏆 ${esc(x.name)}</b><br><span class="small muted">${t('g_'+x.game)} · ${t('to_nOf',(x.players||[]).length,x.max_players)}${x.owner===me?' · '+t('to_organizer'):''}</span></div>${tourSt(x)}</button>`).join('')
+    :`<p class="small muted">${t('to_none')}</p>`;
+  $$('[data-tid]').forEach(b=>b.onclick=()=>{sfx('tap');go('tour',{id:b.dataset.tid})})};
+
+SCREENS.tournew=function(){
+  if(!TOUR.sb()){tourNoAcc('tours');return}
+  const cap=tourCap();if(!cap){needPrem();return}
+  const gs=tourGames(),st={name:'',game:gs[0].id,size:2,diff:0,max:Math.min(8,cap),play:true};
+  const fix=()=>{const g=GAME(st.game);if(!tourSizes(g).includes(st.size))st.size=tourSizes(g)[0];const ds=tourDiffs(g,st.size);if(!ds.some(x=>x.i===st.diff))st.diff=(ds.find(x=>x.i===g.def)||ds[0]).i};fix();
+  const render=()=>{const g=GAME(st.game),ds=tourDiffs(g,st.size);
+    app.innerHTML=head(t('to_new'),'tours')+`<div class="stack"><div class="panel stack">
+      <label class="field">${t('to_name')}<input type="text" id="tn-name" maxlength="40" dir="auto" placeholder="${t('to_namePh')}" value="${esc(st.name)}"></label>
+      <div><h3 style="margin-bottom:8px">${t('to_game')}</h3><div class="chips">${gs.map(x=>`<button class="chip ${x.id===st.game?'on':''}" data-tg="${x.id}">${t('g_'+x.id)}${gameLocked(x)?lockTag():''}</button>`).join('')}</div></div>
+      <div><h3 style="margin-bottom:8px">${t('to_size')}</h3><div class="seg">${tourSizes(g).map(n=>`<button data-ts="${n}" class="${st.size===n?'on':''}">${t('nPlayers',n)}</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">${t('to_sizeNote')}</p></div>
+      ${ds.length>1?`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${ds.map(({d,i})=>`<button class="chip ${st.diff===i?'on':''}" data-td="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`:''}
+      <label class="field">${t('to_max')}<input type="number" id="tn-max" min="3" max="${cap}" value="${st.max}" inputmode="numeric"></label>
+      <p class="small muted" style="margin:-6px 0 0">${t('to_capNote',cap)}${cap<64?' · '+t('to_capUp'):''}</p>
+      <div class="toggle"><span>${t('to_play')}</span><button class="sw ${st.play?'on':''}" id="tn-play" aria-pressed="${st.play}" aria-label="${t('to_play')}"></button></div>
+      <button class="btn primary block" id="tn-go">${ic('trophy')} ${t('to_create')}</button></div></div>`;
+    const keep=()=>{st.name=$('#tn-name').value;st.max=+$('#tn-max').value||st.max};
+    $$('[data-tg]').forEach(b=>b.onclick=()=>{keep();const x=GAME(b.dataset.tg);if(gameLocked(x)){needPrem();return}sfx('tap');st.game=x.id;fix();render()});
+    $$('[data-ts]').forEach(b=>b.onclick=()=>{keep();sfx('tap');st.size=+b.dataset.ts;fix();render()});
+    $$('[data-td]').forEach(b=>b.onclick=()=>{keep();if(diffLocked(g,g.diffs[+b.dataset.td])){needPrem();return}sfx('tap');st.diff=+b.dataset.td;render()});
+    $('#tn-play').onclick=()=>{keep();st.play=!st.play;render()};
+    $('#tn-go').onclick=async()=>{keep();const n=Math.round(st.max);if(!(n>=3&&n<=cap)){toast(t('to_capNote',cap));return}
+      const b=$('#tn-go');b.disabled=true;const id=await TOUR.rpc('tour_create',{p_name:st.name.trim()||t('to_namePh'),p_game:st.game,p_diff:st.diff,p_size:st.size,p_max:n,p_play:st.play,p_me:meP()});
+      if(typeof id==='string'){sfx('good');go('tour',{id})}else b.disabled=false}};
+  render()};
+
+function tourRoundName(tr,r){const R=tr.rounds.length,left=R-1-r;if(left===0)return t('to_final');if(tr.size===2&&left===1)return t('to_semi');if(tr.size===2&&left===2)return t('to_quarter');return t('to_round',r+1)}
+/* the match this player has to play now: ready, not decided, with an opponent */
+function tourMyMatch(tr,uid){if(!tr.rounds)return null;for(let r=0;r<tr.rounds.length;r++)for(let m=0;m<tr.rounds[r].length;m++){const x=tr.rounds[r][m];if(x.ready&&!x.w&&x.p.length>1&&x.p.includes(uid))return{r,m,x}}return null}
+async function tourPlay(tr,r,m){const x=tr.rounds[r][m],uid=ACC.user.id;
+  const ok=await NET.readyP;if(!ok||!NET.ok){noLiveModal();return}
+  const cfg={game:tr.game,diffIdx:tr.diff,opts:{set:'animals',cats:[],qts:qtDefault()},cap:tr.size,voice:true,tour:{id:tr.id,r,m,p:x.p.slice(),name:tr.name}};
+  toast(t('joining',tourRoom(tr.id,r,m)));
+  /* everyone enters as a guest: whoever got there first becomes the host after 3 s (the room's usual rule), so two players
+     opening the match at the same moment never end up with two hosts */
+  if(await NET.join(tourRoom(tr.id,r,m),false,cfg,true)){NET.lobbyCfg=NET.lobbyCfg||cfg;NET.autoStartU=x.p.slice();go('lobby',{})}}
+/* a tournament match just ended on this phone: report its winner (each phone sends the same one; the first counts) */
+async function tourReport(g,order){const T=g&&g.tour;if(!T||!order)return;const top=order.filter(o=>o.place===0);
+  if(top.length!==1){toast(t('to_tie'));return}
+  const o=(g.order||[]).find(x=>x.pid===top[0].p.pid);const sb=TOUR.sb();if(!o||!o.uid||!sb)return;
+  for(let i=0;i<3;i++){const {error}=await sb.rpc('tour_report',{p_id:T.id,p_r:T.r,p_m:T.m,p_win:o.uid});if(!error||/not_in_match/.test(error.message||''))return;await sleep(1500)}}
+
+SCREENS.tour=async function(p){
+  const id=String(p.id||'').toUpperCase();
+  if(!TOUR.sb()){tourNoAcc('tours');return}
+  const uid=ACC.user.id;let tr=null,draw=null,sel=null,busy=false,lastMine=null;
+  const here=()=>current==='tour'&&params===p;
+  const load=async()=>{try{const x=await TOUR.get(id);tr=x}catch(e){}};
+  app.innerHTML=head(t('to_title'),'tours')+`<p class="small muted">${t('to_loading')}</p>`;
+  await load();if(!here())return;
+  if(!tr){app.innerHTML=head(t('to_title'),'tours')+`<div class="panel"><p>${t('to_notFound')}</p></div>`;return}
+  const act=async(fn,args,after)=>{if(busy)return;busy=true;const r=await TOUR.rpc(fn,args);busy=false;if(r!=null){if(after)after();await load();if(here())render()}};
+  const render=()=>{
+    const P={};(tr.players||[]).forEach(x=>{P[x.uid]=x});const owner=tr.owner===uid,inT=!!P[uid],g=GAME(tr.game)||{diffs:[{}]},link=tourLink(tr.id);
+    const nm=u=>P[u]?`${esc(P[u].av||'🙂')} ${esc(P[u].nm||'?')}${u===uid?` <span class="small muted">(${t('youTag')})</span>`:''}`:'?';
+    const wa='https://wa.me/?text='+encodeURIComponent(t('to_shareTxt',tr.name,t('app'))+` — ${t('to_code')}: ${tr.id}\n${link}`);
+    let H=head(t('to_title'),'tours')+`<div class="stack">
+    <div class="panel stack" style="gap:10px"><div class="row between" style="gap:10px"><h3 dir="auto" style="min-width:0">🏆 ${esc(tr.name)}</h3>${tourSt(tr)}</div>
+      <span class="small muted">${t('g_'+tr.game)}${g.diffs.length>1&&g.diffs[tr.diff]?' · '+dlabel(g.diffs[tr.diff]):''} · ${t('to_inMatch',tr.size)} · ${t('to_ko')}</span>
+      ${tr.status==='open'?`<span class="muted small" style="text-align:center">${t('to_code')}</span><div class="room-code tnum">${tr.id}</div><div class="copyline"><code>${link}</code></div>
+      <div class="row">${NATIVE?`<button class="btn primary sm" style="flex:1" id="to-sh">${ic('share')} ${t('shareRoom')}</button>`:`<a class="btn sm" style="flex:1;text-decoration:none;background:#1F8F5C" href="${wa}" target="_blank" rel="noopener">${ic('share')} ${t('shareWA')}</a>`}<button class="btn sm" id="to-cp">${ic('copy')} ${t('copyLink')}</button></div>`:''}</div>`;
+    if(tr.status==='open'){
+      H+=`<div class="panel"><div class="row between" style="margin-bottom:10px"><h3>${t('to_players')} ${tr.players.length}/${tr.max_players}</h3></div><div class="stack" style="gap:6px">
+        ${tr.players.map(x=>`<div class="row between" style="gap:8px"><span dir="auto">${nm(x.uid)} ${x.cc?flag(x.cc):''}</span>${owner&&x.uid!==uid?`<button class="kick" data-rm="${esc(x.uid)}" aria-label="${t('remove')}">${ic('x')}</button>`:''}</div>`).join('')||`<p class="small muted">${t('to_noPlayers')}</p>`}</div></div>`;
+      if(!inT)H+=tr.players.length>=tr.max_players?`<p class="note">${t('to_full')}</p>`:`<button class="btn primary block" id="to-in">${ic('plus')} ${t('to_joinBtn')}</button>`;
+      if(owner){
+        if(!draw)H+=`<button class="btn ${inT?'primary':''} block" id="to-draw" ${tr.players.length<3?'disabled':''}>🎲 ${t('to_drawBtn')}</button>${tr.players.length<3?`<p class="small muted" style="text-align:center">${t('to_need3')}</p>`:''}`;
+        else H+=`<div class="panel stack" style="gap:10px"><h3>${t('to_drawT')}</h3><p class="small muted" style="margin:0">${t('to_drawHint')}</p>
+          <div class="tour-draw">${draw.map((ps,mi)=>`<div class="tour-m"><span class="small muted">${t('to_match',mi+1)}</span>${[...Array(tr.size)].map((_,si)=>{const u=ps[si],on=sel&&sel.m===mi&&sel.i===si;
+            return`<button class="tour-seat ${u?'':'empty'} ${on?'on':''}" data-seat="${mi}|${si}">${u?nm(u):t('to_empty')}</button>`}).join('')}</div>`).join('')}</div>
+          <div class="row wrap"><button class="btn" style="flex:1" id="to-redraw">🔀 ${t('to_redraw')}</button><button class="btn ghost" style="flex:1" id="to-undraw">${t('cancel')}</button></div>
+          <button class="btn primary block" id="to-start">${ic('play')} ${t('to_start')}</button></div>`}
+      else if(inT)H+=`<p class="note">${t('to_waitStart')}</p><button class="btn ghost block" id="to-out">${t('to_leave')}</button>`;
+    }else{
+      const fin=tr.rounds[tr.rounds.length-1][0],champ=tr.status==='done'&&fin.w&&fin.w[0];
+      if(champ)H+=`<div class="panel stack tour-champ" style="text-align:center;gap:6px"><span style="font-size:44px">🏆</span><span class="muted small">${t('to_champ')}</span><b style="font-size:22px" dir="auto">${nm(champ)}</b>${champ===uid?`<b>${t('to_youChamp')}</b>`:''}</div>`;
+      const mine=inT&&tourMyMatch(tr,uid);
+      if(mine){const opp=mine.x.p.filter(u=>u!==uid).map(u=>P[u]?esc(P[u].nm):'?').join('، ');
+        H+=`<div class="panel stack" style="gap:8px;border:2px solid var(--accent)"><h3>⚔ ${t('to_yourMatch')}</h3><span class="small muted">${tourRoundName(tr,mine.r)} · ${t('to_match',mine.m+1)}</span><p class="small" style="margin:0">${t('to_yourMatchD',opp)}</p><button class="btn primary block" id="to-play">${ic('play')} ${t('to_playBtn')}</button></div>`}
+      else if(inT&&!champ){const out=tr.rounds.some(rr=>rr.some(x=>x.w&&x.p.includes(uid)&&!x.w.includes(uid)));H+=`<p class="note">${out?t('to_out'):t('to_waitNext')}</p>`}
+      H+=`<div class="tour-br">${tr.rounds.map((rr,r)=>`<div class="tour-col"><h4>${tourRoundName(tr,r)}</h4>${rr.map((x,m)=>{
+        const bye=x.ready&&x.p.length<=1,stt=x.w?'':bye?'':x.ready?`<span class="small" style="color:var(--good)">${t('to_ready')}</span>`:`<span class="small muted">${t('to_wait')}</span>`;
+        const rows=x.p.length?x.p.map(u=>{const w=x.w&&x.w.includes(u),l=x.w&&!w;return`<div class="tour-p ${w?'win':''} ${l?'lose':''}">${nm(u)}${w&&!bye?' ✓':''}</div>`}).join(''):`<div class="tour-p muted">—</div>`;
+        return`<div class="tour-m ${x.p.includes(uid)?'me':''}"><div class="row between"><span class="small muted">${t('to_match',m+1)}</span>${bye&&x.p.length?`<span class="small muted">${t('to_bye')}</span>`:stt}</div>${rows}
+          ${owner&&x.ready&&x.p.length>1?`<button class="btn ghost sm" data-win="${r}|${m}">${t('to_setWin')}</button>`:''}</div>`}).join('')}</div>`).join('')}</div>`;
+    }
+    if(owner)H+=`<button class="btn ghost block" id="to-del" style="color:var(--bad)">${t('to_delete')}</button>`;
+    H+='</div>';app.innerHTML=H;
+    const cp=$('#to-cp');if(cp)cp.onclick=()=>copyText(link);
+    const sh=$('#to-sh');if(sh)sh.onclick=()=>nativeShare(t('to_shareTxt',tr.name,t('app'))+` — ${t('to_code')}: ${tr.id}`,link);
+    const ji=$('#to-in');if(ji)ji.onclick=()=>{sfx('tap');act('tour_join',{p_id:tr.id,p_me:meP()})};
+    const jo=$('#to-out');if(jo)jo.onclick=()=>{sfx('tap');act('tour_remove',{p_id:tr.id,p_uid:uid})};
+    $$('[data-rm]').forEach(b=>b.onclick=()=>{sfx('tap');act('tour_remove',{p_id:tr.id,p_uid:b.dataset.rm})});
+    const dr=$('#to-draw');if(dr)dr.onclick=()=>{sfx('tap');draw=tourDraw(tr.players.map(x=>x.uid),tr.size);sel=null;render()};
+    const rd=$('#to-redraw');if(rd)rd.onclick=()=>{sfx('tap');draw=tourDraw(tr.players.map(x=>x.uid),tr.size);sel=null;render()};
+    const ud=$('#to-undraw');if(ud)ud.onclick=()=>{draw=null;sel=null;render()};
+    $$('[data-seat]').forEach(b=>b.onclick=()=>{const [m,i]=b.dataset.seat.split('|').map(Number);
+      if(!sel){if(draw[m][i]){sfx('tick');sel={m,i};render()}return}
+      if(sel.m===m&&sel.i===i){sel=null;render();return}
+      const a=draw[sel.m][sel.i],c=draw[m][i];draw[sel.m][sel.i]=c;draw[m][i]=a;draw=draw.map(ps=>ps.filter(Boolean));sel=null;sfx('tap');render()});
+    const sb2=$('#to-start');if(sb2)sb2.onclick=async()=>{if(tr.players.length<3){toast(t('to_need3'));return}
+      const ids=tr.players.map(x=>x.uid);if(draw.flat().length!==ids.length){draw=tourDraw(ids,tr.size);render();toast(t('to_e_bad'));return}
+      if(!await confirmBox(t('to_startQ'),t('to_start')))return;act('tour_start',{p_id:tr.id,p_r0:draw.map(ps=>({p:ps}))},()=>{draw=null;sel=null;sfx('win')})};
+    const pl=$('#to-play');if(pl){const mm=tourMyMatch(tr,uid);pl.onclick=()=>{sfx('tap');tourPlay(tr,mm.r,mm.m)}}
+    $$('[data-win]').forEach(b=>b.onclick=()=>{const [r,m]=b.dataset.win.split('|').map(Number),x=tr.rounds[r][m];
+      modal(`<h3 style="margin-bottom:6px">${t('to_setWin')}</h3><p class="small muted" style="margin-bottom:12px">${t('to_setWinD')}</p><div class="stack" style="gap:8px">${x.p.map(u=>`<button class="btn block" data-pw="${esc(u)}">${nm(u)}</button>`).join('')}</div><button class="btn ghost block" style="margin-top:12px" data-c>${t('cancel')}</button>`,(mm,close)=>{
+        $('[data-c]',mm).onclick=close;$$('[data-pw]',mm).forEach(bb=>bb.onclick=()=>{close();act('tour_winner',{p_id:tr.id,p_r:r,p_m:m,p_win:bb.dataset.pw})})})});
+    const dl=$('#to-del');if(dl)dl.onclick=async()=>{if(!await confirmBox(t('to_deleteQ'),t('remove')))return;if(await TOUR.rpc('tour_delete',{p_id:tr.id})!=null){toast(t('to_deleted'));go('tours')}};
+    const mm=tr.status==='running'&&tourMyMatch(tr,uid),key=mm?mm.r+'|'+mm.m:null;
+    if(key&&lastMine!==null&&key!==lastMine){sfx('turn');toast(t('to_yourMatch'))}lastMine=key||'';
+    if(tr.status==='done'&&tr.rounds&&!render.cf){render.cf=1;setTimeout(()=>typeof confetti==='function'&&confetti(),200)}};
+  render();
+  const iv=setInterval(async()=>{if(!here()){clearInterval(iv);return}if(busy||draw||$('.modal-back'))return;const before=JSON.stringify(tr);await load();if(here()&&JSON.stringify(tr)!==before)render()},5000)};
 
 /* ----- online matchmaking ----- */
 function liveMatch(p){
@@ -5389,6 +5644,7 @@ function finish(o){
   saveAll();ACC.later();
   const res={o,order,myPlace,win,tie,pts,xp,ranked,decay,dailyBonus,lvUp:lvAfter>lvBefore?lvAfter:0,newAch,newBest,cfg:M.cfg,g,diff:M.diff,solo:M.solo,net:M.net};
   M.result=res;
+  if(M.cfg.net&&M.cfg.net.tour)tourReport(M.cfg.net,order);
   if(win||(M.solo&&o.perf>=.75)){sfx('win');setTimeout(confetti,150)}else sfx(M.solo?'good':'turn');
   setTimeout(()=>go('results',res),M.solo?400:700);
 }
@@ -5404,13 +5660,15 @@ SCREENS.results=function(r){
   <div class="panel"><div class="row between"><span class="lvl">${t('level',levelOf(profile.xp))}</span><span class="small muted tnum">${profile.xp} XP</span></div><div class="xpbar"><i style="width:${Math.round(lvlProgress(profile.xp)*100)}%"></i></div>${r.lvUp?`<p style="margin-top:8px;font-weight:700;color:var(--accent)">${t('levelUp',r.lvUp)}</p>`:''}</div>
   ${r.newAch.map(k=>`<div class="ach-chip"><span class="medal">★</span><div><span class="small muted">${t('newAch')}</span><b style="display:block">${t('a_'+k)}</b></div></div>`).join('')}
   ${r.dailyBonus?`<p class="note">${t('dailyBonus')}</p>`:''}${!r.ranked?`<p class="note">${t('localNoRank')}</p>`:''}${r.decay<1?`<p class="note">${t('decayNote')}</p>`:''}
-  ${r.net?(NET.nr?(NET.isHost?`<div class="row wrap"><button class="btn primary" style="flex:1" id="nrm">${ic('redo')} ${t('rematch')}</button><button class="btn" style="flex:1" id="nbk">${t('backRoom')}</button></div>`
+  ${r.cfg&&r.cfg.net&&r.cfg.net.tour?`<button class="btn primary block" id="tbk">🏆 ${t('to_back')}</button>`:''}
+  ${r.net&&!(r.cfg&&r.cfg.net&&r.cfg.net.tour&&!r.tie)?(NET.nr?(NET.isHost?`<div class="row wrap"><button class="btn primary" style="flex:1" id="nrm">${ic('redo')} ${t('rematch')}</button><button class="btn" style="flex:1" id="nbk">${t('backRoom')}</button></div>`
       :`<p class="note" style="text-align:center">${t('waitHost')}</p><button class="btn block" id="nbk">${t('backRoom')}</button>`):'')
    :`<div class="row wrap"><button class="btn primary" style="flex:1" id="rm">${ic('redo')} ${t('rematch')}</button><button class="btn" style="flex:1" data-go="games">${t('otherGame')}</button></div>`}
   <div class="row wrap"><button class="btn ghost" style="flex:1" data-go="home">${ic('home')} ${r.net&&NET.nr?t('leaveRoom'):t('home')}</button><button class="btn ghost" style="flex:1" id="sh">${ic('share')} ${t('share')}</button></div></div>`;
   const rmb=$('#rm');if(rmb)rmb.onclick=()=>{sfx('tap');const c=r.cfg;if(c.mode==='online')go('match',{cfg:{...c,others:null}});else if(c.mode==='friends')startMatch(c);else startMatch({...c,daily:false})};
   const nrm=$('#nrm');if(nrm)nrm.onclick=()=>{sfx('tap');NET.hostStart({game:r.cfg.game,diffIdx:r.cfg.diffIdx,opts:r.cfg.opts})};
   const nbk=$('#nbk');if(nbk)nbk.onclick=()=>{sfx('tap');go('lobby',{})};
+  const tbk=$('#tbk');if(tbk)tbk.onclick=()=>{sfx('tap');const id=r.cfg.net.tour.id;NET.leave();go('tour',{id})};
   if(r.net&&NET.pending){const pg=NET.pending;setTimeout(()=>{if(current==='results'&&NET.pending===pg&&NET.nr){NET.lastGid=pg.gid;NET.startLocal(pg)}},1500)}
   $('#sh').onclick=()=>copyText(shareTxt);
 };
@@ -5505,24 +5763,59 @@ async function admCheck(){const sb=ACC.client();if(!sb||!ACC.real()){ADM.ok=fals
 const admClient=()=>ACC.client();
 const admLive=()=>!!(ACC.client()&&ADM.ok);
 /* images go to the public "qimg" bucket, shrunk to 1000 px so they load fast on phones */
+/* decode any picture the browser can show (createImageBitmap first, an <img> as the fallback) */
+async function decodeImg(file){try{return await createImageBitmap(file)}catch(e){}
+  const u=URL.createObjectURL(file);try{return await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=u})}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}}
 async function uploadImg(file){const sb=ACC.client();if(!sb||!ACC.user){toast(t('adm_upLogin'));return null}
-  try{const bmp=await createImageBitmap(file),k=Math.min(1,1000/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  try{let bmp;try{bmp=await decodeImg(file)}catch(e){throw new Error(t('adm_dropNone'))}
+    const w=bmp.naturalWidth||bmp.width,h=bmp.naturalHeight||bmp.height,k=Math.min(1,1000/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));
+    const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);   // white behind transparent PNGs, not black
     const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),name=(ADM.ok?'':'u/'+ACC.user.id+'/')+newQid()+'.jpg';
     const {error}=await sb.storage.from('qimg').upload(name,blob,{contentType:'image/jpeg'});if(error)throw error;
     return sb.storage.from('qimg').getPublicUrl(name).data.publicUrl}catch(e){console.warn('upload',e);toast(t('adm_upFail')+(e&&e.message?' ('+e.message+')':''));return null}}
 /* drag & drop / paste: an image file from the computer, or an image dragged from another website.
-   A picture from another site is copied into our storage when that site allows it, otherwise its link is used. */
-function dropUrl(dt){if(!dt)return'';const h=dt.getData('text/html');if(h){const m=h.match(/<img[^>]+src=["']([^"']+)["']/i);if(m&&/^https?:/i.test(m[1]))return m[1].replace(/&amp;/g,'&')}
-  const u=(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split(/\s+/).find(x=>/^https?:\/\//i.test(x));return u||''}
-async function imgFromUrl(u){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;return await uploadImg(b)||u}catch(e){return u}}
-function imgDrop(zone,set,multi){if(!zone)return;const on=v=>zone.classList.toggle('drop-on',v);
-  const take=async dt=>{const fs=[...(dt.files||[])].filter(x=>/^image\//.test(x.type));let n=0;zone.classList.add('drop-busy');
-    try{if(fs.length){for(const f of (multi?fs:fs.slice(0,1))){const u=await uploadImg(f);if(u){set(u);n++}}}else{const u=dropUrl(dt);if(u){set(await imgFromUrl(u));n++}else toast(t('adm_dropNone'))}}finally{zone.classList.remove('drop-busy')}
+   A picture from another site is copied into our storage when that site allows it, otherwise its link is used.
+   The drop works anywhere on the open form (not only on the dashed box), and a picture dropped by mistake
+   elsewhere never makes the browser leave the page. */
+const IMG_EXT=/\.(jpe?g|jfif|png|gif|webp|bmp|avif|heic|heif|svg)$/i;
+const isImgFile=f=>!!f&&(/^image\//.test(f.type)||(!f.type&&IMG_EXT.test(f.name||'')));
+function dropFiles(dt){let fs=[...(dt.files||[])].filter(isImgFile);
+  if(!fs.length)fs=[...(dt.items||[])].filter(it=>it.kind==='file').map(it=>it.getAsFile()).filter(isImgFile);return fs}
+/* Google / Bing / Yandex image results link to a results page; the real picture is in a parameter */
+function realImgUrl(u){try{const x=new URL(u),p=x.searchParams.get('imgurl')||x.searchParams.get('mediaurl')||x.searchParams.get('img_url');if(p&&/^https?:/i.test(p))return p}catch(e){}return u}
+function dropUrl(dt){if(!dt)return'';const h=(dt.getData('text/html')||'').replace(/&amp;/g,'&');
+  const links=[...(dt.getData('text/uri-list')||'').split(/\s+/),...(dt.getData('text/plain')||'').split(/\s+/),...[...h.matchAll(/href=["']([^"']+)["']/gi)].map(m=>m[1])].filter(x=>/^https?:\/\//i.test(x));
+  for(const l of links){const r=realImgUrl(l);if(r!==l)return r}
+  const m=h.match(/<img[^>]+src=["']([^"']+)["']/i);if(m&&/^(https?:|data:image\/)/i.test(m[1]))return m[1];
+  const d=(dt.getData('text/plain')||'').trim();if(/^data:image\//i.test(d))return d;
+  return links.find(x=>IMG_EXT.test(x.split(/[?#]/)[0]))||links[0]||''}
+const imgLoads=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=u;setTimeout(()=>r(false),12000)});
+async function imgFromUrl(u){try{const r=await fetch(u,{mode:'cors'});if(!r.ok)throw 0;const b=await r.blob();if(!/^image\//.test(b.type))throw 0;const up=await uploadImg(b);if(up)return up}catch(e){}
+  if(/^data:/i.test(u))return null;              // a picture that only lived inside the other page and could not be saved
+  return await imgLoads(u)?u:null}              // the site does not allow copying: keep its link, but only if it really is a picture
+const DROPZ=new Set();let dragInside=false;
+const dropEff=e=>{const a=(e.dataTransfer&&e.dataTransfer.effectAllowed)||'all';return /copy|all|uninitialized/i.test(a)?'copy':/link/i.test(a)?'link':/move/i.test(a)?'move':'copy'};
+function zoneFor(target){const live=[...DROPZ].filter(z=>{if(z.isConnected)return true;DROPZ.delete(z);return false});if(!live.length)return null;
+  const own=target&&target.closest&&live.find(z=>z.contains(target));if(own)return own;
+  const backs=[...document.querySelectorAll('.modal-back')],top=backs[backs.length-1];   // the form that is open on top
+  const inTop=top?live.filter(z=>top.contains(z)):live;return (inTop.length?inTop:live)[0]||null}
+const clearDrop=()=>DROPZ.forEach(z=>z.classList.remove('drop-on'));
+document.addEventListener('dragstart',()=>{dragInside=true});           // dragging something inside the app (text, game pieces): leave it alone
+document.addEventListener('dragend',()=>{dragInside=false;clearDrop()});
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{if(dragInside||!e.dataTransfer)return;e.preventDefault();
+  const z=zoneFor(e.target);e.dataTransfer.dropEffect=z?dropEff(e):'none';DROPZ.forEach(x=>x.classList.toggle('drop-on',x===z))}));
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearDrop()});
+document.addEventListener('drop',e=>{if(dragInside){dragInside=false;return}e.preventDefault();clearDrop();const z=zoneFor(e.target);if(z&&z._take)z._take(e.dataTransfer)});
+document.addEventListener('paste',e=>{if(e.defaultPrevented)return;const dt=e.clipboardData;if(!dt||!dropFiles(dt).length)return;const z=zoneFor(document.activeElement);if(z&&z._take){e.preventDefault();z._take(dt)}});
+function imgDrop(zone,set,multi){if(!zone)return;
+  const take=async dt=>{const fs=dropFiles(dt),u0=fs.length?'':dropUrl(dt);let n=0;
+    if(!fs.length&&!u0){toast(t('adm_dropNone'));return}
+    zone.classList.add('drop-busy');
+    try{if(fs.length){for(const f of (multi?fs:fs.slice(0,1))){const u=await uploadImg(f);if(u){set(u);n++}}}
+      else{const u=await imgFromUrl(u0);if(u){set(u);n++}else toast(t('adm_dropNone'))}}finally{zone.classList.remove('drop-busy')}
     if(n)toast(t('adm_dropOk'))};
-  ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();e.dataTransfer.dropEffect='copy';on(true)}));
-  ['dragleave','dragend'].forEach(ev=>zone.addEventListener(ev,e=>{if(!zone.contains(e.relatedTarget))on(false)}));
-  zone.addEventListener('drop',e=>{e.preventDefault();on(false);take(e.dataTransfer)});
-  zone.addEventListener('paste',e=>{const dt=e.clipboardData;if(!dt)return;if([...dt.files||[]].some(x=>/^image\//.test(x.type))||/<img/i.test(dt.getData('text/html')||'')){e.preventDefault();take(dt)}})}
+  zone._take=take;DROPZ.add(zone);
+  zone.addEventListener('paste',e=>{const dt=e.clipboardData;if(!dt)return;if(dropFiles(dt).length||/<img/i.test(dt.getData('text/html')||'')){e.preventDefault();take(dt)}})}
 const dropHint=()=>`<div class="drop-hint">⇩ ${t('adm_dropHint')}</div>`;
 const newQid=()=>'q'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const qData=q=>q.kind==='quiz'?{q:q.q,a:q.a,t:q.t||20,img:q.img||'',aimg:q.aimg||'',x2:!!q.x2,qt:q.qt||'',alt:q.alt||[],en:q.en||null}:{q:q.q,a:q.a,f:q.f,alt:q.alt,img:q.img||'',aimg:q.aimg||''};
@@ -6299,7 +6592,7 @@ SCREENS.settings=function(){
 /* ========= boot ========= */
 applyLang();
 if(NATIVE){const A=PLUG('App');
-  if(A){const onUrl=u=>{const m=/r\/([A-Za-z0-9]{6})/.exec(u||'')||/#r-([A-Za-z0-9]{6})/.exec(u||'');if(m){pendingJoin=m[1].toUpperCase();if(profile&&current!=='game')tryPendingJoin()}};
+  if(A){const onUrl=u=>{const tm=/t\/(T[A-Za-z0-9]{6})/i.exec(u||'')||/#t-(T[A-Za-z0-9]{6})/i.exec(u||'');if(tm){const x=tm[1].toUpperCase();if(profile&&current!=='game')go('tour',{id:x});else pendingTour=x;return}const m=/r\/([A-Za-z0-9]{6})/.exec(u||'')||/#r-([A-Za-z0-9]{6})/.exec(u||'');if(m){pendingJoin=m[1].toUpperCase();if(profile&&current!=='game')tryPendingJoin()}};
     A.addListener('appUrlOpen',e=>onUrl(e&&e.url));
     if(A.getLaunchUrl)A.getLaunchUrl().then(r=>r&&onUrl(r.url)).catch(()=>{});
     A.addListener('backButton',()=>{const mb=$('.modal-back');if(mb){mb.remove();return}

@@ -487,3 +487,190 @@ alter table public.categories add column if not exists label text;
 alter table public.categories add column if not exists label_en text;
 alter table public.categories add column if not exists tier text check (tier in ('free','plus','premium'));
 alter table public.categories add column if not exists off boolean not null default false;
+
+------------------------------------------------------------------ tournaments (knockout; organised by Plus / Premium players)
+-- Everyone signed in can read a tournament (its code is the id). Every change goes through the functions below,
+-- so the bracket and who goes through are always worked out here on the server, never trusted from a phone.
+-- rounds: [[{p:[uid…], w:[uid…]|null, ready:bool}, …], …]  round 0 is the draw; later rounds are rebuilt from the winners.
+create table if not exists public.tournaments (
+  id          text primary key,
+  owner       uuid not null references auth.users(id) on delete cascade,
+  name        text not null,
+  game        text not null,
+  diff        integer not null default 0,
+  size        integer not null default 2 check (size between 2 and 4),      -- players in each match; the winner goes through
+  max_players integer not null check (max_players between 3 and 64),
+  status      text not null default 'open' check (status in ('open', 'running', 'done')),
+  players     jsonb not null default '[]',                                  -- [{uid, nm, av, cc}]
+  rounds      jsonb,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+create index if not exists tournaments_owner on public.tournaments (owner, created_at desc);
+create index if not exists tournaments_players on public.tournaments using gin (players jsonb_path_ops);
+alter table public.tournaments enable row level security;
+drop policy if exists "signed in players read tournaments" on public.tournaments;
+create policy "signed in players read tournaments" on public.tournaments for select to authenticated using (true);
+revoke insert, update, delete on public.tournaments from authenticated, anon;
+grant select on public.tournaments to authenticated;
+drop trigger if exists tournaments_touch on public.tournaments;
+create trigger tournaments_touch before update on public.tournaments for each row execute function public.touch_row();
+
+-- how many players the caller may put in a tournament: Plus 16, Premium 64, free 0
+create or replace function public.tour_cap() returns integer
+language sql stable security definer set search_path = public as $$
+  select case when public.is_admin() then 64 else coalesce((
+    select case when premium_until > now() and not banned then case when tier = 'plus' then 16 else 64 end else 0 end
+      from public.profiles where id = auth.uid()), 0) end;
+$$;
+
+create or replace function public.tour_me(p_me jsonb) returns jsonb
+language sql stable as $$
+  select jsonb_build_object('uid', auth.uid(), 'nm', left(coalesce(p_me ->> 'nm', '?'), 16),
+                            'av', left(coalesce(p_me ->> 'av', '🙂'), 8), 'cc', left(coalesce(p_me ->> 'cc', ''), 3));
+$$;
+
+-- rebuild every round after the draw from the results so far: winners move up, a match left with one player is a bye
+create or replace function public.tour_rebuild(p_id text) returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  tr public.tournaments; f int; lvl int := 0; n int; j int; k int;
+  r0 jsonb := '[]'; out_r jsonb; prev jsonb; nxt jsonb; mt jsonb; old jsonb; ps jsonb; w jsonb; ready boolean;
+begin
+  select * into tr from public.tournaments where id = p_id for update;
+  if tr.rounds is null or jsonb_array_length(tr.rounds) = 0 then return; end if;
+  f := tr.size;
+  for k in 0 .. jsonb_array_length(tr.rounds -> 0) - 1 loop
+    mt := tr.rounds -> 0 -> k; ps := coalesce(mt -> 'p', '[]');
+    w := case when jsonb_array_length(ps) <= 1 then ps else coalesce(mt -> 'w', 'null') end;
+    r0 := r0 || jsonb_build_array(jsonb_build_object('p', ps, 'w', w, 'ready', true));
+  end loop;
+  out_r := jsonb_build_array(r0); prev := r0;
+  while jsonb_array_length(prev) > 1 loop
+    lvl := lvl + 1; nxt := '[]'; n := jsonb_array_length(prev);
+    for j in 0 .. ((n + f - 1) / f) - 1 loop
+      ps := '[]'; ready := true;
+      for k in j * f .. least(j * f + f, n) - 1 loop
+        mt := prev -> k;
+        if coalesce(mt -> 'w', 'null') = 'null' then ready := false; else ps := ps || (mt -> 'w'); end if;
+      end loop;
+      old := tr.rounds -> lvl -> j; w := 'null';
+      if ready and jsonb_array_length(ps) <= 1 then w := ps;
+      elsif ready and old is not null and old -> 'p' = ps and coalesce(old -> 'w', 'null') <> 'null' then w := old -> 'w';
+      end if;
+      nxt := nxt || jsonb_build_array(jsonb_build_object('p', ps, 'w', w, 'ready', ready));
+    end loop;
+    out_r := out_r || jsonb_build_array(nxt); prev := nxt;
+  end loop;
+  update public.tournaments set rounds = out_r,
+         status = case when coalesce(prev -> 0 -> 'w', 'null') <> 'null' then 'done' else 'running' end
+   where id = p_id;
+end $$;
+revoke execute on function public.tour_rebuild(text) from public, anon, authenticated;
+
+create or replace function public.tour_create(p_name text, p_game text, p_diff int, p_size int, p_max int, p_play boolean, p_me jsonb)
+returns text language plpgsql security definer set search_path = public as $$
+declare cap int := public.tour_cap(); nid text; i int;
+begin
+  if auth.uid() is null or cap = 0 then raise exception 'need_plan'; end if;
+  if p_max < 3 or p_max > cap then raise exception 'cap'; end if;
+  if p_size not between 2 and 4 then raise exception 'bad'; end if;
+  if (select count(*) from public.tournaments where owner = auth.uid() and status <> 'done') >= 10 then raise exception 'too_many'; end if;
+  loop
+    nid := 'T';
+    for i in 1 .. 6 loop nid := nid || substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', 1 + floor(random() * 32)::int, 1); end loop;
+    exit when not exists (select 1 from public.tournaments where id = nid);
+  end loop;
+  insert into public.tournaments (id, owner, name, game, diff, size, max_players, players)
+  values (nid, auth.uid(), left(coalesce(nullif(trim(p_name), ''), '🏆'), 40), left(p_game, 20), coalesce(p_diff, 0), p_size, p_max,
+          case when p_play then jsonb_build_array(public.tour_me(p_me)) else '[]' end);
+  return nid;
+end $$;
+
+create or replace function public.tour_join(p_id text, p_me jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare tr public.tournaments;
+begin
+  select * into tr from public.tournaments where id = upper(p_id) for update;
+  if not found then raise exception 'not_found'; end if;
+  if tr.players @> jsonb_build_array(jsonb_build_object('uid', auth.uid())) then return; end if;
+  if tr.status <> 'open' then raise exception 'started'; end if;
+  if jsonb_array_length(tr.players) >= tr.max_players then raise exception 'full'; end if;
+  if exists (select 1 from public.profiles where id = auth.uid() and banned) then raise exception 'banned'; end if;
+  update public.tournaments set players = players || jsonb_build_array(public.tour_me(p_me)) where id = tr.id;
+end $$;
+
+-- leave (yourself) or remove a player (the organiser), only before the start
+create or replace function public.tour_remove(p_id text, p_uid uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare tr public.tournaments;
+begin
+  select * into tr from public.tournaments where id = p_id for update;
+  if not found or tr.status <> 'open' then raise exception 'started'; end if;
+  if p_uid <> auth.uid() and tr.owner <> auth.uid() then raise exception 'not_owner'; end if;
+  update public.tournaments set players = coalesce((select jsonb_agg(x) from jsonb_array_elements(tr.players) x where x ->> 'uid' <> p_uid::text), '[]')
+   where id = tr.id;
+end $$;
+
+-- the organiser starts with a draw (automatic, redrawn or arranged by hand): every player exactly once
+create or replace function public.tour_start(p_id text, p_r0 jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+declare tr public.tournaments; mt jsonb; all_u text[] := '{}'; pl text[]; n_m int;
+begin
+  select * into tr from public.tournaments where id = p_id for update;
+  if not found or tr.owner <> auth.uid() then raise exception 'not_owner'; end if;
+  if tr.status <> 'open' then raise exception 'started'; end if;
+  if jsonb_array_length(tr.players) < 3 then raise exception 'few'; end if;
+  n_m := jsonb_array_length(p_r0);
+  if n_m < 1 or n_m > 64 then raise exception 'bad'; end if;
+  for mt in select * from jsonb_array_elements(p_r0) loop
+    if jsonb_array_length(coalesce(mt -> 'p', '[]')) > tr.size then raise exception 'bad'; end if;
+    all_u := all_u || array(select jsonb_array_elements_text(mt -> 'p'));
+  end loop;
+  pl := array(select x ->> 'uid' from jsonb_array_elements(tr.players) x);
+  if cardinality(all_u) <> cardinality(pl) or cardinality(array(select distinct unnest(all_u))) <> cardinality(all_u)
+     or not (all_u <@ pl and pl <@ all_u) then raise exception 'bad'; end if;
+  update public.tournaments
+     set rounds = jsonb_build_array((select jsonb_agg(jsonb_build_object('p', x -> 'p', 'w', null)) from jsonb_array_elements(p_r0) x)),
+         status = 'running'
+   where id = tr.id;
+  perform public.tour_rebuild(tr.id);
+end $$;
+
+-- a player of the match reports its winner as soon as it ends (every phone in the match sends the same result)
+create or replace function public.tour_report(p_id text, p_r int, p_m int, p_win uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare tr public.tournaments; mt jsonb;
+begin
+  select * into tr from public.tournaments where id = p_id for update;
+  if not found or tr.status <> 'running' then return; end if;
+  mt := tr.rounds -> p_r -> p_m;
+  if mt is null or not coalesce((mt ->> 'ready')::boolean, false) or coalesce(mt -> 'w', 'null') <> 'null' then return; end if;
+  if not (mt -> 'p' ? auth.uid()::text) or not (mt -> 'p' ? p_win::text) then raise exception 'not_in_match'; end if;
+  update public.tournaments set rounds = jsonb_set(rounds, array[p_r::text, p_m::text, 'w'], jsonb_build_array(p_win::text)) where id = tr.id;
+  perform public.tour_rebuild(tr.id);
+end $$;
+
+-- the organiser decides a match (a player did not show up, or to correct a result); later rounds follow
+create or replace function public.tour_winner(p_id text, p_r int, p_m int, p_win uuid) returns void
+language plpgsql security definer set search_path = public as $$
+declare tr public.tournaments; mt jsonb;
+begin
+  select * into tr from public.tournaments where id = p_id for update;
+  if not found or (tr.owner <> auth.uid() and not public.is_admin()) then raise exception 'not_owner'; end if;
+  if tr.status = 'open' then raise exception 'not_started'; end if;
+  mt := tr.rounds -> p_r -> p_m;
+  if mt is null or not coalesce((mt ->> 'ready')::boolean, false) or not (mt -> 'p' ? p_win::text) then raise exception 'bad'; end if;
+  update public.tournaments set rounds = jsonb_set(rounds, array[p_r::text, p_m::text, 'w'], jsonb_build_array(p_win::text)) where id = tr.id;
+  perform public.tour_rebuild(tr.id);
+end $$;
+
+create or replace function public.tour_delete(p_id text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  delete from public.tournaments where id = p_id and (owner = auth.uid() or public.is_admin());
+end $$;
+
+grant execute on function public.tour_cap(), public.tour_create(text, text, int, int, int, boolean, jsonb), public.tour_join(text, jsonb),
+  public.tour_remove(text, uuid), public.tour_start(text, jsonb), public.tour_report(text, int, int, uuid),
+  public.tour_winner(text, int, int, uuid), public.tour_delete(text) to authenticated;
