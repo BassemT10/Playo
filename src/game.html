@@ -348,6 +348,13 @@ table.lb tr:last-child td{border-bottom:0}
 .rt-prize p{margin:4px 0}.rt-trophy{font-size:34px;line-height:1}
 .rt-games{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px;max-height:40vh;overflow:auto}
 .rt-li{width:100%;text-align:start;background:none;border:0;cursor:pointer;color:inherit;font:inherit}.rt-val{font-family:var(--f-display);font-size:20px;color:var(--accent)}
+.hx.steal{outline:3px dashed #fff;outline-offset:-6px;animation:hxpulse 1s infinite}
+.hf-judge{display:flex;flex-direction:column;gap:8px;width:min(640px,100%);margin:0 auto}
+@media(min-width:900px){.game.hf-tm{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'top top' 'pbar pbar' 'st st' 'board foot';align-items:center;column-gap:28px}.game.hf-tm .gtop{grid-area:top}.game.hf-tm .pbar{grid-area:pbar}.game.hf-tm .gstatus{grid-area:st}.game.hf-tm .gboard{grid-area:board;margin:0}.game.hf-tm .gfoot{grid-area:foot;max-width:none;width:100%}}.hf-judge .row .btn{font-size:20px;padding:14px}
+.hf-life{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:8px}.hf-lf{font-size:18px;margin:0 2px}.hf-lf.used{opacity:.25;filter:grayscale(1)}
+.hf-qc .hf-ans{margin-top:8px}.hf-ok{background:var(--good);color:#fff}.hf-no{background:var(--bad);color:#fff}.qsec.low{color:var(--bad)}
+.hf-teams b{margin-inline-start:6px;color:var(--text)}
+.tvm .hf-qc .qtext{font-size:30px}.tvm .hf-qc .hf-letter{font-size:72px}
 /* board games */
 .bgv{display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px;margin:0 auto}
 .bg-pls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -1026,6 +1033,15 @@ rt_myGames:['تقييمك في الألعاب','Your rating per game'],rt_total:
 ap_title:['الجوائز الشهرية','Monthly prizes'],ap_ar:['نص الجوائز (عربي)','Prizes text (Arabic)'],ap_en:['نص الجوائز (إنجليزي)','Prizes text (English)'],ap_ph:['مثال: الأول 50 د.ك · الثاني اشتراك سنة · الثالث اشتراك شهر','e.g. 1st 50 KWD · 2nd a year’s plan · 3rd a month’s plan'],
 ap_bonus:['نقاط الاشتراك تُحسب في ترتيب الشهر','Subscription points count in the monthly table'],ap_bonusD:['إيقافه يجعل ترتيب الجوائز من اللعب فقط (أسلم مع متاجر التطبيقات)','Off: the prize table is from play only (safer with the app stores)'],
 ap_save:['حفظ','Save'],ap_saved:['تم الحفظ','Saved'],ap_prev:['الفائزون الشهر الماضي','Last month’s winners'],ap_cur:['المتصدرون هذا الشهر','Leading this month'],ap_find:['ابحث عن الفائز بالاسم في صفحة «اللاعبون» لتتواصل معه.','Find a winner by name on the Players page to contact them.'],
+hf_teamsD:['فريقان وحكم على هذا الجهاز أو على التلفاز','Two teams and a judge on this device or the TV'],
+hf_teamDir:['الفريق {0} · {1}','Team {0} · {1}'],hf_colors:['ألوان الفريقين','Team colours'],hf_pair0:['أخضر وأزرق','Green & blue'],hf_pair1:['أخضر وأحمر','Green & red'],
+hf_tPick:['دور {0} — اختاروا حرفاً','{0}: pick a letter'],hf_tStealPick:['{0} — اختاروا خانة من خانات الفريق الآخر','{0}: pick one of the other team’s letters'],
+hf_tQ:['سؤال {0} · حرف {1}','{0}’s question · letter {1}'],hf_tStealQ:['🎯 {0} يحاول خطف حرف {1}','🎯 {0} tries to take {1}'],hf_tChance:['فرصة {0} للإجابة','{0}’s chance to answer'],
+hf_lifeOf:['وسائل {0}:','{0}’s help:'],hf_steal:['اخطف خانة من {0} (مرة واحدة)','Take a letter from {0} (once)'],hf_stealCancel:['إلغاء الخطف','Cancel'],
+hf_showAns:['إظهار الجواب للحكم','Show the answer (judge)'],hf_calling:['اتصال بصديق: 30 ثانية لـ{0}','Phone a friend: 30 seconds for {0}'],
+hf_judgeQ:['هل أجاب {0} صح؟','Did {0} answer right?'],hf_judgeQ2:['هل أجاب {0} صح؟','Did {0} answer right?'],hf_right:['صح','Right'],hf_wrong:['خطأ','Wrong'],
+hf_call:['اتصال بصديق','Phone a friend'],hf_swap:['تغيير السؤال','Change the question'],hf_noSwap:['لا يوجد سؤال آخر لهذا الحرف','No other question for this letter'],
+hf_tTook:['{0} أخذ حرف {1}','{0} takes {1}'],hf_stole:['🎯 {0} خطف حرف {1}!','🎯 {0} took {1}!'],hf_cellsN:['{0} خانة','{0} letters'],
 to_title:['البطولات','Tournaments'],
 to_tileD:['نظّم بطولة خروج المغلوب أو انضم إليها','Run or join a knockout tournament'],
 to_about:['بطولات خروج المغلوب: الفائز في كل مباراة يتأهل حتى يبقى بطل واحد. التنظيم للمشتركين (Plus حتى 16 لاعباً، Premium حتى 64)، والانضمام متاح للجميع بالكود أو الرابط.','Knockout tournaments: the winner of each match goes through until one champion is left. Subscribers organise them (Plus up to 16 players, Premium up to 64); anyone can join with the code or link.'],
@@ -1376,7 +1392,7 @@ pc_was:['الجواب: {0}','Answer: {0}'],pc_first:['الأسرع: {0}','Fastes
 rx_stage:['المرحلة {0} من {1}','Stage {0} of {1}'],rx_faster:['أسرع من قبل!','Faster now!'],rx_early:['مبكر!','Too early!'],rx_miss:['فاتك','Missed'],rx_youFirst:['أنت الأسرع! +1','You were fastest! +1'],rx_nobody:['لم يضغط أحد في الوقت الصحيح','Nobody tapped in time'],rx_avg:['متوسط سرعتك {0} ملي ثانية','Average {0} ms'],ms:['م.ث','ms'],
 rxg_goal:['اضغط عندما تصبح خضراء','Tap when it turns green'],rxg_wait:['انتظر…','Wait…'],rxg_now:['اضغط!','TAP!'],rxt_goal:['اضغط عند ظهور {0}','Tap when {0} appears'],rxc_goal:['اضغط عندما يطابق اللون الكلمة','Tap when the colour matches the word'],rxp_goal:['اضغط عندما تتطابق الصورتان','Tap when both pictures match'],
 sec_huroof:['حروف','Letters'],sec_huroofD:['خلية بخلية، أوصل طرفي اللوحة','Cell by cell, link the two sides'],g_huroof:['حروف','Letters'],g_huroofD:['جواب يبدأ بالحرف يكسب الخلية','An answer starting with the letter wins the cell'],
-r_huroof:[['لوحة من خلايا سداسية، في كل خلية حرف.','الفريق البرتقالي يحاول الوصل بين الأعلى والأسفل، والأخضر بين اليمين واليسار.','يختار الفريق صاحب الدور خلية، فيظهر سؤال جوابه يبدأ بذلك الحرف.','أول من يكتب الجواب الصحيح يأخذ الخلية لفريقه ويختار الخلية التالية.','وحدك تلعب ضد الكمبيوتر، وفي الغرفة يُقسم اللاعبون فريقين تلقائياً.'],['A board of hexagon cells, each holding a letter.','Orange tries to link top and bottom; green links left and right.','The side whose turn it is picks a cell, and a question appears whose answer starts with that letter.','The first player to type the right answer takes the cell for their side and picks the next one.','Alone you play the computer; in a room players are split into two sides automatically.']],
+r_huroof:[['لوحة من خلايا سداسية، في كل خلية حرف.','الفريق البرتقالي يحاول الوصل بين الأعلى والأسفل، والأخضر بين اليمين واليسار.','يختار الفريق صاحب الدور خلية، فيظهر سؤال جوابه يبدأ بذلك الحرف.','أول من يكتب الجواب الصحيح يأخذ الخلية لفريقه ويختار الخلية التالية.','وحدك تلعب ضد الكمبيوتر، وفي الغرفة يُقسم اللاعبون فريقين تلقائياً.','فرق مع حكم: فريقان بأسمائهما على جهاز واحد أو التلفاز. الفريق صاحب الدور يختار الحرف، والحكم يضغط صح أو خطأ، والخطأ يعطي الفريق الآخر فرصة. لكل فريق مرة واحدة: اتصال بصديق، تغيير السؤال، وخطف خانة من الفريق الآخر.'],['A board of hexagon cells, each holding a letter.','Orange tries to link top and bottom; green links left and right.','The side whose turn it is picks a cell, and a question appears whose answer starts with that letter.','The first player to type the right answer takes the cell for their side and picks the next one.','Alone you play the computer; in a room players are split into two sides automatically.','Teams with a judge: two named teams on one device or the TV. The team on turn picks the letter, the judge taps right or wrong, and a wrong answer gives the other team a chance. Once per game each team can phone a friend, change the question, and take a letter from the other team.']],
 hf_5:['لوحة 5×5','5×5 board'],hf_n:['لوحة {0}×{0}','{0}×{0} board'],hf_4:['لوحة 4×4 (أسرع)','4×4 board (quicker)'],hf_side1:['البرتقالي','Orange'],hf_side2:['الأخضر','Green'],hf_dir1:['↕ أعلى-أسفل','↕ top-bottom'],hf_dir2:['↔ يمين-يسار','↔ left-right'],
 hf_cpu:['الكمبيوتر','Computer'],hf_turn:['دور: {0}','Turn: {0}'],hf_pickNow:['اختر خلية','Pick a cell'],hf_waitPick:['{0} يختار خلية…','{0} is picking a cell…'],hf_cell:['حرف «{0}»','Letter “{0}”'],
 hf_type:['جواب يبدأ بحرف {0}…','An answer starting with {0}…'],hf_took:['{0} أخذ خلية «{1}»','{0} took “{1}”'],hf_youTook:['أخذتَ خلية «{0}»! +1','You took “{0}”! +1'],hf_won:['🏆 فاز {0}!','🏆 {0} wins!'],hf_winTag:['فاز · {0}','won · {0}'],hf_youAre:['أنت مع {0}','You are {0}'],
@@ -1613,7 +1629,7 @@ GAMES.push(
 {id:'quiz',sec:'quiz',ready:true,def:0,modes:['solo','friends','tv','online'],diffs:[{k:'r30',lbl:['qzRound',30],n:30,mult:1.3},{k:'r40',lbl:['qzRound',40],n:40,mult:1.5}],run:()=>gQuiz()},
 {id:'sudoku',sec:'sudoku',ready:true,def:0,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'d_easy',holes:36,target:300,mult:1},{k:'normal',lbl:'d_normal',holes:46,target:480,mult:1.4},{k:'hard',lbl:'d_hard',holes:54,target:720,mult:1.8}],run:()=>gSudoku()},
 {id:'hhj',sec:'huroof',ready:true,def:0,modes:TV_MODES,diffs:[{k:'n15',lbl:'hj_d15',n:15,T:120,mult:1},{k:'n20',lbl:'hj_d20',n:20,T:120,mult:1.2},{k:'all',lbl:'hj_dall',n:99,T:120,mult:1.4,hard:true}],run:()=>gHhj()},
-{id:'huroof',sec:'huroof',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2},...[7,8,9,10,12].map(n=>({k:'b'+n,lbl:['hf_n',n],n,mult:1.5+(n-5)*.12}))],run:()=>gHuroof()},
+{id:'huroof',sec:'huroof',ready:true,def:0,modes:['teams','friends','tv','online'],diffs:[{k:'b5',lbl:'hf_5',n:5,mult:1.5},{k:'b4',lbl:'hf_4',n:4,mult:1.2},...[7,8,9,10,12].map(n=>({k:'b'+n,lbl:['hf_n',n],n,mult:1.5+(n-5)*.12}))],run:()=>gHuroof()},
 {id:'wall',sec:'wall',ready:true,def:0,modes:TV_MODES,diffs:[{k:'face10',lbl:'wr_face10',mode:'face',walls:10,mult:1.3},{k:'face15',lbl:'wr_face15',mode:'face',walls:15,mult:1.4},{k:'race10',lbl:'wr_race',mode:'race',walls:10,mult:1.3},{k:'four',lbl:'wr_four',mode:'four',walls:6,mult:1.6}],run:()=>gWall()},
 {id:'clock',sec:'speed',ready:true,def:1,modes:['solo','local','friends','tv','online'],diffs:[{k:'t60',lbl:'pk_t60',T:60,mult:1},{k:'t80',lbl:'pk_t80',T:80,mult:1.1},{k:'t120',lbl:'pk_t120',T:120,mult:1.2}],run:()=>gClock()},
   {id:'pic',sec:'speed',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'full',lbl:'pc_full',n:15,mult:1.2,reveal:false},{k:'reveal',lbl:'pc_reveal',n:15,mult:1.4,reveal:true}],run:()=>gPic()},
@@ -2676,7 +2692,7 @@ SCREENS.setup=function(p){
     app.innerHTML=head(t('g_'+g.id),GAMES.filter(x=>x.sec===g.sec).length>1?'games':'home')+`<div class="stack">
     <div class="setup-art" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div>
     <div class="panel"><h3 style="margin-bottom:8px">${t('howTo')}</h3><ul class="rules">${t('r_'+g.id).map(r=>`<li>${r}</li>`).join('')}</ul></div>
-    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t(g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):'m_'+m+'D')}</span></button>`).join('')}</div></div>
+    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t(g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):g.id==='huroof'&&m==='teams'?'hf_teamsD':'m_'+m+'D')}</span></button>`).join('')}</div></div>
       ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
       ${g.diffs.length<2?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
       ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${(CONTENT.psets||[]).filter(x=>x[3]&&x[3].length>=4).map(x=>`<button class="chip ${st.set===x[0]?'on':''}" data-set="${esc(x[0])}"><img src="${esc(x[3][0])}" alt="" class="chip-img"> ${esc(L()?x[2]||x[1]:x[1])}</button>`).join('')}${Object.keys(PAIR_SETS).filter(k=>!(((CONTENT.off||{}).psets)||[]).includes(k)).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
@@ -2687,7 +2703,7 @@ SCREENS.setup=function(p){
       ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.bg2?[2]:g.id==='spy'?[3,4,5,6,7,8]:g.id==='clock'?[2,3,4,5,6,8,10]:[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
         <div class="stack" style="gap:8px"><input type="text" value="${esc(profile.name)}" disabled aria-label="${t('playerN',1)}">${[...Array(st.count-1)].map((_,i)=>`<input type="text" id="pn${i}" maxlength="14" placeholder="${t('playerN',i+2)}" value="${esc(st.names[i])}" data-ni="${i}">`).join('')}</div></div>`:''}
       ${st.mode==='online'&&!g.bg?`<div><h3 style="margin-bottom:8px">${t('matchSize')}</h3><div class="seg">${[2,3,4].map(n=>`<button data-size="${n}" class="${st.size===n?'on':''}">${t('nPlayers',n)}</button>`).join('')}</div></div>`:''}
-      ${st.mode==='teams'?feudSetupHtml(st):''}
+      ${st.mode==='teams'?(g.id==='huroof'?hfSetupHtml(st):feudSetupHtml(st)):''}
       <button class="btn primary block" id="go">${ic('play')} ${t('startMatch')}</button></div></div>`;
     $$('[data-mode]').forEach(b=>b.onclick=()=>{if(modeLocked(b.dataset.mode,g)){needPrem();return}sfx('tap');st.mode=b.dataset.mode;render()});
     $$('[data-diff]').forEach(b=>b.onclick=()=>{if(diffLocked(g,g.diffs[+b.dataset.diff])){needPrem();return}sfx('tap');st.diff=+b.dataset.diff;render()});
@@ -2698,11 +2714,12 @@ SCREENS.setup=function(p){
     $$('[data-count]').forEach(b=>b.onclick=()=>{if(g.id==='clock'&&+b.dataset.count>pckCap()){needPrem();return}st.count=+b.dataset.count;while(st.names.length<st.count-1)st.names.push('');render()});
     $$('[data-size]').forEach(b=>b.onclick=()=>{st.size=+b.dataset.size;render()});
     $$('[data-ni]').forEach(i=>i.oninput=()=>{st.names[+i.dataset.ni]=i.value});
-    $$('[data-teams]').forEach(b=>b.onclick=()=>{st.teams=+b.dataset.teams;render()});$$('[data-tn]').forEach(i=>i.oninput=()=>{st.tnames[+i.dataset.tn]=i.value});$$('[data-fr]').forEach(b=>b.onclick=()=>{st.frounds=+b.dataset.fr;render()});$$('[data-fs]').forEach(b=>b.onclick=()=>{st.fsrc=b.dataset.fs;render()});
+    $$('[data-teams]').forEach(b=>b.onclick=()=>{st.teams=+b.dataset.teams;render()});$$('[data-hcol]').forEach(b=>b.onclick=()=>{st.hcol=+b.dataset.hcol;sfx('tick');render()});$$('[data-tn]').forEach(i=>i.oninput=()=>{st.tnames[+i.dataset.tn]=i.value});$$('[data-fr]').forEach(b=>b.onclick=()=>{st.frounds=+b.dataset.fr;render()});$$('[data-fs]').forEach(b=>b.onclick=()=>{st.fsrc=b.dataset.fs;render()});
     const xt=$('#xt');if(xt)xt.onclick=()=>{settings.extraTurn=!settings.extraTurn;store.set('settings',settings);render()};
     $('#go').onclick=async()=>{if(g.id==='survive')st.qts=['mc','tf'];if(modeLocked(st.mode,g)||diffLocked(g,g.diffs[st.diff])||st.cats.some(catLocked)){needPrem();return}sfx('tap');const uqs=st.uset?usetQs(st.uset,g.diffs[st.diff].n||QZ.N):null;if(st.uset&&(!uqs||!uqs.length)){toast(t('us_empty'));return}
       if(st.uset&&XSETS.some(x=>x.id===st.uset)){const sb=ACC.client();if(sb)sb.rpc('set_played',{p_id:st.uset}).then(()=>{},()=>{})}
       const cfg={game:g.id,diffIdx:st.diff,mode:st.mode,opts:{set:st.set,cats:st.cats,qts:st.qts,names:st.names.slice(0,st.count-1),size:st.size,uqs,teams:st.tnames.slice(0,st.teams).map((x,i)=>x.trim()||t('fd_teamN',i+1)),frounds:st.frounds,fsrc:st.fsrc}};
+      if(g.id==='huroof'&&st.mode==='teams'){cfg.opts.teams=[0,1].map(i=>(st.tnames[i]||'').trim()||t('fd_teamN',i+1));cfg.opts.hcol=st.hcol||0}
       if(g.bg){cfg.opts.size=bgSeats(g,g.diffs[st.diff]);if(g.bg2&&st.mode==='online')cfg.diffIdx=g.def}
       if(st.mode==='tv'){$('#go').disabled=true;const ok=await NET.readyP;if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{cats:st.cats,qts:st.qts,uqs},tv:true,cap:roomCap(g.id)})){go('lobby',{});return}$('#go').disabled=false;noLiveModal();return}
       if(st.mode==='friends'){$('#go').disabled=true;const ok=await NET.readyP;
@@ -4075,9 +4092,79 @@ function hfAsk(box,q,letter,id,isStopped){return new Promise(res=>{const t0=perf
     if(el>=HF.T*1000||(isStopped&&isStopped()))return fin({ms:null});raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)})}
 const hfPickQ=(by,l,used,R)=>{const L1=(by[l]||[]).filter(q=>!used.has(q.id));const L2=L1.length?L1:(by[l]||[]);return L2[Math.floor(R()*L2.length)]};
 
+/* ----- Huroof · two teams with a judge: one device (a laptop on the TV works best). The team on turn picks a letter,
+   the question shows on the screen, the judge marks right or wrong. A wrong answer gives the other team a chance at the
+   same question. Each team has, once per game: 📞 call a friend (a fresh 30 s), 🔁 another question for the same letter,
+   🎯 take one of the other team's letters (answer it right and it becomes yours). Turns alternate after every question.
+   The first team to join its two sides wins: team 1 top↔bottom, team 2 right↔left. ----- */
+const HF_PAIRS=[['#22B573','#3E7BFA'],['#22B573','#E5484D']];
+async function gHuroofTeams(){
+  const id=M.id,o=M.cfg.opts||{},n=M.diff.n,R=Math.random,by=hfPool(false),L=hfBoardLetters(n,R,false),own=Array(n*n).fill(0),used=new Set();
+  const pair=HF_PAIRS[o.hcol|0]||HF_PAIRS[0],tm=M.players.slice(0,2);
+  tm.forEach((p,i)=>{p.side=i+1;p.col=pair[i];p.avatar=i?'🔷':'🟢';if(o.hcol===1&&i)p.avatar='🔴';p.score=0;p.scoreText='0'});M.players=tm;M.solo=false;M.showTurn=true;
+  const life={1:{call:1,swap:1,steal:1},2:{call:1,swap:1,steal:1}};
+  gameShell();renderPlayers();if(innerWidth>=900)document.body.classList.add('tvm');const sec=$('.game');if(sec)sec.classList.add('hf-tm');
+  const board=$('#gboard'),foot=$('#gfoot'),root=$('#app')||document.body;root.style.setProperty('--hf1',pair[0]);root.style.setProperty('--hf2',pair[1]);
+  const clean=()=>{root.style.removeProperty('--hf1');root.style.removeProperty('--hf2')};
+  let turn=1;
+  const nm=s=>esc(tm[s-1].name);
+  const bar=()=>`<div class="hf-teams">${[1,2].map(s=>`<span class="t${s} ${turn===s?'on':''}">● ${nm(s)} <i>${t('hf_dir'+s)}</i> <b class="tnum">${tm[s-1].score}</b></span>`).join('')}</div>`;
+  const lifeTxt=s=>{const l=life[s];return`<span class="hf-lf ${l.call?'':'used'}">📞</span><span class="hf-lf ${l.swap?'':'used'}">🔁</span><span class="hf-lf ${l.steal?'':'used'}">🎯</span>`};
+  const paint=(cell,pick)=>{board.innerHTML=bar()+hfBoardHtml(L,own,n,pick);if(cell!=null){const c=$(`[data-hx="${cell}"]`,board);if(c)c.classList.add('cur')}};
+  while(alive(id)){
+    M.cur=turn-1;renderPlayers();let stealing=false;
+    /* 1 · the team on turn picks a letter (or, once, one of the other team's) */
+    const cell=await new Promise(res=>{const draw=()=>{if(!alive(id))return res(-1);
+        status(t(stealing?'hf_tStealPick':'hf_tPick',nm(turn)));paint(null,!stealing);
+        if(stealing)$$('[data-hx]',board).forEach(b=>{const i=+b.dataset.hx;b.disabled=own[i]!==3-turn;if(!b.disabled)b.classList.add('steal')});
+        $$('[data-hx]:not([disabled])',board).forEach(b=>b.onclick=()=>{sfx('tap');res(+b.dataset.hx)});
+        const canSteal=life[turn].steal&&own.some(x=>x===3-turn);
+        foot.innerHTML=`<div class="hf-judge"><div class="hf-life"><span class="small muted">${t('hf_lifeOf',nm(turn))} ${lifeTxt(turn)}</span>${canSteal?`<button class="btn ${stealing?'primary':''}" id="hfst">🎯 ${stealing?t('hf_stealCancel'):t('hf_steal',nm(3-turn))}</button>`:''}</div></div>`;
+        const sb=$('#hfst');if(sb)sb.onclick=()=>{stealing=!stealing;sfx('tick');draw()}};draw()});
+    if(cell<0||!alive(id)){clean();return}
+    const steal=own[cell]===3-turn;if(steal)life[turn].steal=0;
+    let q=hfPickQ(by,L[cell],used,R);used.add(q.id);
+    /* 2 · the question on the screen; the judge marks it */
+    const out=await new Promise(res=>{let phase=1,t0=Date.now(),T=30,show=false,call=false,raf=0,beeped=false;
+      const draw=()=>{const lf=life[turn];paint(cell,false);
+        status(phase===1?t(steal?'hf_tStealQ':'hf_tQ',nm(turn),L[cell]):t('hf_tChance',nm(3-turn)));
+        foot.innerHTML=`<div class="hf-judge"><div class="qcard hf-qc"><div class="qtimer"><i id="hfbar"></i></div><b class="qsec tnum" id="hfsec">${T}</b><span class="hf-letter">${L[cell]}</span><p class="qtext">${esc(q.q)}</p>
+            <button class="btn ghost sm hf-ans" id="hfans">${show?'🙈 '+esc(q.a[0]):'👁 '+t('hf_showAns')}</button></div>
+          ${call?`<p class="note" style="text-align:center;margin:0">📞 ${t('hf_calling',nm(turn))}</p>`:''}
+          <p class="pic-ans" style="margin:6px 0">${phase===1?t('hf_judgeQ',nm(turn)):t('hf_judgeQ2',nm(3-turn))}</p>
+          <div class="row" style="gap:10px"><button class="btn hf-ok" style="flex:1" id="hfok">✓ ${t('hf_right')}</button><button class="btn hf-no" style="flex:1" id="hfno">✗ ${t('hf_wrong')}</button></div>
+          ${phase===1&&(lf.call||lf.swap)?`<div class="hf-life">${lf.call?`<button class="btn sm" id="hfcall">📞 ${t('hf_call')}</button>`:''}${lf.swap?`<button class="btn sm" id="hfswap">🔁 ${t('hf_swap')}</button>`:''}</div>`:''}</div>`;
+        $('#hfans').onclick=()=>{show=!show;sfx('tick');draw()};
+        $('#hfok').onclick=()=>{cancelAnimationFrame(raf);res(phase===1?'me':'other')};
+        $('#hfno').onclick=()=>{sfx('bad');if(phase===1&&!steal){phase=2;t0=Date.now();T=20;show=false;call=false;beeped=false;draw()}else{cancelAnimationFrame(raf);res('none')}};
+        const cb=$('#hfcall');if(cb)cb.onclick=()=>{life[turn].call=0;call=true;t0=Date.now();T=30;beeped=false;sfx('turn');draw()};
+        const sw=$('#hfswap');if(sw)sw.onclick=()=>{const nq=(by[L[cell]]||[]).filter(x=>!used.has(x.id));if(!nq.length){toast(t('hf_noSwap'));return}
+          life[turn].swap=0;q=nq[Math.floor(R()*nq.length)];used.add(q.id);show=false;t0=Date.now();T=30;beeped=false;sfx('turn');draw()}};
+      const tick=()=>{if(!alive(id))return res('quit');const left=Math.max(0,T-(Date.now()-t0)/1000),b=$('#hfbar'),s=$('#hfsec');
+        if(b)b.style.width=left/T*100+'%';if(s){s.textContent=Math.ceil(left);s.classList.toggle('low',left<=5)}if(!left&&!beeped){beeped=true;sfx('bad')}raf=requestAnimationFrame(tick)};
+      draw();raf=requestAnimationFrame(tick)});
+    if(out==='quit'||!alive(id)){clean();return}
+    const got=out==='me'?turn:out==='other'?3-turn:0;
+    if(got){if(own[cell]&&own[cell]!==got)tm[own[cell]-1].score--;own[cell]=got;tm[got-1].score++;sfx('good')}
+    tm.forEach(p=>p.scoreText=String(p.score));renderPlayers();paint(cell,false);
+    foot.innerHTML=`<div class="hf-judge"><p class="pic-ans">${t('pc_was',esc(q.a[0]))}</p><div class="qz-fb ${got?'ok':'na'}"><b>${got?t(steal&&got===turn?'hf_stole':'hf_tTook',nm(got),L[cell]):t('pc_none')}</b></div></div>`;
+    const ws=[1,2].find(s=>hfWins(own,n,s));
+    if(ws){status(t('hf_won',nm(ws)));await sleep(1600);if(!alive(id)){clean();return}
+      sfx('win');setTimeout(()=>typeof confetti==='function'&&confetti(),200);const lose=3-ws;
+      app.innerHTML=`<section class="tvs tv-end" style="--hf1:${pair[0]};--hf2:${pair[1]}"><h2 class="tv-h">${t('g_huroof')}</h2><div class="tv-ranks">
+          <div class="tv-rank first"><b class="tnum">🏆</b><span style="color:${pair[ws-1]}">${nm(ws)}</span><span class="tnum">${arN(tm[ws-1].score,'خانات','خانة','letters')}</span></div>
+          <div class="tv-rank"><b class="tnum">2</b><span style="color:${pair[lose-1]}">${nm(lose)}</span><span class="tnum">${arN(tm[lose-1].score,'خانات','خانة','letters')}</span></div></div>
+        <div class="row" style="justify-content:center;gap:10px"><button class="btn primary" id="hfagain">${ic('redo')} ${t('fd_again')}</button><button class="btn" id="hfhome">${ic('home')} ${t('fd_home')}</button></div></section>`;
+      M.alive=false;clean();$('#hfagain').onclick=()=>startMatch(M.cfg);$('#hfhome').onclick=()=>go('home');return}
+    await sleep(2200);if(!alive(id)){clean();return}
+    turn=3-turn}}
+const hfSetupHtml=st=>`<div><h3 style="margin-bottom:8px">${t('fd_teams')}</h3><div class="stack" style="gap:8px">${[0,1].map(i=>`<label class="field"><span style="color:${HF_PAIRS[st.hcol||0][i]}">● ${t('hf_teamDir',i+1,t('hf_dir'+(i+1)))}</span><input type="text" maxlength="16" data-tn="${i}" placeholder="${t('fd_teamN',i+1)}" value="${esc(st.tnames[i]||'')}"></label>`).join('')}</div></div>
+<div><h3 style="margin-bottom:8px">${t('hf_colors')}</h3><div class="chips">${HF_PAIRS.map((p,k)=>`<button class="chip ${(st.hcol||0)===k?'on':''}" data-hcol="${k}"><span style="color:${p[0]}">●</span> <span style="color:${p[1]}">●</span> ${t('hf_pair'+k)}</button>`).join('')}</div></div>`;
+
 /* ----- solo (vs the computer) and vs bots ----- */
 async function gHuroof(){
   if(M.net)return gHuroofLive();
+  if(M.cfg.mode==='teams')return gHuroofTeams();
   const id=M.id,n=M.diff.n,R=Math.random,by=hfPool(false),L=hfBoardLetters(n,R,false),own=Array(n*n).fill(0),used=new Set();
   if(!M.players.some(p=>p.isBot))M.players.push({id:'bot',name:t('hf_cpu'),avatar:'🤖',col:PCOL[1],isBot:true,skill:.55,score:0});
   M.solo=false;M.players.forEach((p,i)=>{p.side=i%2?2:1;p.score=0;p.scoreText='0'});M.showTurn=false;
