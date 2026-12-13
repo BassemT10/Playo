@@ -352,7 +352,8 @@ table.lb tr:last-child td{border-bottom:0}
 .hf-judge{display:flex;flex-direction:column;gap:8px;width:min(640px,100%);margin:0 auto}
 @media(min-width:900px){.game.hf-tm{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'top top' 'pbar pbar' 'st st' 'board foot';align-items:center;column-gap:28px}.game.hf-tm .gtop{grid-area:top}.game.hf-tm .pbar{grid-area:pbar}.game.hf-tm .gstatus{grid-area:st}.game.hf-tm .gboard{grid-area:board;margin:0}.game.hf-tm .gfoot{grid-area:foot;max-width:none;width:100%}}.hf-judge .row .btn{font-size:20px;padding:14px}
 .hf-life{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:8px}.hf-lf{font-size:18px;margin:0 2px}.hf-lf.used{opacity:.25;filter:grayscale(1)}
-.hf-qc .hf-ans{margin-top:8px}.hf-ok{background:var(--good);color:#fff}.hf-no{background:var(--bad);color:#fff}.qsec.low{color:var(--bad)}
+.hf-qc .hf-ans{margin-top:8px}.hf-reveal{text-align:center;font:900 34px var(--f-display);color:var(--accent);margin:8px 0 0}.tvm .hf-reveal{font-size:52px}
+.hf-now{text-align:center;font-weight:900;font-size:20px;color:var(--tc);margin:4px 0}.tvm .hf-now{font-size:28px}.hf-win .btn{font-size:20px;padding:16px}.qsec.low{color:var(--bad)}
 .hf-teams b{margin-inline-start:6px;color:var(--text)}
 .tvm .hf-qc .qtext{font-size:30px}.tvm .hf-qc .hf-letter{font-size:72px}
 /* board games */
@@ -1033,6 +1034,8 @@ rt_myGames:['تقييمك في الألعاب','Your rating per game'],rt_total:
 ap_title:['الجوائز الشهرية','Monthly prizes'],ap_ar:['نص الجوائز (عربي)','Prizes text (Arabic)'],ap_en:['نص الجوائز (إنجليزي)','Prizes text (English)'],ap_ph:['مثال: الأول 50 د.ك · الثاني اشتراك سنة · الثالث اشتراك شهر','e.g. 1st 50 KWD · 2nd a year’s plan · 3rd a month’s plan'],
 ap_bonus:['نقاط الاشتراك تُحسب في ترتيب الشهر','Subscription points count in the monthly table'],ap_bonusD:['إيقافه يجعل ترتيب الجوائز من اللعب فقط (أسلم مع متاجر التطبيقات)','Off: the prize table is from play only (safer with the app stores)'],
 ap_save:['حفظ','Save'],ap_saved:['تم الحفظ','Saved'],ap_prev:['الفائزون الشهر الماضي','Last month’s winners'],ap_cur:['المتصدرون هذا الشهر','Leading this month'],ap_find:['ابحث عن الفائز بالاسم في صفحة «اللاعبون» لتتواصل معه.','Find a winner by name on the Players page to contact them.'],
+hf_tWho:['من أجاب صح؟','Who got it right?'],hf_whoGot:['اضغط على الفريق الذي أجاب صح ليأخذ الحرف','Tap the team that got it right to give them the letter'],hf_nobody:['لا أحد','Nobody'],
+hf_nowAns:['{0} يجيب الآن','{0} answers now'],hf_nowAns2:['الآن فرصة {0}','Now it’s {0}’s turn'],hf_toOther:['انتقل إلى {0}','Go to {0}'],hf_answer:['الجواب','Answer'],
 hf_teamsD:['فريقان وحكم على هذا الجهاز أو على التلفاز','Two teams and a judge on this device or the TV'],
 hf_teamDir:['الفريق {0} · {1}','Team {0} · {1}'],hf_colors:['ألوان الفريقين','Team colours'],hf_pair0:['أخضر وأزرق','Green & blue'],hf_pair1:['أخضر وأحمر','Green & red'],
 hf_tPick:['دور {0} — اختاروا حرفاً','{0}: pick a letter'],hf_tStealPick:['{0} — اختاروا خانة من خانات الفريق الآخر','{0}: pick one of the other team’s letters'],
@@ -1392,7 +1395,7 @@ pc_was:['الجواب: {0}','Answer: {0}'],pc_first:['الأسرع: {0}','Fastes
 rx_stage:['المرحلة {0} من {1}','Stage {0} of {1}'],rx_faster:['أسرع من قبل!','Faster now!'],rx_early:['مبكر!','Too early!'],rx_miss:['فاتك','Missed'],rx_youFirst:['أنت الأسرع! +1','You were fastest! +1'],rx_nobody:['لم يضغط أحد في الوقت الصحيح','Nobody tapped in time'],rx_avg:['متوسط سرعتك {0} ملي ثانية','Average {0} ms'],ms:['م.ث','ms'],
 rxg_goal:['اضغط عندما تصبح خضراء','Tap when it turns green'],rxg_wait:['انتظر…','Wait…'],rxg_now:['اضغط!','TAP!'],rxt_goal:['اضغط عند ظهور {0}','Tap when {0} appears'],rxc_goal:['اضغط عندما يطابق اللون الكلمة','Tap when the colour matches the word'],rxp_goal:['اضغط عندما تتطابق الصورتان','Tap when both pictures match'],
 sec_huroof:['حروف','Letters'],sec_huroofD:['خلية بخلية، أوصل طرفي اللوحة','Cell by cell, link the two sides'],g_huroof:['حروف','Letters'],g_huroofD:['جواب يبدأ بالحرف يكسب الخلية','An answer starting with the letter wins the cell'],
-r_huroof:[['لوحة من خلايا سداسية، في كل خلية حرف.','الفريق البرتقالي يحاول الوصل بين الأعلى والأسفل، والأخضر بين اليمين واليسار.','يختار الفريق صاحب الدور خلية، فيظهر سؤال جوابه يبدأ بذلك الحرف.','أول من يكتب الجواب الصحيح يأخذ الخلية لفريقه ويختار الخلية التالية.','وحدك تلعب ضد الكمبيوتر، وفي الغرفة يُقسم اللاعبون فريقين تلقائياً.','فرق مع حكم: فريقان بأسمائهما على جهاز واحد أو التلفاز. الفريق صاحب الدور يختار الحرف، والحكم يضغط صح أو خطأ، والخطأ يعطي الفريق الآخر فرصة. لكل فريق مرة واحدة: اتصال بصديق، تغيير السؤال، وخطف خانة من الفريق الآخر.'],['A board of hexagon cells, each holding a letter.','Orange tries to link top and bottom; green links left and right.','The side whose turn it is picks a cell, and a question appears whose answer starts with that letter.','The first player to type the right answer takes the cell for their side and picks the next one.','Alone you play the computer; in a room players are split into two sides automatically.','Teams with a judge: two named teams on one device or the TV. The team on turn picks the letter, the judge taps right or wrong, and a wrong answer gives the other team a chance. Once per game each team can phone a friend, change the question, and take a letter from the other team.']],
+r_huroof:[['لوحة من خلايا سداسية، في كل خلية حرف.','الفريق البرتقالي يحاول الوصل بين الأعلى والأسفل، والأخضر بين اليمين واليسار.','يختار الفريق صاحب الدور خلية، فيظهر سؤال جوابه يبدأ بذلك الحرف.','أول من يكتب الجواب الصحيح يأخذ الخلية لفريقه ويختار الخلية التالية.','وحدك تلعب ضد الكمبيوتر، وفي الغرفة يُقسم اللاعبون فريقين تلقائياً.','فرق مع حكم: فريقان بأسمائهما على جهاز واحد أو التلفاز. الفريق صاحب الدور يختار الحرف، ثم 30 ثانية له و30 ثانية للفريق الآخر للإجابة شفهياً، وبعدها يُضغط «الجواب» فيظهر للجميع ويُختار الفريق الذي أجاب صح. لكل فريق مرة واحدة: اتصال بصديق، تغيير السؤال، وخطف خانة من الفريق الآخر.'],['A board of hexagon cells, each holding a letter.','Orange tries to link top and bottom; green links left and right.','The side whose turn it is picks a cell, and a question appears whose answer starts with that letter.','The first player to type the right answer takes the cell for their side and picks the next one.','Alone you play the computer; in a room players are split into two sides automatically.','Teams with a judge: two named teams on one device or the TV. The team on turn picks the letter; it gets 30 seconds, then the other team 30 seconds, answering out loud; then «Answer» shows it to everyone and the judge taps the team that got it. Once per game each team can phone a friend, change the question, and take a letter from the other team.']],
 hf_5:['لوحة 5×5','5×5 board'],hf_n:['لوحة {0}×{0}','{0}×{0} board'],hf_4:['لوحة 4×4 (أسرع)','4×4 board (quicker)'],hf_side1:['البرتقالي','Orange'],hf_side2:['الأخضر','Green'],hf_dir1:['↕ أعلى-أسفل','↕ top-bottom'],hf_dir2:['↔ يمين-يسار','↔ left-right'],
 hf_cpu:['الكمبيوتر','Computer'],hf_turn:['دور: {0}','Turn: {0}'],hf_pickNow:['اختر خلية','Pick a cell'],hf_waitPick:['{0} يختار خلية…','{0} is picking a cell…'],hf_cell:['حرف «{0}»','Letter “{0}”'],
 hf_type:['جواب يبدأ بحرف {0}…','An answer starting with {0}…'],hf_took:['{0} أخذ خلية «{1}»','{0} took “{1}”'],hf_youTook:['أخذتَ خلية «{0}»! +1','You took “{0}”! +1'],hf_won:['🏆 فاز {0}!','🏆 {0} wins!'],hf_winTag:['فاز · {0}','won · {0}'],hf_youAre:['أنت مع {0}','You are {0}'],
@@ -4093,8 +4096,8 @@ function hfAsk(box,q,letter,id,isStopped){return new Promise(res=>{const t0=perf
 const hfPickQ=(by,l,used,R)=>{const L1=(by[l]||[]).filter(q=>!used.has(q.id));const L2=L1.length?L1:(by[l]||[]);return L2[Math.floor(R()*L2.length)]};
 
 /* ----- Huroof · two teams with a judge: one device (a laptop on the TV works best). The team on turn picks a letter,
-   the question shows on the screen, the judge marks right or wrong. A wrong answer gives the other team a chance at the
-   same question. Each team has, once per game: 📞 call a friend (a fresh 30 s), 🔁 another question for the same letter,
+   the question shows on the screen: 30 s for that team, then 30 s for the other, both answering out loud;
+   «الجواب» shows the answer to everyone and the judge taps the team that got it. Each team has, once per game: 📞 call a friend (a fresh 30 s), 🔁 another question for the same letter,
    🎯 take one of the other team's letters (answer it right and it becomes yours). Turns alternate after every question.
    The first team to join its two sides wins: team 1 top↔bottom, team 2 right↔left. ----- */
 const HF_PAIRS=[['#22B573','#3E7BFA'],['#22B573','#E5484D']];
@@ -4124,30 +4127,37 @@ async function gHuroofTeams(){
     if(cell<0||!alive(id)){clean();return}
     const steal=own[cell]===3-turn;if(steal)life[turn].steal=0;
     let q=hfPickQ(by,L[cell],used,R);used.add(q.id);
-    /* 2 · the question on the screen; the judge marks it */
-    const out=await new Promise(res=>{let phase=1,t0=Date.now(),T=30,show=false,call=false,raf=0,beeped=false;
+    /* 2 · the question on the screen: 30 s for the team on turn, then 30 s for the other team, both answering out loud.
+       «الجواب» shows the answer to everyone, with a button for each team under it: tap the team that got it right. */
+    const out=await new Promise(res=>{let phase=1,t0=Date.now(),T=30,shown=false,call=false,raf=0,beeped=false;
+      const who=()=>phase===1?turn:3-turn;
       const draw=()=>{const lf=life[turn];paint(cell,false);
-        status(phase===1?t(steal?'hf_tStealQ':'hf_tQ',nm(turn),L[cell]):t('hf_tChance',nm(3-turn)));
-        foot.innerHTML=`<div class="hf-judge"><div class="qcard hf-qc"><div class="qtimer"><i id="hfbar"></i></div><b class="qsec tnum" id="hfsec">${T}</b><span class="hf-letter">${L[cell]}</span><p class="qtext">${esc(q.q)}</p>
-            <button class="btn ghost sm hf-ans" id="hfans">${show?'🙈 '+esc(q.a[0]):'👁 '+t('hf_showAns')}</button></div>
-          ${call?`<p class="note" style="text-align:center;margin:0">📞 ${t('hf_calling',nm(turn))}</p>`:''}
-          <p class="pic-ans" style="margin:6px 0">${phase===1?t('hf_judgeQ',nm(turn)):t('hf_judgeQ2',nm(3-turn))}</p>
-          <div class="row" style="gap:10px"><button class="btn hf-ok" style="flex:1" id="hfok">✓ ${t('hf_right')}</button><button class="btn hf-no" style="flex:1" id="hfno">✗ ${t('hf_wrong')}</button></div>
-          ${phase===1&&(lf.call||lf.swap)?`<div class="hf-life">${lf.call?`<button class="btn sm" id="hfcall">📞 ${t('hf_call')}</button>`:''}${lf.swap?`<button class="btn sm" id="hfswap">🔁 ${t('hf_swap')}</button>`:''}</div>`:''}</div>`;
-        $('#hfans').onclick=()=>{show=!show;sfx('tick');draw()};
-        $('#hfok').onclick=()=>{cancelAnimationFrame(raf);res(phase===1?'me':'other')};
-        $('#hfno').onclick=()=>{sfx('bad');if(phase===1&&!steal){phase=2;t0=Date.now();T=20;show=false;call=false;beeped=false;draw()}else{cancelAnimationFrame(raf);res('none')}};
+        status(shown?t('hf_tWho'):phase===1?t(steal?'hf_tStealQ':'hf_tQ',nm(turn),L[cell]):t('hf_tChance',nm(3-turn)));
+        foot.innerHTML=`<div class="hf-judge"><div class="qcard hf-qc">${shown?'':`<div class="qtimer"><i id="hfbar"></i></div><b class="qsec tnum" id="hfsec">${T}</b>`}<span class="hf-letter">${L[cell]}</span><p class="qtext">${esc(q.q)}</p>
+            ${shown?`<p class="hf-reveal">${esc(q.a[0])}</p>`:''}</div>
+          ${shown?`<p class="pic-ans" style="margin:4px 0">${t('hf_whoGot')}</p><div class="row hf-win" style="gap:10px">${[turn,3-turn].map(s=>`<button class="btn" style="flex:1;background:${pair[s-1]};color:#fff" data-win="${s}">${nm(s)}</button>`).join('')}</div><button class="btn ghost" id="hfnone">${t('hf_nobody')}</button>`
+          :`<p class="hf-now" style="--tc:${pair[who()-1]}">${call?'📞 ':''}${t(phase===1?'hf_nowAns':'hf_nowAns2',nm(who()))}</p>
+            <div class="row" style="gap:10px">${phase===1?`<button class="btn" style="flex:1" id="hfnext">⏭ ${t('hf_toOther',nm(3-turn))}</button>`:''}<button class="btn primary" style="flex:1" id="hfshow">👁 ${t('hf_answer')}</button></div>
+            ${phase===1&&(lf.call||lf.swap)?`<div class="hf-life">${lf.call?`<button class="btn sm" id="hfcall">📞 ${t('hf_call')}</button>`:''}${lf.swap?`<button class="btn sm" id="hfswap">🔁 ${t('hf_swap')}</button>`:''}</div>`:''}`}</div>`;
+        const go2=()=>{phase=2;t0=Date.now();T=30;call=false;beeped=false;sfx('turn');draw()};
+        const nx=$('#hfnext');if(nx)nx.onclick=go2;
+        const sh=$('#hfshow');if(sh)sh.onclick=()=>{shown=true;cancelAnimationFrame(raf);sfx('tick');draw()};
+        $$('[data-win]',foot).forEach(b=>b.onclick=()=>res(+b.dataset.win));
+        const no=$('#hfnone');if(no)no.onclick=()=>res(0);
         const cb=$('#hfcall');if(cb)cb.onclick=()=>{life[turn].call=0;call=true;t0=Date.now();T=30;beeped=false;sfx('turn');draw()};
         const sw=$('#hfswap');if(sw)sw.onclick=()=>{const nq=(by[L[cell]]||[]).filter(x=>!used.has(x.id));if(!nq.length){toast(t('hf_noSwap'));return}
-          life[turn].swap=0;q=nq[Math.floor(R()*nq.length)];used.add(q.id);show=false;t0=Date.now();T=30;beeped=false;sfx('turn');draw()}};
-      const tick=()=>{if(!alive(id))return res('quit');const left=Math.max(0,T-(Date.now()-t0)/1000),b=$('#hfbar'),s=$('#hfsec');
-        if(b)b.style.width=left/T*100+'%';if(s){s.textContent=Math.ceil(left);s.classList.toggle('low',left<=5)}if(!left&&!beeped){beeped=true;sfx('bad')}raf=requestAnimationFrame(tick)};
-      draw();raf=requestAnimationFrame(tick)});
-    if(out==='quit'||!alive(id)){clean();return}
-    const got=out==='me'?turn:out==='other'?3-turn:0;
+          life[turn].swap=0;q=nq[Math.floor(R()*nq.length)];used.add(q.id);t0=Date.now();T=30;beeped=false;sfx('turn');draw()};
+        if(!shown){cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}};
+      const tick=()=>{if(!alive(id))return res(-1);if(shown)return;const left=Math.max(0,T-(Date.now()-t0)/1000),b=$('#hfbar'),s=$('#hfsec');
+        if(b)b.style.width=left/T*100+'%';if(s){s.textContent=Math.ceil(left);s.classList.toggle('low',left<=5)}
+        if(!left&&!beeped){beeped=true;sfx('bad');if(phase===1){setTimeout(()=>{if(!shown&&phase===1&&alive(id)){phase=2;t0=Date.now();T=30;call=false;beeped=false;sfx('turn');draw()}},900)}}
+        raf=requestAnimationFrame(tick)};
+      draw()});
+    if(out<0||!alive(id)){clean();return}
+    const got=out;
     if(got){if(own[cell]&&own[cell]!==got)tm[own[cell]-1].score--;own[cell]=got;tm[got-1].score++;sfx('good')}
     tm.forEach(p=>p.scoreText=String(p.score));renderPlayers();paint(cell,false);
-    foot.innerHTML=`<div class="hf-judge"><p class="pic-ans">${t('pc_was',esc(q.a[0]))}</p><div class="qz-fb ${got?'ok':'na'}"><b>${got?t(steal&&got===turn?'hf_stole':'hf_tTook',nm(got),L[cell]):t('pc_none')}</b></div></div>`;
+    foot.innerHTML=`<div class="hf-judge"><p class="hf-reveal">${esc(q.a[0])}</p><div class="qz-fb ${got?'ok':'na'}"><b>${got?t(steal&&got===turn?'hf_stole':'hf_tTook',nm(got),L[cell]):t('pc_none')}</b></div></div>`;
     const ws=[1,2].find(s=>hfWins(own,n,s));
     if(ws){status(t('hf_won',nm(ws)));await sleep(1600);if(!alive(id)){clean();return}
       sfx('win');setTimeout(()=>typeof confetti==='function'&&confetti(),200);const lose=3-ws;
