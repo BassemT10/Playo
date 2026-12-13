@@ -898,6 +898,10 @@ const L=()=>settings.lang==='en'?1:0;
 /* ========= i18n ========= */
 const STR={
 app:['Rijo','Rijo'],
+ap_t:['حمّل تطبيق Rijo','Get the Rijo app'],
+ap_d:['أحدث نسخة من التطبيق لأندرويد: أسرع، بملء الشاشة، وبدون شريط المتصفح. هل تريد تحميلها الآن؟','The latest Android app: faster, full screen, no browser bar. Download it now?'],
+ap_yes:['نعم، حمّل التطبيق','Yes, download it'],
+ap_no:['لاحقاً','Later'],
 to_title:['البطولات','Tournaments'],
 to_tileD:['نظّم بطولة خروج المغلوب أو انضم إليها','Run or join a knockout tournament'],
 to_about:['بطولات خروج المغلوب: الفائز في كل مباراة يتأهل حتى يبقى بطل واحد. التنظيم للمشتركين (Plus حتى 16 لاعباً، Premium حتى 64)، والانضمام متاح للجميع بالكود أو الرابط.','Knockout tournaments: the winner of each match goes through until one champion is left. Subscribers organise them (Plus up to 16 players, Premium up to 64); anyone can join with the code or link.'],
@@ -2488,7 +2492,19 @@ SCREENS.home=function(){
   bindGameCards();
   if(pendingJoin)setTimeout(tryPendingJoin,300);
   if(pendingTour){const x=pendingTour;pendingTour=null;setTimeout(()=>go('tour',{id:x}),300)}
+  appPrompt();
 };
+/* the website on an Android phone offers the latest app (the link always points at the newest build).
+   Asked once per visit at most, on the home screen only (never over a room or tournament link); after "later" again in a week,
+   after downloading again in a month. iPhone gets the same once the App Store version exists. */
+function appPrompt(){if(NATIVE||appPrompt.done||!/Android/i.test(navigator.userAgent||''))return;
+  const a=store.get('appAsk',{at:0,ok:false});if(Date.now()-a.at<(a.ok?30:7)*864e5)return;appPrompt.done=1;
+  setTimeout(()=>{if(current!=='home'||$('.modal-back'))return;store.set('appAsk',{at:Date.now(),ok:false});
+    modal(`<div class="stack" style="gap:10px;text-align:center"><div style="font-size:44px">📲</div><h3>${t('ap_t')}</h3><p class="small muted" style="margin:0">${t('ap_d')}</p>
+      <a class="btn primary block" style="text-decoration:none" href="${APK_URL}" id="ap-dl">⬇ ${t('ap_yes')}</a><p class="small muted" style="margin:0">${t('apkHint')}</p>
+      <button class="btn ghost block" data-x>${t('ap_no')}</button></div>`,(m,close)=>{
+      $('#ap-dl',m).onclick=()=>{store.set('appAsk',{at:Date.now(),ok:true});sfx('tap');setTimeout(close,600)};
+      $('[data-x]',m).onclick=close})},1800)}
 function gameCard(g,mode){return `<button class="gcard ${g.ready?'':'locked'}" style="--tint:${TINT[g.id]}" data-game="${g.id}" ${g.ready?'':'aria-disabled="true"'}><div class="art">${gameArt(g.id)}</div>${g.ready?'':`<span class="lock-tag">${ic('lock')}${t('soon')}</span>`}${gameLocked(g)?`<span class="lock-tag prem">${CROWN}${tierName(gameTier(g))}</span>`:''}<b>${t('g_'+g.id)}</b><span>${t('g_'+g.id+'D')}</span></button>`}
 function bindGameCards(mode){$$('[data-game]').forEach(b=>b.onclick=()=>{const g=GAME(b.dataset.game);if(!g.ready){toast(t('soon'));return}if(gameLocked(g)){needPrem();return}sfx('tap');go('setup',{game:g.id,mode:mode||params.mode||'solo',invite:params.invite||null})})}
 
