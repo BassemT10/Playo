@@ -27,6 +27,8 @@ jobs:
           java-version: 17
       - run: npm ci
       - run: npm run build && npx cap sync android
+        env:
+          APP_BUILD: ${{ github.run_number }}
       - name: Build signed APK
         working-directory: android
         env:

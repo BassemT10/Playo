@@ -899,6 +899,10 @@ const L=()=>settings.lang==='en'?1:0;
 const STR={
 app:['Rijo','Rijo'],
 ap_t:['حمّل تطبيق Rijo','Get the Rijo app'],
+up_t:['يتوفر تحديث جديد','An update is available'],
+up_d:['النسخة {0} جاهزة (لديك {1}). فيها آخر الألعاب والإصلاحات. هل تريد تحميلها الآن؟','Version {0} is ready (you have {1}), with the latest games and fixes. Download it now?'],
+up_yes:['نعم، حدّث التطبيق','Yes, update the app'],
+up_hint:['بعد التحميل افتح الملف واضغط «تحديث». نقاطك وحسابك تبقى كما هي.','After downloading, open the file and tap “Update”. Your points and account stay as they are.'],
 ap_d:['أحدث نسخة من التطبيق لأندرويد: أسرع، بملء الشاشة، وبدون شريط المتصفح. هل تريد تحميلها الآن؟','The latest Android app: faster, full screen, no browser bar. Download it now?'],
 ap_yes:['نعم، حمّل التطبيق','Yes, download it'],
 ap_no:['لاحقاً','Later'],
@@ -2492,11 +2496,23 @@ SCREENS.home=function(){
   bindGameCards();
   if(pendingJoin)setTimeout(tryPendingJoin,300);
   if(pendingTour){const x=pendingTour;pendingTour=null;setTimeout(()=>go('tour',{id:x}),300)}
-  appPrompt();
+  appPrompt();updateCheck();
 };
 /* the website on an Android phone offers the latest app (the link always points at the newest build).
    Asked once per visit at most, on the home screen only (never over a room or tournament link); after "later" again in a week,
    after downloading again in a month. iPhone gets the same once the App Store version exists. */
+/* the Android app: is there a newer build than this one? (GitHub's latest release tag is v1.0.<build number>)
+   Checked once per app start, shown on the home screen only; after "later" the same version is offered again the next day. */
+async function updateCheck(){const my=Number(window.ZK_BUILD)||0;if(!NATIVE||!my||updateCheck.done||!(CAP.getPlatform&&CAP.getPlatform()==='android'))return;updateCheck.done=1;
+  let v=0;try{const r=await fetch('https://api.github.com/repos/BassemT10/Playo/releases/latest',{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)return;
+    const j=await r.json();v=Number(((j.tag_name||'').match(/(\d+)$/)||[])[1])||0;if(!(j.assets||[]).some(a=>a.name==='playo.apk'))return}catch(e){return}
+  if(v<=my)return;const s=store.get('updAsk',{v:0,at:0});if(s.v===v&&Date.now()-s.at<864e5)return;
+  const show=()=>{if(current!=='home'||$('.modal-back')){setTimeout(()=>{if(current==='home')show()},4000);return}store.set('updAsk',{v,at:Date.now()});
+    modal(`<div class="stack" style="gap:10px;text-align:center"><div style="font-size:44px">🚀</div><h3>${t('up_t')}</h3><p class="small muted" style="margin:0">${t('up_d','1.0.'+v,'1.0.'+my)}</p>
+      <button class="btn primary block" id="up-go">⬇ ${t('up_yes')}</button><p class="small muted" style="margin:0">${t('up_hint')}</p>
+      <button class="btn ghost block" data-x>${t('ap_no')}</button></div>`,(m,close)=>{
+      $('#up-go',m).onclick=()=>{sfx('tap');close();location.href=APK_URL};$('[data-x]',m).onclick=close})};
+  setTimeout(show,2500)}
 function appPrompt(){if(NATIVE||appPrompt.done||!/Android/i.test(navigator.userAgent||''))return;
   const a=store.get('appAsk',{at:0,ok:false});if(Date.now()-a.at<(a.ok?30:7)*864e5)return;appPrompt.done=1;
   setTimeout(()=>{if(current!=='home'||$('.modal-back'))return;store.set('appAsk',{at:Date.now(),ok:false});
