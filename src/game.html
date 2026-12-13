@@ -342,6 +342,12 @@ table.lb tr:last-child td{border-bottom:0}
 .f4-need{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:8px;background:var(--uc);color:#fff;font-size:12px;font-weight:800}
 .drop-zone{border:2px dashed var(--line,rgba(255,255,255,.18));border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px;transition:.15s}
 .drop-on{outline:3px dashed var(--accent)!important;outline-offset:2px;background:rgba(255,181,71,.08)}.drop-busy{opacity:.6;pointer-events:none}
+.rate-box{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--surface);font-weight:700}.rate-box b{font-family:var(--f-display);font-size:24px}
+.rate-box.up b{color:var(--good)}.rate-box.down b{color:var(--bad)}
+.rt-prize{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:16px;margin-bottom:12px;background:linear-gradient(135deg,rgba(255,181,71,.22),rgba(180,124,255,.18));border:1px solid rgba(255,181,71,.5)}
+.rt-prize p{margin:4px 0}.rt-trophy{font-size:34px;line-height:1}
+.rt-games{display:grid;grid-template-columns:1fr auto;gap:4px 14px;font-size:14px;max-height:40vh;overflow:auto}
+.rt-li{width:100%;text-align:start;background:none;border:0;cursor:pointer;color:inherit;font:inherit}.rt-val{font-family:var(--f-display);font-size:20px;color:var(--accent)}
 /* board games */
 .bgv{display:flex;flex-direction:column;gap:6px;width:100%;max-width:560px;margin:0 auto}
 .bg-pls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
@@ -1010,6 +1016,16 @@ up_hint:['بعد التحميل افتح الملف واضغط «تحديث». �
 ap_d:['أحدث نسخة من التطبيق لأندرويد: أسرع، بملء الشاشة، وبدون شريط المتصفح. هل تريد تحميلها الآن؟','The latest Android app: faster, full screen, no browser bar. Download it now?'],
 ap_yes:['نعم، حمّل التطبيق','Yes, download it'],
 ap_no:['لاحقاً','Later'],
+rt_month:['هذا الشهر','This month'],rt_prev:['الشهر الماضي','Last month'],rt_rating:['تقييمك فيها: {0}','Your rating: {0}'],rt_saving:['جارٍ حفظ النقاط…','Saving points…'],
+rt_bonus:['🎁 حصلت على {0} نقطة اشتراك لهذا الشهر','🎁 You got {0} subscription points this month'],rt_how:['كيف تُحسب النقاط؟','How points work'],
+rt_rules:[['الفوز يضيف نقاط اللعبة: الألعاب الأصعب تعطي أكثر، ومستوى الصعوبة يزيدها حتى الضعف.','الخسارة تنقص خُمس نقاط اللعبة، ولا ينزل تقييم أي لعبة تحت الصفر.','ضد الكمبيوتر: نصف النقاط فوزاً وخسارة. اللعب على نفس الجهاز لا يُحسب.','تكرار نفس اللعبة كثيراً في اليوم يقلّل نقاطها.','كل شهر اشتراك: Plus يعطي 1000 نقطة، والخطة الكاملة 2000.','ترتيب الشهر يبدأ من الصفر أول كل شهر، والأعلى في نهايته يفوز بالجوائز.'],['A win adds the game’s points: harder games give more, and the difficulty raises it up to double.','A loss takes off a fifth of the game’s points; no game rating goes below zero.','Against the computer: half points, win or lose. Same-device games don’t count.','Playing the same game over and over in a day gives fewer points each time.','Every month subscribed: Plus gives 1000 points, the full plan 2000.','The monthly table starts from zero on the 1st; the top players at the end win the prizes.']],
+rt_bonusAll:['نقاط الاشتراك تظهر في الترتيب الكلي فقط، وترتيب الجوائز من اللعب.','Subscription points show in the all-time table only; the prize table is from play.'],
+rt_perWin:['نقاط الفوز في كل لعبة','Points per win, by game'],rt_prizes:['جوائز هذا الشهر','This month’s prizes'],rt_prizeNote:['الأعلى نقاطاً في نهاية الشهر يفوز','Most points at the end of the month wins'],rt_ends:['ينتهي بعد {0} يوم','Ends in {0} days'],
+rt_none:['لا توجد نتائج بعد. العب لتظهر هنا!','No results yet. Play to get on the board!'],rt_notYet:['لم تجمع نقاطاً هنا بعد','No points here yet'],rt_signin:['سجّل الدخول لتدخل الترتيب وتنافس على الجوائز','Sign in to join the leaderboard and compete for prizes'],
+rt_myGames:['تقييمك في الألعاب','Your rating per game'],rt_total:['مجموع النقاط','Total points'],rt_thisMonth:['هذا الشهر','This month'],rt_bonusLine:['منها {0} اشتراك','{0} from the plan'],rt_noGames:['العب مع الآخرين أو ضد الكمبيوتر لتبدأ تقييمك','Play others or the computer to start your ratings'],rt_wl:['{0} فوز · {1} مباراة','{0} wins · {1} matches'],
+ap_title:['الجوائز الشهرية','Monthly prizes'],ap_ar:['نص الجوائز (عربي)','Prizes text (Arabic)'],ap_en:['نص الجوائز (إنجليزي)','Prizes text (English)'],ap_ph:['مثال: الأول 50 د.ك · الثاني اشتراك سنة · الثالث اشتراك شهر','e.g. 1st 50 KWD · 2nd a year’s plan · 3rd a month’s plan'],
+ap_bonus:['نقاط الاشتراك تُحسب في ترتيب الشهر','Subscription points count in the monthly table'],ap_bonusD:['إيقافه يجعل ترتيب الجوائز من اللعب فقط (أسلم مع متاجر التطبيقات)','Off: the prize table is from play only (safer with the app stores)'],
+ap_save:['حفظ','Save'],ap_saved:['تم الحفظ','Saved'],ap_prev:['الفائزون الشهر الماضي','Last month’s winners'],ap_cur:['المتصدرون هذا الشهر','Leading this month'],ap_find:['ابحث عن الفائز بالاسم في صفحة «اللاعبون» لتتواصل معه.','Find a winner by name on the Players page to contact them.'],
 to_title:['البطولات','Tournaments'],
 to_tileD:['نظّم بطولة خروج المغلوب أو انضم إليها','Run or join a knockout tournament'],
 to_about:['بطولات خروج المغلوب: الفائز في كل مباراة يتأهل حتى يبقى بطل واحد. التنظيم للمشتركين (Plus حتى 16 لاعباً، Premium حتى 64)، والانضمام متاح للجميع بالكود أو الرابط.','Knockout tournaments: the winner of each match goes through until one champion is left. Subscribers organise them (Plus up to 16 players, Premium up to 64); anyone can join with the code or link.'],
@@ -2478,7 +2494,7 @@ const ACC={sb:null,user:null,_t:0,
   async sync(){const sb=ACC.client();if(!sb||!ACC.user||!profile)return;
     try{const {data}=await sb.from('profiles').select('*').eq('id',ACC.user.id).maybeSingle();
       if(data){['xp','points','matches','wins'].forEach(k=>{profile[k]=Math.max(profile[k]||0,data[k]||0)});saveAll();await ACC.pullEnt()}
-      await sb.from('profiles').upsert({id:ACC.user.id,username:profile.name,avatar:profile.avatar,country:profile.country,xp:profile.xp,points:profile.points,matches:profile.matches,wins:profile.wins,last_seen:new Date().toISOString()})}catch(e){}},
+      await sb.from('profiles').upsert({id:ACC.user.id,username:profile.name,avatar:profile.avatar,country:profile.country,xp:profile.xp,points:profile.points,matches:profile.matches,wins:profile.wins,last_seen:new Date().toISOString()});scoreBonusCheck();scoreRefresh()}catch(e){}},
   later(){clearTimeout(ACC._t);ACC._t=setTimeout(()=>ACC.sync(),1500)},
   async signOut(){try{await ACC.client().auth.signOut()}catch(e){}ACC.user=null;ADM.ok=false;store.set('isAdmin',false);if(PAY.P)PAY.P.logOut().catch(()=>{});if(ENT.src==='server')setEnt({until:0,plan:null,src:null})}};
 
@@ -2594,7 +2610,7 @@ SCREENS.home=function(){
     <div style="min-width:0"><div class="row" style="gap:6px"><b dir="auto" style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">${esc(profile.name)}</b><span style="flex:none">${flag(profile.country)}</span></div>
       <div class="row" style="gap:8px;flex-wrap:wrap"><span class="lvl">${t('level',lv)}</span>${isPrem()?`<span class="plan-chip ${tierOf()}">${CROWN} ${tierName()}</span>`:''}${profile.dayStreak>1?`<span class="small muted">${t('streak',profile.dayStreak)}</span>`:''}</div>
       <div class="xpbar"><i style="width:${Math.round(lvlProgress(profile.xp)*100)}%"></i></div></div>
-    <div class="pts"><b class="tnum">${profile.points.toLocaleString()}</b><span>${t('pointsL')}</span></div></div>
+    <div class="pts"><b class="tnum">${myTotal().toLocaleString()}</b><span>${t('pointsL')}</span></div></div>
   ${!profile.email?`<div class="panel row between" style="gap:10px;padding:10px 14px;border:1px solid var(--accent)"><span class="small">${t('ct_ask')}</span><button class="btn primary sm" id="home-ct" style="flex:none">${t('ct_go')}</button></div>`:''}
   ${ACC.client()&&!ACC.real()?`<div class="panel row between" style="gap:10px;padding:10px 14px"><span class="small">${t('signInWhy')}</span><button class="btn primary sm" id="home-acc" style="flex:none">${t('signInShort')}</button></div>`:''}
   <div class="play-hero"><button class="btn primary big" data-go="games">${ic('play')} ${t('play')}</button>
@@ -6379,6 +6395,7 @@ function finish(o){
   const GS=profile.gstats||(profile.gstats={}),gs=GS[g.id]||(GS[g.id]={n:0,w:0,pts:0,last:0});gs.n++;if(win)gs.w++;gs.pts+=pts;gs.last=Date.now();
   const DY=profile.days||(profile.days={});DY[day]=(DY[day]||0)+1;Object.keys(DY).sort().slice(0,-60).forEach(k=>delete DY[k]);
   if(M.mode!=='local')ACC.logMatch({game:g.id,mode:M.mode,place:M.solo?null:myPlace,players:n,pts,win});
+  const sVs=ranked?scoreVs():null;
   if(!M.solo){if(win){profile.wins++;profile.winStreak++}else profile.winStreak=0}
   let newBest=false;if(M.solo&&o.metric!=null){const key=g.id+'_'+dk,prev=profile.best[key];if(prev==null||(g.lower?o.metric<prev:o.metric>prev)){newBest=prev!=null;profile.best[key]=o.metric}}
   profile.history.unshift({g:g.id,dk,mode:M.mode,place:M.solo?null:myPlace,n,pts,xp,win,at:Date.now(),line:M.solo?o.line:null});profile.history=profile.history.slice(0,40);
@@ -6387,7 +6404,7 @@ function finish(o){
   const rankAfter=myRank('local');if(ranked&&rankAfter<rankBefore)pushNotif('rank',t('n_rank',rankAfter));
   saveAll();ACC.later();
   const res={o,order,myPlace,win,tie,pts,xp,ranked,decay,dailyBonus,lvUp:lvAfter>lvBefore?lvAfter:0,newAch,newBest,cfg:M.cfg,g,diff:M.diff,solo:M.solo,net:M.net};
-  M.result=res;
+  M.result=res;if(sVs)setTimeout(()=>scoreAdd(res,sVs,n),600);else res.rate={none:true};
   if(M.cfg.net&&M.cfg.net.tour)tourReport(M.cfg.net,order);
   if(win||(M.solo&&o.perf>=.75)){sfx('win');setTimeout(confetti,150)}else sfx(M.solo?'good':'turn');
   setTimeout(()=>go('results',res),M.solo?400:700);
@@ -6400,7 +6417,8 @@ SCREENS.results=function(r){
   app.innerHTML=`<div class="stack"><div class="res-hero"><h1>${title}</h1><p class="muted">${t('g_'+r.g.id)} · ${dlabel(r.diff)} · ${t('m_'+r.cfg.mode)}</p></div>
   ${r.solo?`<div class="panel" style="text-align:center"><span class="muted small">${t('score')}</span><div style="font-family:var(--f-display);font-size:34px;color:var(--teal)">${esc(r.o.line)}</div><span class="small muted">${t('best')}: ${fmtBest(r.g.id,profile.best[r.g.id+'_'+r.diff.k])}</span></div>`
   :`<div class="rank-list">${r.order.map(x=>`<div class="rank-row ${x.p.isMe?'me':''}" style="${x.p.out?'opacity:.5':''}"><span class="rank-n">${x.place+1}</span><div class="avatar sm">${esc(x.p.avatar)}</div><b style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.p.name)}${x.p.isBot?'<i class="bot">BOT</i>':''}</b><b class="tnum" style="font-family:var(--f-display);font-size:18px;color:${x.p.col}">${x.txt}</b></div>`).join('')}</div>`}
-  <div class="reward"><div><b class="tnum">+${r.pts}</b><span class="small muted">${t('ptsEarned')}</span></div><div><b class="tnum">+${r.xp}</b><span class="small muted">${t('xp')}</span></div></div>
+  ${rateHtml(r)}
+  <div class="reward">${ACC.user&&SB_ON()?'':`<div><b class="tnum">+${r.pts}</b><span class="small muted">${t('ptsEarned')}</span></div>`}<div><b class="tnum">+${r.xp}</b><span class="small muted">${t('xp')}</span></div></div>
   <div class="panel"><div class="row between"><span class="lvl">${t('level',levelOf(profile.xp))}</span><span class="small muted tnum">${profile.xp} XP</span></div><div class="xpbar"><i style="width:${Math.round(lvlProgress(profile.xp)*100)}%"></i></div>${r.lvUp?`<p style="margin-top:8px;font-weight:700;color:var(--accent)">${t('levelUp',r.lvUp)}</p>`:''}</div>
   ${r.newAch.map(k=>`<div class="ach-chip"><span class="medal">★</span><div><span class="small muted">${t('newAch')}</span><b style="display:block">${t('a_'+k)}</b></div></div>`).join('')}
   ${r.dailyBonus?`<p class="note">${t('dailyBonus')}</p>`:''}${!r.ranked?`<p class="note">${t('localNoRank')}</p>`:''}${r.decay<1?`<p class="note">${t('decayNote')}</p>`:''}
@@ -6418,25 +6436,87 @@ SCREENS.results=function(r){
 };
 
 /* ----- leaderboard ----- */
-SCREENS.leaderboard=function(){
-  const st={scope:'global',period:'week',game:'',sort:'points'};
-  const render=()=>{
-    const rows=lbRows(st.scope,st.period,st.game||null,st.sort);const me=rows.find(r=>r.me);const top=rows.slice(0,3);
-    const key=st.sort==='wins'?'wins':st.sort==='matches'?'matches':'points';
-    app.innerHTML=head(t('leaderboard'))+`<div class="tabs">${[['global',t('global')],['local',t('local')+' '+flag(profile.country)]].map(([k,l])=>`<button data-scope="${k}" class="${st.scope===k?'on':''}">${l}</button>`).join('')}</div>
-    <div class="seg" style="margin-bottom:10px">${['day','week','month','all'].map(k=>`<button data-period="${k}" class="${st.period===k?'on':''}">${t(k==='all'?'allTime':k)}</button>`).join('')}</div>
-    <div class="row" style="margin-bottom:12px"><select id="lb-game" aria-label="${t('games')}"><option value="">${t('allGames')}</option>${GAMES.filter(g=>g.ready).map(g=>`<option value="${g.id}" ${st.game===g.id?'selected':''}>${t('g_'+g.id)}</option>`).join('')}</select>
-      <select id="lb-sort" aria-label="${t('sortBy')}">${[['points','byPoints'],['wins','byWins'],['matches','byMatches']].map(([k,l])=>`<option value="${k}" ${st.sort===k?'selected':''}>${t(l)}</option>`).join('')}</select></div>
-    <div class="podium">${[1,0,2].map(i=>top[i]?`<div class="pod p${i+1}"><span class="place">${i+1}</span><div class="avatar ${i===0?'':'sm'}">${top[i].avatar}</div><b>${esc(top[i].u)}</b><span class="small">${flag(top[i].country)} <span class="tnum">${top[i][key].toLocaleString()}</span></span></div>`:'<div></div>').join('')}</div>
-    <div class="panel row between" style="margin-bottom:10px"><div class="row"><div class="avatar sm">${profile.avatar}</div><div><b>${t('yourRank')}</b><div class="small muted">${st.scope==='local'?ctyName(profile.country):t('global')}</div></div></div><b style="font-family:var(--f-display);font-size:28px;color:var(--accent)" class="tnum">#${me.rank}</b></div>
-    <div class="tbl-wrap"><table class="lb"><thead><tr><th>${t('th_rank')}</th><th>${t('th_player')}</th><th>${t('th_pts')}</th><th>${t('th_m')}</th><th>${t('th_w')}</th><th>${t('th_wr')}</th></tr></thead><tbody>
-    ${rows.slice(0,30).concat(me.rank>30?[me]:[]).map(r=>`<tr class="${r.me?'me':''}"><td>${r.rank}</td><td><span style="font-size:17px">${r.avatar}</span> ${esc(r.u)} ${flag(r.country)}</td><td><b>${r.points.toLocaleString()}</b></td><td>${r.matches}</td><td>${r.wins}</td><td>${r.matches?Math.round(r.wins/r.matches*100):0}%</td></tr>`).join('')}
-    </tbody></table></div><p class="small muted" style="margin-top:10px">${t('sampleData')}</p>`;
+/* ========= ratings & monthly leaderboard =========
+   The server keeps every player's points per game per month (public.scores): score_add after each match, score_bonus for the
+   monthly subscription points, lb for the tables, my_scores for the profile. The prize text and the "subscription points count
+   in the month" switch live in app_config "prizes", edited from the admin overview. */
+const SCORE_BASE={chess:60,c400:50,dama:45,backgammon:45,checkers:40,wall:40,sudoku:40,huroof:35,blocks:35,domino:35,quiz:30,survive:30,deceit:30,map:30,hhj:30,ludo:30,uno:30,unom:30,unof:30,numbers:25,drawing:25,pic:25,clock:25,spy:25,c4:25,snakes:10};
+const scoreBase=gid=>SCORE_BASE[gid]||(/^rx_/.test(gid)?15:20);
+let RATE=store.get('rate',null),PRIZES=store.get('prizes',{});
+async function prizesGet(){if(!SB_ON())return PRIZES;try{const r=await fetch(ZKC.supabaseUrl+'/rest/v1/app_config?select=value&key=eq.prizes',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}});
+  if(r.ok){const j=await r.json();PRIZES=(j[0]&&j[0].value)||{};store.set('prizes',PRIZES)}}catch(e){}return PRIZES}
+async function scoreRefresh(){const sb=ACC.client();if(!sb||!ACC.user)return RATE;try{const {data,error}=await sb.rpc('my_scores');if(!error&&data){RATE=data;store.set('rate',RATE)}}catch(e){}return RATE}
+async function scoreBonusCheck(){const sb=ACC.client();if(!sb||!ACC.user)return;try{const {data}=await sb.rpc('score_bonus');if(data>0){toast(t('rt_bonus',data));sfx('win');scoreRefresh()}}catch(e){}}
+const myTotal=()=>RATE&&RATE.total!=null?RATE.total:profile.points;
+/* who the match was against: a live room or online = people; computer players = cpu; a single-player game = solo; same device = not counted */
+function scoreVs(){if(!M)return null;if(M.net)return'people';if(M.mode==='local'||M.mode==='teams')return null;if(M.players.some(p=>p.isBot))return'cpu';if(M.solo)return'solo';return'people'}
+async function scoreAdd(r,vs,n){const sb=ACC.client();if(!sb||!ACC.user||!vs||(r.tie&&r.myPlace===0)){r.rate={none:true};const e=$('#rate');if(e)e.outerHTML=rateHtml(r);return}
+  try{const {data,error}=await sb.rpc('score_add',{p_game:r.g.id,p_vs:vs,p_win:!!r.win,p_players:n,p_mult:r.diff.mult||1,p_perf:vs==='solo'?Math.max(0,Math.min(1,(r.o&&r.o.perf)||0)):null});
+    r.rate=!error&&data?data:{none:true}}catch(e){r.rate={none:true}}
+  const e=$('#rate');if(e)e.outerHTML=rateHtml(r);if(r.rate&&!r.rate.none)scoreRefresh()}
+function rateHtml(r){const x=r.rate;if(!x)return`<div id="rate" class="rate-box muted small">${t('rt_saving')}</div>`;
+  if(x.none||x.skip)return`<div id="rate"></div>`;
+  const up=x.pts>=0;return`<div id="rate" class="rate-box ${up?'up':'down'}"><span>🏅 ${t('g_'+r.g.id)}</span><b class="tnum">${up?'+':''}${x.pts}</b><span class="small muted">${t('rt_rating',x.rating)}</span></div>`}
+
+function rtHow(){const games=GAMES.filter(g=>g.ready&&gameOn(g)&&g.id!=='feud').map(g=>[g.id,scoreBase(g.id)]).sort((a,b)=>b[1]-a[1]);
+  modal(`<h3 style="margin-bottom:8px">${t('rt_how')}</h3><ul class="rules">${t('rt_rules').map(x=>`<li>${x}</li>`).join('')}${PRIZES.bonusMonth===false?`<li>${t('rt_bonusAll')}</li>`:''}</ul>
+    <h3 style="margin:12px 0 6px">${t('rt_perWin')}</h3><div class="rt-games">${games.map(([g,p])=>`<span>${t('g_'+g)}</span><b class="tnum">${p}</b>`).join('')}</div>
+    <button class="btn block" style="margin-top:14px" data-ok>${t('ok')}</button>`,(m,c)=>{$('[data-ok]',m).onclick=c})}
+const daysLeft=()=>{const n=new Date(Date.now()+3*36e5),end=Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,1);return Math.max(1,Math.ceil((end-n.getTime())/864e5))};
+const prizeText=()=>{const p=PRIZES||{};return(L()?p.en||p.ar:p.ar||p.en)||''};
+
+SCREENS.leaderboard=async function(p){
+  const st={period:'month',game:(p&&p.game)||'',scope:'global'};let tok=0;
+  const top=`<button class="btn ghost sm" id="rt-how">${t('rt_how')}</button>`;
+  if(!SB_ON()||!ACC.user){app.innerHTML=head(t('leaderboard'),'home',top)+`<div class="panel stack" style="gap:10px"><p>${t('rt_signin')}</p>${SB_ON()?`<button class="btn primary" id="rt-acc">${t('signInShort')}</button>`:''}</div>`;
+    const a=$('#rt-acc');if(a)a.onclick=()=>accountModal();$('#rt-how').onclick=rtHow;return}
+  prizesGet().then(()=>{if(current==='leaderboard')paintPrize()});
+  const paintPrize=()=>{const e=$('#rt-prize');if(!e)return;const tx=prizeText();e.innerHTML=st.period==='month'&&!st.game&&tx?`<div class="rt-prize"><span class="rt-trophy">🏆</span><div><b>${t('rt_prizes')}</b><p dir="auto">${esc(tx).replace(/\n/g,'<br>')}</p><span class="small muted">${t('rt_prizeNote')} · ${t('rt_ends',daysLeft())}</span></div></div>`:''};
+  const render=async()=>{const my=++tok;
+    app.innerHTML=head(t('leaderboard'),'home',top)+`<div id="rt-prize"></div>
+    <div class="tabs">${[['global',t('global')],['local',t('local')+' '+flag(profile.country)]].map(([k,l])=>`<button data-scope="${k}" class="${st.scope===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="seg" style="margin-bottom:10px">${[['month','rt_month'],['prev','rt_prev'],['all','allTime']].map(([k,l])=>`<button data-period="${k}" class="${st.period===k?'on':''}">${t(l)}</button>`).join('')}</div>
+    <select id="lb-game" aria-label="${t('games')}" style="margin-bottom:12px;width:100%"><option value="">${t('allGames')}</option>${GAMES.filter(g=>g.ready&&gameOn(g)&&g.id!=='feud').map(g=>`<option value="${g.id}" ${st.game===g.id?'selected':''}>${t('g_'+g.id)}</option>`).join('')}</select>
+    <div id="rt-body"><p class="muted">${t('to_loading')}</p></div>`;
+    paintPrize();$('#rt-how').onclick=rtHow;
     $$('[data-scope]').forEach(b=>b.onclick=()=>{st.scope=b.dataset.scope;render()});
     $$('[data-period]').forEach(b=>b.onclick=()=>{st.period=b.dataset.period;render()});
-    $('#lb-game').onchange=e=>{st.game=e.target.value;render()};$('#lb-sort').onchange=e=>{st.sort=e.target.value;render()};
-  };render();
-};
+    $('#lb-game').onchange=e=>{st.game=e.target.value;render()};
+    let d=null;try{const r=await ACC.client().rpc('lb',{p_game:st.game||null,p_period:st.period,p_country:st.scope==='local'?profile.country||null:null,p_limit:50});d=r.data}catch(e){}
+    if(my!==tok||current!=='leaderboard')return;const body=$('#rt-body');if(!d){body.innerHTML=`<p class="muted">${t('to_e_x')}</p>`;return}
+    const rows=d.top||[],me=d.me,pod=rows.slice(0,3);
+    body.innerHTML=(rows.length?`<div class="podium">${[1,0,2].map(i=>pod[i]?`<div class="pod p${i+1}"><span class="place">${pod[i].r}</span><div class="avatar ${i===0?'':'sm'}">${esc(pod[i].a)}</div><b dir="auto">${esc(pod[i].u||'?')}</b><span class="small">${flag(pod[i].c)} <span class="tnum">${pod[i].p.toLocaleString()}</span></span></div>`:'<div></div>').join('')}</div>`:'')+
+      `<div class="panel row between" style="margin-bottom:10px"><div class="row"><div class="avatar sm">${profile.avatar}</div><div><b>${t('yourRank')}</b><div class="small muted">${me?`${me.p.toLocaleString()} ${t('pts')} · ${t('rt_wl',me.w,me.m)}`:t('rt_notYet')}</div></div></div><b style="font-family:var(--f-display);font-size:28px;color:var(--accent)" class="tnum">${me?'#'+me.r:'—'}</b></div>`+
+      (rows.length?`<div class="tbl-wrap"><table class="lb"><thead><tr><th>${t('th_rank')}</th><th>${t('th_player')}</th><th>${t('th_pts')}</th><th>${t('th_w')}</th><th>${t('th_m')}</th></tr></thead><tbody>
+        ${rows.map(r=>`<tr class="${r.me?'me':''}"><td>${r.r<=3?['🥇','🥈','🥉'][r.r-1]:r.r}</td><td><span style="font-size:17px">${esc(r.a)}</span> <span dir="auto">${esc(r.u||'?')}</span> ${flag(r.c)}</td><td><b class="tnum">${r.p.toLocaleString()}</b></td><td class="tnum">${r.w}</td><td class="tnum">${r.m}</td></tr>`).join('')}
+      </tbody></table></div>`:`<p class="muted">${t('rt_none')}</p>`)};
+  render()};
+
+/* the profile's ratings panel, filled in once the server answers */
+function rtProfilePanel(){const box=$('#rt-games');if(!box)return;const R=RATE;
+  if(!ACC.user||!SB_ON()){box.innerHTML=`<p class="small muted">${t('rt_signin')}</p>`;return}
+  if(!R){box.innerHTML=`<p class="small muted">${t('to_loading')}</p>`;return}
+  const gs=Object.entries(R.games||{}).filter(([g])=>GAME(g)).sort((a,b)=>b[1].p-a[1].p);
+  box.innerHTML=`<div class="stats" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><div><b class="tnum">${(R.total||0).toLocaleString()}</b><span>${t('rt_total')}</span></div><div><b class="tnum">${(R.month||0).toLocaleString()}</b><span>${t('rt_thisMonth')}${R.bonus?' · '+t('rt_bonusLine',R.bonus):''}</span></div></div>`+
+    (gs.length?`<div class="list">${gs.map(([g,x])=>`<button class="li rt-li" data-lbg="${g}"><div class="grow"><b>${t('g_'+g)}</b><span class="small muted">${t('rt_wl',x.w,x.m)}${x.mo?` · ${t('rt_thisMonth')} ${x.mo>0?'+':''}${x.mo}`:''}</span></div><b class="tnum rt-val">${x.p.toLocaleString()}</b></button>`).join('')}</div>`:`<p class="small muted">${t('rt_noGames')}</p>`);
+  $$('[data-lbg]',box).forEach(b=>b.onclick=()=>{sfx('tap');go('leaderboard',{game:b.dataset.lbg})})}
+
+/* admin: the month's prizes and the subscription-points switch */
+async function admPrizesPanel(box){await prizesGet();const p=PRIZES||{};const on=p.bonusMonth!==false;
+  box.innerHTML=`<h3 style="margin-bottom:8px">${t('ap_title')}</h3><div class="stack" style="gap:10px">
+    <label class="field">${t('ap_ar')}<textarea id="ap-ar" rows="3" dir="rtl" placeholder="${t('ap_ph')}">${esc(p.ar||'')}</textarea></label>
+    <label class="field">${t('ap_en')}<textarea id="ap-en" rows="3" dir="ltr">${esc(p.en||'')}</textarea></label>
+    <div class="toggle"><span>${t('ap_bonus')}<br><span class="small muted">${t('ap_bonusD')}</span></span><button class="sw ${on?'on':''}" id="ap-b" aria-pressed="${on}" aria-label="${t('ap_bonus')}"></button></div>
+    <button class="btn primary" id="ap-s">${t('ap_save')}</button>
+    <div id="ap-lb" class="small muted">${t('to_loading')}</div></div>`;
+  let bon=on;$('#ap-b',box).onclick=()=>{bon=!bon;$('#ap-b',box).classList.toggle('on',bon)};
+  $('#ap-s',box).onclick=async()=>{const v={ar:$('#ap-ar',box).value.trim(),en:$('#ap-en',box).value.trim(),bonusMonth:bon};
+    const {error}=await admClient().from('app_config').upsert({key:'prizes',value:v});if(error){toast(t('adm_saveFail',error.message));return}PRIZES=v;store.set('prizes',v);toast(t('ap_saved'))};
+  const sb=admClient();if(!sb)return;
+  const list=async per=>{try{const {data}=await sb.rpc('lb',{p_game:null,p_period:per,p_country:null,p_limit:5});return(data&&data.top)||[]}catch(e){return[]}};
+  const [prev,cur]=await Promise.all([list('prev'),list('month')]);
+  const row=r=>`<div class="row between"><span>${r.r<=3?['🥇','🥈','🥉'][r.r-1]:r.r} ${esc(r.a)} <b dir="auto">${esc(r.u||'?')}</b> ${flag(r.c)}</span><b class="tnum">${r.p.toLocaleString()}</b></div>`;
+  const e=$('#ap-lb',box);if(e)e.innerHTML=`<b>${t('ap_prev')}</b>${prev.map(row).join('')||'<p>—</p>'}<b style="display:block;margin-top:8px">${t('ap_cur')}</b>${cur.map(row).join('')||'<p>—</p>'}<p style="margin-top:6px">${t('ap_find')}</p>`}
 
 /* ----- friends ----- */
 SCREENS.friends=function(p){
@@ -6485,13 +6565,16 @@ SCREENS.profile=function(){
   app.innerHTML=head(t('profile'),'home',`<button class="btn ghost sm" id="ed">${t('edit')}</button>`)+`<div class="stack">
   <div class="row" style="gap:8px"><button class="btn primary grow" data-go="stats">${ic('play')} ${t('st_title')}</button><button class="btn grow" data-go="sets">⭐ ${t('us_title')}</button></div>
   <div class="panel row" style="gap:14px"><div class="avatar lg">${profile.avatar}</div><div style="flex:1;min-width:0"><h2 style="overflow:hidden;text-overflow:ellipsis">${esc(profile.name)}</h2><div class="muted small">${flag(profile.country)} ${ctyName(profile.country)}</div><div class="row" style="gap:8px;margin-top:4px"><span class="lvl">${t('level',lv)}</span><span class="small muted tnum">${profile.xp} XP</span></div><div class="xpbar"><i style="width:${Math.round(lvlProgress(profile.xp)*100)}%"></i></div></div></div>
-  <div class="panel"><div class="stats"><div><b class="tnum">${profile.points}</b><span>${t('pointsL')}</span></div><div><b class="tnum">${profile.matches}</b><span>${t('matches')}</span></div><div><b class="tnum">${profile.wins}</b><span>${t('wins')}</span></div><div><b class="tnum">${wr}%</b><span>${t('winRate')}</span></div></div>
-    <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><b class="tnum">#${myRank('local')}</b><span>${t('rankLocal')} ${flag(profile.country)}</span></div><div><b class="tnum">#${myRank('global')}</b><span>${t('rankGlobal')}</span></div></div></div>
+  <div class="panel"><div class="stats"><div><b class="tnum">${myTotal().toLocaleString()}</b><span>${t('pointsL')}</span></div><div><b class="tnum">${profile.matches}</b><span>${t('matches')}</span></div><div><b class="tnum">${profile.wins}</b><span>${t('wins')}</span></div><div><b class="tnum">${wr}%</b><span>${t('winRate')}</span></div></div>
+    <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:8px"><div><b class="tnum" id="pr-rl">—</b><span>${t('rankLocal')} ${flag(profile.country)}</span></div><div><b class="tnum" id="pr-rg">—</b><span>${t('rankGlobal')}</span></div></div></div>
+  <div class="panel"><div class="row between" style="margin-bottom:8px"><h3>${t('rt_myGames')}</h3><button class="btn ghost sm" data-go="leaderboard">${t('leaderboard')}</button></div><div id="rt-games"></div></div>
   ${fav.length?`<div class="panel"><h3 style="margin-bottom:8px">${t('favGames')}</h3><div class="chips">${fav.map(([g,c])=>`<span class="chip on">${t('g_'+g)} · ${c}</span>`).join('')}</div></div>`:''}
   ${bests.length?`<div class="panel"><h3 style="margin-bottom:6px">${t('bestScores')}</h3><div class="list">${bests.map(([k,v])=>{const[g,d]=k.split('_');if(!GAME(g))return'';const gd=GAME(g).diffs.find(x=>x.k===d);if(!gd)return'';return`<div class="li"><div class="grow"><b>${t('g_'+g)}</b><span class="small muted">${gd?dlabel(gd):''}</span></div><b class="tnum" style="font-family:var(--f-display);font-size:18px;color:var(--teal)">${fmtBest(g,v)}</b></div>`}).join('')}</div></div>`:''}
   <div class="panel"><h3 style="margin-bottom:10px">${t('achievements')} <span class="muted small">${profile.ach.length}/${ACH.length}</span></h3><div class="ach-grid">${ACH.map(([k])=>`<div class="ach ${profile.ach.includes(k)?'on':''}"><span class="medal">★</span><div style="min-width:0"><b>${t('a_'+k)}</b><span>${t('a_'+k+'D')}</span></div></div>`).join('')}</div></div>
   <div class="panel"><h3 style="margin-bottom:6px">${t('history')}</h3><div class="list">${profile.history.slice(0,isPrem()?40:5).map(h=>`<div class="li"><div class="grow"><b>${t('g_'+h.g)}</b><span class="small muted">${t('m_'+h.mode)} · ${h.place==null?esc(h.line||''):t('place',h.place+1)+' / '+h.n} · ${ago(h.at)}</span></div><span class="small tnum" style="color:var(--accent);font-weight:700">+${h.pts}</span></div>`).join('')||`<p class="muted">${t('noHistory')}</p>`}</div>${!isPrem()&&profile.history.length>5?`<button class="btn ghost sm" style="margin-top:8px" data-go="premium">${CROWN} ${t('historyMore')}</button>`:''}</div></div>`;
   $('#ed').onclick=editProfile;
+  rtProfilePanel();scoreRefresh().then(()=>{if(current==='profile')rtProfilePanel()});
+  if(ACC.user&&SB_ON()){const sb=ACC.client();[['pr-rl',profile.country||null],['pr-rg',null]].forEach(([id,c])=>sb.rpc('lb',{p_game:null,p_period:'all',p_country:c,p_limit:1}).then(({data})=>{const e=$('#'+id);if(e&&data&&data.me)e.textContent='#'+data.me.r}).catch(()=>{}))}
 };
 function editProfile(){let av=profile.avatar;modal(`<h3 style="margin-bottom:12px">${t('editProfile')}</h3><div class="stack"><label class="field">${t('username')}<input type="text" id="ep-n" maxlength="16" dir="ltr" value="${esc(profile.name)}"></label><div class="av-pick">${AVATARS.concat(PREM_AVATARS).map(a=>`<button type="button" data-av="${a}" class="${a===av?'on':''}" ${PREM_AVATARS.includes(a)&&!isPrem()?'data-pl="1" style="opacity:.45"':''}>${a}</button>`).join('')}</div><label class="field">${t('country')}<select id="ep-c">${COUNTRIES.map(c=>`<option value="${c[0]}" ${c[0]===profile.country?'selected':''}>${c[1]} ${L()?c[3]:c[2]}</option>`).join('')}</select></label><p class="small" id="ep-e" style="color:var(--bad)"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="ep-x">${t('cancel')}</button><button class="btn primary" id="ep-s">${t('save')}</button></div></div>`,(m,close)=>{
   $$('[data-av]',m).forEach(b=>b.onclick=()=>{if(b.dataset.pl){close();needPrem();return}av=b.dataset.av;$$('[data-av]',m).forEach(x=>x.classList.toggle('on',x===b))});
@@ -6880,7 +6963,8 @@ SCREENS.admin=async function(){const bind=await admEnter();if(current!=='admin')
    <div class="panel"><h3 style="margin-bottom:10px">${t('ad_daily')}</h3>${days.length?`<div class="vbars">${days.map(x=>`<div title="${x.d}: ${x.n}"><i style="height:${Math.round(x.n/mx*100)}%"></i><span>${String(x.d).slice(8,10)}</span></div>`).join('')}</div>`:'<p class="muted">—</p>'}</div>
    <div class="panel"><h3 style="margin-bottom:10px">${t('ad_topGames')}</h3>${gl.map(([g,n])=>`<div class="hbar"><span>${GAME(g)?t('g_'+g):esc(g)}</span><div><i style="width:${Math.round(n/gmx*100)}%"></i></div><b class="tnum">${n}</b></div>`).join('')||'<p class="muted">—</p>'}</div>
    <div class="panel"><h3 style="margin-bottom:8px">${t('ad_plans')}</h3><div class="chips">${Object.entries(S.plans||{}).map(([k,n])=>`<span class="chip on">${planName(k)} · ${n}</span>`).join('')||'<span class="muted small">—</span>'}</div><p class="small muted" style="margin-top:8px">${t('ad_revNote')}</p></div>
-   <button class="btn block" data-go="admp">${t('at_admp')} ←</button></div>`;bind()};
+   <div class="panel" id="adm-prizes"></div>
+   <button class="btn block" data-go="admp">${t('at_admp')} ←</button></div>`;bind();admPrizesPanel($('#adm-prizes'))};
 
 /* ----- players ----- */
 const PL_COLS='id,username,avatar,country,matches,wins,points,created_at,last_seen,premium_since,premium_until,premium_plan,games,discount,banned,game_counts';

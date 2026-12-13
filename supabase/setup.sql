@@ -674,3 +674,114 @@ end $$;
 grant execute on function public.tour_cap(), public.tour_create(text, text, int, int, int, boolean, jsonb), public.tour_join(text, jsonb),
   public.tour_remove(text, uuid), public.tour_start(text, jsonb), public.tour_report(text, int, int, uuid),
   public.tour_winner(text, int, int, uuid), public.tour_delete(text) to authenticated;
+
+------------------------------------------------------------------ ratings: points per player, per game, per month (the leaderboard and the monthly prizes)
+-- A win adds the game's points (harder games are worth more) × the difficulty chosen; a loss takes off a fifth of them;
+-- against the computer both count half; the same game again and again on one day is worth less each time;
+-- a game's rating never goes below 0. game '_bonus' = the monthly subscription points (Plus 1000, full plan 2000).
+create table if not exists public.scores (
+  user_id  uuid not null references auth.users(id) on delete cascade,
+  game     text not null,
+  month    text not null,                 -- 'YYYY-MM', Riyadh time
+  pts      integer not null default 0,
+  wins     integer not null default 0,
+  matches  integer not null default 0,
+  primary key (user_id, game, month)
+);
+create index if not exists scores_month on public.scores (month, game, pts desc);
+alter table public.scores enable row level security;
+drop policy if exists "players read own scores" on public.scores;
+create policy "players read own scores" on public.scores for select to authenticated using (user_id = auth.uid() or public.is_admin());
+revoke insert, update, delete on public.scores from authenticated, anon;
+grant select on public.scores to authenticated;
+alter table public.profiles add column if not exists last_score timestamptz;
+
+create or replace function public.score_month(p_back int default 0) returns text language sql stable as $$
+  select to_char((now() at time zone 'Asia/Riyadh') - make_interval(months => p_back), 'YYYY-MM');
+$$;
+-- points for a win in each game (the admin can override any of them in app_config "scoring": {"chess": 70, …})
+create or replace function public.score_base(p_game text) returns integer language sql stable security definer set search_path = public as $$
+  select coalesce((select (value ->> p_game)::int from public.app_config where key = 'scoring'),
+    case p_game when 'chess' then 60 when 'c400' then 50 when 'dama' then 45 when 'backgammon' then 45 when 'checkers' then 40
+      when 'wall' then 40 when 'sudoku' then 40 when 'huroof' then 35 when 'blocks' then 35 when 'domino' then 35
+      when 'quiz' then 30 when 'survive' then 30 when 'deceit' then 30 when 'map' then 30 when 'hhj' then 30 when 'ludo' then 30
+      when 'uno' then 30 when 'unom' then 30 when 'unof' then 30 when 'numbers' then 25 when 'drawing' then 25 when 'pic' then 25
+      when 'clock' then 25 when 'spy' then 25 when 'c4' then 25 when 'snakes' then 10
+      else case when p_game like 'rx\_%' then 15 else 20 end end);
+$$;
+
+-- the subscription points for this month (once a month while subscribed; moving up to the full plan tops it up)
+create or replace function public.score_bonus() returns integer
+language plpgsql security definer set search_path = public as $$
+declare tr text; amt int; had int;
+begin
+  if auth.uid() is null then return 0; end if;
+  select case when premium_until > now() and not banned then coalesce(tier, 'premium') end into tr from public.profiles where id = auth.uid();
+  if tr is null then return 0; end if;
+  amt := case when tr = 'plus' then 1000 else 2000 end;
+  select pts into had from public.scores where user_id = auth.uid() and game = '_bonus' and month = public.score_month();
+  if had is not null and had >= amt then return 0; end if;
+  insert into public.scores (user_id, game, month, pts) values (auth.uid(), '_bonus', public.score_month(), amt)
+  on conflict (user_id, game, month) do update set pts = excluded.pts;
+  return amt - coalesce(had, 0);
+end $$;
+
+-- after a match: p_vs 'people' (live room / online), 'cpu' (vs the computer) or 'solo' (single-player game, p_perf 0..1)
+create or replace function public.score_add(p_game text, p_vs text, p_win boolean, p_players int, p_mult numeric, p_perf numeric default null)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); base int; m numeric; f numeric; cnt int; delta int; total int; last timestamptz;
+begin
+  if uid is null or p_vs not in ('people', 'cpu', 'solo') or p_game is null or p_game like '\_%' or length(p_game) > 20 then return null; end if;
+  select last_score into last from public.profiles where id = uid and not banned;
+  if not found then return null; end if;
+  if last is not null and now() - last < interval '8 seconds' then return jsonb_build_object('pts', 0, 'skip', true); end if;
+  update public.profiles set last_score = now() where id = uid;
+  base := public.score_base(p_game); m := least(greatest(coalesce(p_mult, 1), 0.8), 2);
+  select count(*) into cnt from public.matches where user_id = uid and game = p_game
+     and created_at > (date_trunc('day', now() at time zone 'Asia/Riyadh') at time zone 'Asia/Riyadh');
+  f := greatest(0.3, power(0.82, greatest(cnt - 1, 0)));
+  if p_vs = 'solo' then delta := round(base * 0.5 * least(greatest(coalesce(p_perf, 0), 0), 1) * m * f);
+  elsif p_win then delta := round(base * m * f * (1 + 0.15 * greatest(least(coalesce(p_players, 2), 10) - 2, 0)) * case when p_vs = 'cpu' then 0.5 else 1 end);
+  else delta := -round(base * 0.2 * case when p_vs = 'cpu' then 0.5 else 1 end);
+  end if;
+  select coalesce(sum(pts), 0) into total from public.scores where user_id = uid and game = p_game;
+  if total + delta < 0 then delta := -total; end if;
+  insert into public.scores (user_id, game, month, pts, wins, matches) values (uid, p_game, public.score_month(), delta, case when p_win then 1 else 0 end, 1)
+  on conflict (user_id, game, month) do update set pts = scores.pts + excluded.pts, wins = scores.wins + excluded.wins, matches = scores.matches + 1;
+  perform public.score_bonus();
+  return jsonb_build_object('pts', delta, 'rating', total + delta);
+end $$;
+
+-- leaderboard: p_game null = all games together; p_period 'month' (this month), 'prev' (last month) or 'all'; p_country = one country
+create or replace function public.lb(p_game text default null, p_period text default 'month', p_country text default null, p_limit int default 50)
+returns jsonb language sql stable security definer set search_path = public as $$
+  with bonus as (select coalesce((select (value ->> 'bonusMonth')::boolean from public.app_config where key = 'prizes'), true) v),
+  agg as (
+    select s.user_id, sum(s.pts)::int pts, sum(s.wins)::int wins, sum(s.matches)::int matches
+      from public.scores s, bonus
+     where ((p_game is null and (s.game <> '_bonus' or p_period = 'all' or bonus.v)) or s.game = p_game)
+       and (p_period = 'all' or s.month = public.score_month(case when p_period = 'prev' then 1 else 0 end))
+     group by s.user_id),
+  ranked as (
+    select a.*, p.username, p.avatar, p.country, rank() over (order by a.pts desc, a.wins desc) rk
+      from agg a join public.profiles p on p.id = a.user_id
+     where not p.banned and a.pts > 0 and (p_country is null or p.country = p_country))
+  select jsonb_build_object(
+    'top', (select coalesce(jsonb_agg(jsonb_build_object('r', rk, 'u', username, 'a', avatar, 'c', country, 'p', pts, 'w', wins, 'm', matches, 'me', user_id = auth.uid()) order by rk), '[]')
+              from (select * from ranked order by rk limit least(greatest(p_limit, 1), 100)) x),
+    'me', (select jsonb_build_object('r', rk, 'p', pts, 'w', wins, 'm', matches) from ranked where user_id = auth.uid()),
+    'n', (select count(*) from ranked));
+$$;
+
+-- this player's rating in every game (all time and this month) and the overall totals
+create or replace function public.my_scores() returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+    'games', (select coalesce(jsonb_object_agg(game, jsonb_build_object('p', p, 'w', w, 'm', mm, 'mo', mo)), '{}') from (
+       select game, sum(pts)::int p, sum(wins)::int w, sum(matches)::int mm, sum(pts) filter (where month = public.score_month())::int mo
+         from public.scores where user_id = auth.uid() and game <> '_bonus' group by game) g),
+    'total', (select coalesce(sum(pts), 0)::int from public.scores where user_id = auth.uid()),
+    'month', (select coalesce(sum(pts), 0)::int from public.scores where user_id = auth.uid() and month = public.score_month()),
+    'bonus', (select coalesce(sum(pts), 0)::int from public.scores where user_id = auth.uid() and game = '_bonus' and month = public.score_month()));
+$$;
+grant execute on function public.score_bonus(), public.score_add(text, text, boolean, int, numeric, numeric), public.lb(text, text, text, int), public.my_scores() to authenticated;
+revoke execute on function public.score_base(text) from anon;
