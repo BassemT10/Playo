@@ -432,6 +432,54 @@ table.lb tr:last-child td{border-bottom:0}
 .dm-hand{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:ltr}
 .dm-hand .dm-t{transform:scale(1.35);margin:6px 8px;cursor:pointer}.dm-hand .dm-t.dim{opacity:.4;cursor:default}.dm-hand .dm-t.ok{outline:2px solid var(--good)}.dm-hand .dm-t.sel{outline:3px solid var(--accent)}
 .dm-side{display:flex;gap:8px;align-items:center}.dm-res{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.qz-live .qzv{width:100%}
+.px{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}.px.px-wide{max-width:1200px}
+.px-h{text-align:center;margin:4px 0 0;font-size:22px}.px-sub{text-align:center;margin:0;font-weight:700}.px-q{text-align:center;margin:4px 0;font-size:22px;line-height:1.4}
+.px-big{text-align:center;font-family:var(--f-display);font-size:22px;font-weight:800;background:var(--surface);border-radius:16px;padding:14px}.px-big.ok{color:var(--good)}.px-big.bad{color:var(--bad)}
+.px-teams,.px-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;align-items:start}
+.px-tm,.px-card{background:var(--surface);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--tc,var(--accent))}
+.px-card.me{outline:2px solid var(--accent)}.px-card.win{background:color-mix(in srgb,var(--good) 16%,var(--surface))}.px-card.miss{opacity:.8}
+.px-ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.px-pts{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--good)}
+.px-seat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:2px dashed var(--line,rgba(255,255,255,.18));color:var(--text);font:inherit;cursor:pointer;text-align:start}
+.px-seat.on{border-style:solid;border-color:var(--tc);cursor:default}.px-seat small{font-size:11px;color:var(--muted);font-weight:800}.px-seat span{font-weight:700}
+.ml-head{text-align:center;background:var(--surface);border-radius:16px;padding:10px}.ml-head small{display:block;color:var(--muted);font-weight:800}.ml-word{font-family:var(--f-display);font-size:40px;font-weight:800;color:var(--accent);display:block}
+.ml-task{text-align:center;font-weight:800;font-size:18px;margin:4px 0}.ml-hist{display:flex;flex-direction:column;gap:4px}
+.ml-row{display:grid;grid-template-columns:26px 1fr 1fr;gap:6px;align-items:center;background:var(--surface2);border-radius:10px;padding:6px 8px}.ml-row i{font-style:normal;color:var(--muted);font-weight:800;text-align:center}.ml-row span{font-weight:700;text-align:center}.ml-row.ok{background:color-mix(in srgb,var(--good) 25%,var(--surface2))}
+.ml-mem{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.ml-status{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.ml-status span{border:2px solid var(--tc);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.cp-about{align-self:center;background:var(--accent);color:#2B1900;border-radius:999px;padding:3px 12px;font-weight:800;font-size:13px}
+.cp-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.cp-opt{padding:14px 10px;border-radius:14px;border:0;background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:16px;cursor:pointer}.cp-opt.on{background:var(--accent);color:#2B1900}.cp-opt:disabled:not(.on){opacity:.5}
+.cp-row{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:center;background:var(--surface2);border-radius:10px;padding:6px 8px}.cp-row small{color:var(--muted);font-weight:800;font-size:11px}.cp-verdict{text-align:center;font-weight:800;font-size:18px}
+.td-card{border-radius:20px;padding:18px 16px;text-align:center;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--c-blue) 22%,var(--surface))}.td-card.dare{background:color-mix(in srgb,var(--c-red) 22%,var(--surface))}
+.td-card p{margin:0;font-size:22px;font-weight:800;line-height:1.45}.td-kind{font-weight:800;font-size:14px;opacity:.9}.td-kind i{font-style:normal;background:rgba(0,0,0,.25);border-radius:8px;padding:1px 6px}.td-who{font-size:18px}
+.td-ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}.td-p{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px;border-radius:14px;border:0;background:var(--surface);color:var(--text);font:inherit;font-weight:800;cursor:pointer}.td-p span{font-size:28px}
+.td-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.td-big{padding:26px 10px;border-radius:18px;border:0;font:inherit;font-weight:800;font-size:22px;color:#fff;cursor:pointer}.td-big.truth{background:var(--c-blue)}.td-big.dare{background:var(--c-red)}
+.td-spin{display:grid;place-items:center;min-height:200px}.td-spin b{font-family:var(--f-display);font-size:34px}
+.td-form{display:flex;flex-direction:column;gap:8px}.td-form textarea{font:inherit;font-size:17px;border-radius:14px;padding:10px;background:var(--surface);color:var(--text);border:1px solid var(--line,rgba(255,255,255,.15));resize:vertical}
+.td-ans{background:var(--surface);border-radius:18px;padding:16px;text-align:center}.td-ans small{color:var(--muted);font-weight:800}.td-ans p{margin:6px 0 0;font-size:24px;font-weight:800;line-height:1.5}
+.rk-items{display:flex;flex-direction:column;gap:8px}.rk-items.tv{display:grid;grid-template-columns:repeat(2,1fr)}
+.rk-it{display:grid;grid-template-columns:36px 1fr;align-items:center;gap:8px;padding:12px;border-radius:14px;border:0;background:var(--surface);color:var(--text);font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-align:start}
+.rk-it b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface2)}.rk-it.on{background:color-mix(in srgb,var(--accent) 25%,var(--surface))}.rk-it.on b{background:var(--accent);color:#2B1900}
+.rk-ans{margin:0;padding:0 24px;display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:17px}.rk-ans li small{color:var(--muted);margin-inline-start:8px}
+.rk-who{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.rk-who span{background:var(--surface);border-radius:10px;padding:4px 10px;font-size:13px}.rk-who .ok{color:var(--good)}.rk-who .bad{opacity:.6}.rk-who .me{outline:2px solid var(--accent)}
+.xw-wrap{display:flex;justify-content:center}.xw-wrap.tv{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.xw-grid{display:grid;gap:3px}.xw-wrap.tv .xw-grid{width:min(100%,560px)!important;justify-self:center}
+.xw-x{aspect-ratio:1}.xw-c{aspect-ratio:1;background:var(--surface);border-radius:6px;position:relative;display:grid;place-items:center;font-family:var(--f-display);font-size:clamp(14px,4.5vw,24px);font-weight:800;cursor:pointer;border:2px solid transparent}
+.xw-c.open{background:#F4EFE3;color:#17223A}.xw-c.sel{border-color:var(--accent)}.xw-c sup{position:absolute;top:1px;inset-inline-start:3px;font-size:9px;color:var(--muted);line-height:1}
+.xw-clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.xw-cl h4{margin:0 0 6px}
+.xw-q{display:grid;grid-template-columns:24px 1fr auto;gap:6px;width:100%;padding:7px 8px;border-radius:10px;border:0;background:var(--surface);color:var(--text);font:inherit;font-size:14px;margin-bottom:4px;cursor:pointer;text-align:start}
+.xw-q.sel{outline:2px solid var(--accent)}.xw-q.done{opacity:.5;text-decoration:line-through}.xw-q small{color:var(--muted)}
+.xw-in{background:var(--surface);border-radius:14px;padding:10px}.xw-in p{margin:0 0 6px}.xw-pat{font-family:var(--f-display);font-size:22px;letter-spacing:4px;text-align:center}
+.xw-prog{display:flex;flex-direction:column;gap:6px}.xw-pr{display:grid;grid-template-columns:minmax(0,1fr) 2fr auto;gap:8px;align-items:center}.xw-pr.me span{color:var(--accent)}
+input.shake{animation:pxShake .35s}@keyframes pxShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mf-card{width:100%;min-height:150px;border-radius:20px;border:0;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;background:linear-gradient(135deg,#2A3B5E,#17223A)}
+.mf-card.open.maf{background:linear-gradient(135deg,#8E1F2A,#2B0E12)}.mf-card.open.town{background:linear-gradient(135deg,#1F6F4A,#0E2B1D)}
+.mf-card b{font-family:var(--f-display);font-size:24px}.mf-card small{font-size:14px;line-height:1.5;opacity:.9;max-width:420px}.mf-card i{font-style:normal;font-size:12px;opacity:.7}.mf-ic{font-size:44px}
+.mf-act h3{margin:6px 0;text-align:center}.mf-night .sp-who.on{outline:3px solid var(--accent)}
+.mf-role{border-radius:8px;padding:1px 8px;font-size:13px;font-weight:800;white-space:nowrap}.mf-role.maf{background:rgba(229,72,77,.25)}.mf-role.town{background:rgba(53,208,127,.2)}
+.mf-news{background:var(--surface);border-radius:16px;padding:12px;text-align:center}.mf-news p{margin:6px 0;font-size:18px;font-weight:700}
+.mf-all,.mf-alive{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mf-all span,.mf-alive span{background:var(--surface);border-radius:10px;padding:5px 10px;font-size:14px}.mf-all .dead,.mf-alive .dead{opacity:.45;text-decoration:line-through}
+.mf-badge{align-self:center;background:var(--accent);color:#2B1900;border-radius:999px;padding:3px 12px;font-weight:800;margin:0}.mf-secret{border-top:1px dashed var(--line,rgba(255,255,255,.2));padding-top:8px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.mf-judge .tv-q{text-align:center}
 .tour-br{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;align-items:flex-start}.tour-col{flex:0 0 190px;display:flex;flex-direction:column;gap:8px}.tour-col h4{margin:0;font-size:14px;color:var(--muted)}
 .tour-m{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:4px;background:var(--card,rgba(255,255,255,.03))}.tour-m.me{border-color:var(--accent)}
 .tour-p{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tour-p.win{font-weight:800;color:var(--good)}.tour-p.lose{opacity:.5;text-decoration:line-through}
@@ -988,6 +1036,33 @@ const L=()=>settings.lang==='en'?1:0;
 /* ========= i18n ========= */
 const STR={
 app:['Rijo','Rijo'],
+sec_party:['ألعاب الجَمعة','Party games'],sec_partyD:['ربط العقول، صراحة وجرأة، المافيا والزوجين','Mind link, truth or dare, mafia and couples'],
+px_team:['الفريق {0}','Team {0}'],px_next:['التالي','Next'],px_pick:['اختر فريقك','Pick your team'],px_pickTv:['كل لاعب يختار فريقه من هاتفه','Everyone picks a team on their phone'],px_picked:['تم! يمكنك التبديل قبل البدء','Done — you can still switch before the start'],px_sit:['اجلس هنا','Sit here'],px_join:['انضم','Join'],px_waitP:['اختار {0} من {1}','{0} of {1} have picked'],px_rand:['وزّع الباقين عشوائياً وابدأ','Place the rest at random and start'],px_minP:['هذه اللعبة تحتاج {0} لاعبين على الأقل','This game needs at least {0} players'],px_even:['هذه اللعبة تحتاج عدداً زوجياً من اللاعبين (فرق من اثنين)','This game needs an even number of players (teams of two)'],
+g_mind:['ربط العقول','Mind Link'],g_mindD:['اكتبا نفس الكلمة بلا اتفاق','Write the same word without talking'],
+r_mind:[['فرق من لاعبَين (فريقان أو ثلاثة). تظهر كلمة للجميع.','كل لاعب يكتب من هاتفه كلمة قريبة منها، والهدف أن تكتب نفس كلمة زميلك.','إذا اختلفت الكلمتان يكتب كل منكما كلمة ثالثة تربط بين الكلمتين اللتين كتبتماهما، وهكذا حتى تتطابقا.','لكل فريق 10 محاولات. التطابق من أول محاولة = 100 نقطة، وتنقص 10 مع كل محاولة.','لا يجوز تكرار كلمة البداية ولا كلمتي المحاولة السابقة.','بعد كل كلمة تظهر كلمات كل اللاعبين في جميع الفرق.'],['Teams of two (two or three teams). A word appears for everyone.','Each player types a related word on their phone — the goal is to write the same word as your partner.','If your words differ, each of you writes a new word that links the two words you just wrote, until you match.','Each team has 10 tries. Matching on the first try scores 100, then 10 less for every extra try.','You may not repeat the starting word or the last two words.','After each word, everyone’s words from every team are shown.']],
+ml_w3:['3 كلمات','3 words'],ml_w5:['5 كلمات','5 words'],ml_w8:['8 كلمات','8 words'],ml_word:['الكلمة {0}/{1}','Word {0}/{1}'],ml_start:['كلمة البداية','Starting word'],ml_watch:['شاهد الفرق وهي تحاول','Watch the teams try'],ml_mate:['زميلك: {0}','Your partner: {0}'],ml_linked:['تطابقتم في المحاولة {0}','Linked on try {0}'],ml_try:['المحاولة {0}','Try {0}'],ml_out:['انتهت المحاولات العشر','All ten tries used'],ml_waitMate:['أرسلت كلمتك… بانتظار زميلك','Sent — waiting for your partner'],ml_task1:['اكتب كلمة قريبة من «{0}»','Write a word close to “{0}”'],ml_taskN:['اكتب كلمة تربط بين «{0}» و«{1}»','Write a word that links “{0}” and “{1}”'],ml_ph:['كلمتك…','Your word…'],ml_tryN:['المحاولة {0} من 10','Try {0} of 10'],ml_noSame:['لا يمكنك تكرار نفس الكلمة','You cannot repeat that word'],ml_none:['لا محاولات','No tries'],ml_next:['الكلمة التالية','Next word'],
+g_couple:['الزوجين','The Couples Game'],g_coupleD:['هل يعرفك شريكك فعلاً؟','Does your partner really know you?'],
+r_couple:[['من فريقين إلى أربعة، وكل فريق زوج وزوجة.','كل لاعب يختار فريقه ومكانه (زوج أو زوجة) من هاتفه.','يظهر سؤال عن الزوج أو عن الزوجة، ويجيب الاثنان كلٌّ من هاتفه دون أن يرى الآخر.','إذا اختار الزوجان نفس الإجابة يأخذان 10 نقاط، وإذا اختلفا لا يأخذان شيئاً.','اللعبة 15 سؤالاً، والفريق صاحب أعلى نقاط يفوز.'],['Two to four teams, each a husband and a wife.','Each player picks their couple and seat (husband or wife) on their phone.','A question about the husband or the wife appears, and both answer on their own phones without seeing each other.','Same answer: 10 points. Different answers: nothing.','15 questions; the couple with the most points wins.']],
+cp_q15:['15 سؤالاً','15 questions'],cp_h:['الزوج','Husband'],cp_w:['الزوجة','Wife'],cp_hP:['الزوج','husband'],cp_wP:['الزوجة','wife'],cp_pick:['اختر فريقك ومكانك','Pick your couple and seat'],cp_aboutH:['سؤال عن الزوج','About the husband'],cp_aboutW:['سؤال عن الزوجة','About the wife'],cp_you:['السؤال عنك: أجب بصدق','It is about you — answer honestly'],cp_guess:['ماذا سيجيب شريكك؟','What will your partner answer?'],cp_same:['✓ نفس الإجابة! +10','✓ Same answer! +10'],cp_diff:['✗ إجابتان مختلفتان','✗ Different answers'],
+g_truth:['صراحة أو جرأة','Truth or Dare'],g_truthD:['أسئلة من القلب وأوامر تصعب بكل دور','Heartfelt questions and dares that get harder'],
+r_truth:[['على جهاز واحد: إما أن يختار الكمبيوتر لاعباً ويسأله أو يأمره، أو تختارون أنتم من يسأل ومن يجيب.','على الهواتف (غرفة أو تلفاز) — «إجابة سرية»: يظهر سؤال للجميع، كل لاعب يكتب إجابته، ثم تظهر إجابة شخص واحد فقط اختاره الكمبيوتر سراً، ولا أحد يعرف صاحبها.','أو «الكمبيوتر يختار»: يختار لاعباً أمام الجميع ويسأله أو يأمره.','الأسئلة حياتية وعميقة وملهمة ومحرجة أحياناً، والأوامر تصعب مع كل دورة (5 مستويات).','نفّذت؟ اضغط «تم» وخذ نقطة. لم تجرؤ؟ «تخطّي».'],['One device: the computer picks a player and asks or dares them, or you choose who asks and who answers.','On phones (room or TV) — “Secret answer”: a question appears, everyone writes an answer, and only one answer — chosen secretly — is shown. Nobody knows whose it is.','Or “The computer picks”: it chooses a player in front of everyone and asks or dares them.','Questions are deep, inspiring and sometimes embarrassing; dares get harder every time round the table (5 levels).','Did it? Press Done for a point. Chickened out? Skip.']],
+td_r3:['3 أدوار لكل لاعب','3 turns each'],td_r5:['5 أدوار لكل لاعب','5 turns each'],td_r8:['8 أدوار لكل لاعب','8 turns each'],td_truth:['صراحة','Truth'],td_dare:['جرأة','Dare'],td_lvl:['المستوى {0}','Level {0}'],td_turnN:['الدور {0}/{1}','Turn {0}/{1}'],td_whoAsks:['من يسأل؟','Who asks?'],td_whoAns:['من يجيب على {0}؟','Who answers {0}?'],td_choose:['صراحة أم جرأة؟','Truth or dare?'],td_asks:['يسأل {0}','asked by {0}'],td_other:['اقتراح آخر','Another one'],td_done:['تم','Done'],td_skip:['تخطّي','Skip'],td_doneN:['{0} ✓','{0} ✓'],
+td_secretHow:['اكتب إجابتك بصدق — ستظهر إجابة شخص واحد فقط ولن يعرف أحد صاحبها','Answer honestly — only one answer will be shown, and nobody will know whose'],td_ansPh:['إجابتك…','Your answer…'],td_sent:['تم الإرسال','Sent'],td_showNow:['اعرض الإجابة الآن','Show the answer now'],td_oneAns:['إجابة أحدكم…','One of you said…'],td_noAns:['لم يكتب أحد إجابة','Nobody answered'],td_secretNote:['من بين {0} إجابات — والسر محفوظ','Out of {0} answers — the secret is safe'],td_did:['نفّذ!','Done!'],td_skipped:['تخطّى هذه المرة','Skipped this time'],td_watch:['انتظر حتى ينفّذ','Wait while they do it'],td_force:['التالي','Next'],
+td_mode:['طريقة اللعب','How to play'],td_m_cpu:['الكمبيوتر يختار','The computer picks'],td_m_pick:['أنتم تختارون','You choose'],td_m_secret:['إجابة سرية','Secret answer'],
+fd_typeLive:['اكتب إجابة وأرسلها، يمكنك المحاولة أكثر من مرة','Type an answer — try as often as you like'],fd_pass:['انتهيت من هذا السؤال','I am done with this question'],fd_passed:['بانتظار الباقين','Waiting for the others'],fd_play:['اللعب','Play as'],fd_solo:['أفراد (حتى 6)','Individuals (up to 6)'],fd_teams2:['فريقان','Two teams'],
+g_rank:['ترتيب','Order Up'],g_rankD:['من الأكبر للأصغر، من الأقدم للأحدث','Biggest to smallest, oldest to newest'],
+r_rank:[['يظهر سؤال وتحته 3 أو 4 خيارات، ورتّبها كما يطلب السؤال: من الأكبر للأصغر، من الأطول للأقصر، من الأقدم للأحدث…','اضغط الخيارات بالترتيب ثم «تأكيد». اضغط خياراً مرتباً لإلغائه.','3 خيارات صحيحة = 5 نقاط، و4 خيارات = 10 نقاط.','أول من يرتّب صحيحاً يأخذ 5 نقاط إضافية (وحدك: إذا رتّبت خلال 10 ثوانٍ).','لكل سؤال 30 ثانية.'],['A question appears with 3 or 4 options; put them in the order it asks: biggest to smallest, longest to shortest, oldest to newest…','Tap the options in order, then Confirm. Tap an ordered option to undo it.','3 options right = 5 points; 4 options = 10 points.','The first correct answer gets 5 bonus points (alone: if you finish within 10 seconds).','30 seconds per question.']],
+rk_n10:['10 أسئلة','10 questions'],rk_n15:['15 سؤالاً','15 questions'],rk_q:['رتّب {0}: من {1} إلى {2}','Order {0}: from {1} to {2}'],rk_ok:['تأكيد الترتيب','Confirm order'],rk_wrong:['✗ ترتيب خاطئ','✗ Wrong order'],rk_pts:['{0} نقاط + 5 للأسرع','{0} points + 5 for the fastest'],
+g_xword:['كلمات متقاطعة','Crossword Race'],g_xwordD:['أول من يحل الشبكة يفوز','First to fill the grid wins'],
+r_xword:[['للمجموعات فقط: الجميع يحل نفس الشبكة في نفس الوقت، كلٌّ من هاتفه، وتظهر الشبكة على التلفاز أيضاً.','اضغط تعريفاً أو خانة، ثم اكتب الكلمة كاملة؛ إذا كانت صحيحة تمتلئ خاناتها.','الحروف المتقاطعة تساعدك في الكلمات الأخرى.','أول من يكمل الشبكة يفوز بالمرحلة ويأخذ 20 نقطة، ولكل كلمة صحيحة نقطتان.','مدة المرحلة 5 دقائق.'],['Groups only: everyone solves the same grid at the same time on their own phone (and it shows on the TV too).','Tap a clue or a square, then type the whole word; if it is right its squares fill in.','Crossing letters help with the other words.','The first to complete the grid wins the stage and 20 points; every right word is worth 2.','Each stage lasts 5 minutes.']],
+xw_s1:['مرحلة واحدة','1 stage'],xw_s3:['3 مراحل','3 stages'],xw_stage:['المرحلة {0}/{1}','Stage {0}/{1}'],xw_across:['أفقي','Across'],xw_down:['عمودي','Down'],xw_how:['اضغط تعريفاً واكتب الكلمة','Tap a clue and type the word'],xw_ph:['الكلمة كاملة…','The whole word…'],xw_done:['حللت {0} من {1}','{0} of {1} solved'],xw_youWon:['أنت أول من أكمل الشبكة!','You finished first!'],xw_won:['{0} أكمل الشبكة أولاً','{0} finished first'],xw_noWin:['انتهى الوقت','Time is up'],xw_next:['المرحلة التالية','Next stage'],
+g_mafia:['المافيا','Mafia'],g_mafiaD:['حكم يدير، وكل لاعب يرى بطاقته على هاتفه','A judge runs it; each player sees their card on their phone'],
+r_mafia:[['من 6 إلى 16 لاعباً وحكم: جهاز الحكم يعرض الكود، وكل لاعب يصوّره ويدخل من هاتفه. الحكم لا يلعب.','تصل لكل لاعب بطاقة سرية على هاتفه: شيخ المافيا، المسكت، المافيا، الحكيم، القناص، أو مواطن.','في الليل: شيخ المافيا يختار الضحية، المسكت يُسكت لاعباً يوم الغد، الحكيم يكشف حقيقة لاعب (لكن شيخ المافيا يظهر له بريئاً)، والقناص يملك طلقة واحدة طوال اللعبة — وإن أصاب بريئاً مات معه.','في النهار: الحكم يعلن ما حدث، تتناقشون، ثم يصوّت الأحياء (إلا المُسكت) لإخراج لاعب.','يفوز الأبرياء بإخراج كل المافيا، وتفوز المافيا إذا ساوى عددها عدد الأبرياء.'],['6 to 16 players plus a judge: the judge’s device shows the code; everyone scans it and joins on their phone. The judge does not play.','Each player gets a secret card on their phone: Mafia Boss, Silencer, Mafia, the Wise, Sniper or Citizen.','At night the Boss picks the victim, the Silencer silences someone for the next day, the Wise checks one player (the Boss looks innocent), and the Sniper has one bullet for the whole game — hit an innocent and the Sniper dies too.','By day the judge announces what happened, you discuss, and the living (except the silenced) vote someone out.','The town wins when every mafioso is out; the mafia wins when it equals the town in number.']],
+mf_mode:['جهاز الحكم + الهواتف','Judge’s device + phones'],mf_modeD:['الحكم يدير من جهازه ولا يلعب','The judge runs the game and does not play'],mf_std:['قياسي','Standard'],
+mf_boss:['شيخ المافيا','Mafia Boss'],mf_bossD:['أنت قائد المافيا: تختار الضحية كل ليلة، ويظهر للحكيم أنك بريء.','You lead the mafia: you choose each night’s victim, and the Wise sees you as innocent.'],mf_sil:['المسكت','Silencer'],mf_silD:['من المافيا: كل ليلة تُسكت لاعباً فلا يتكلم ولا يصوّت في اليوم التالي.','Mafia: each night you silence a player — no talking or voting the next day.'],mf_maf:['المافيا','Mafia'],mf_mafD:['من المافيا: تقترح الضحية مع فريقك وتخدع الجميع في النهار.','Mafia: suggest the victim with your team and fool everyone by day.'],mf_wise:['الحكيم','The Wise'],mf_wiseD:['من الأبرياء: كل ليلة تكشف حقيقة لاعب واحد — لكن شيخ المافيا يظهر لك بريئاً.','Town: each night you learn whether one player is mafia — but the Boss looks innocent.'],mf_snip:['القناص','Sniper'],mf_snipD:['من الأبرياء: لديك طلقة واحدة طوال اللعبة. إن أصبت بريئاً تموت معه.','Town: one bullet for the whole game. Hit an innocent and you die too.'],mf_cit:['مواطن','Citizen'],mf_citD:['من الأبرياء: اكشف المافيا بالنقاش والتصويت.','Town: find the mafia by talking and voting.'],
+mf_tapCard:['اضغط لرؤية بطاقتك — لا تدع أحداً يرى','Tap to see your card — keep it hidden'],mf_hide:['اضغط للإخفاء','Tap to hide'],mf_mates:['فريقك','Your team'],mf_secret:['احفظ بطاقتك سراً، ثم اضغط «جاهز»','Keep your card secret, then press “Ready”'],mf_ready:['جاهز','Ready'],mf_readyW:['بانتظار الحكم…','Waiting for the judge…'],mf_night:['الليلة {0}','Night {0}'],mf_outWatch:['خرجت من اللعبة — تابع بصمت','You are out — watch quietly'],mf_sleep:['نم… بانتظار الصباح','Sleep… waiting for morning'],mf_killBoss:['اختر ضحية الليلة','Choose tonight’s victim'],mf_killMaf:['اقترح ضحية (القرار لشيخ المافيا)','Suggest a victim (the Boss decides)'],mf_silQ:['من تُسكت غداً؟','Who will you silence tomorrow?'],mf_invQ:['من تريد أن تكشف؟','Whom do you want to check?'],mf_shotQ:['هل تطلق رصاصتك الوحيدة؟','Use your only bullet?'],mf_hold:['لا أطلق','Hold fire'],mf_noBullet:['استخدمت رصاصتك','Your bullet is used'],mf_susQ:['من تشك به؟ (للتمويه فقط)','Who do you suspect? (just for cover)'],mf_doneNight:['تم','Done'],mf_isMaf:['{0} من المافيا!','{0} is mafia!'],mf_notMaf:['{0} ليس من المافيا','{0} is not mafia'],
+mf_morning:['الصباح','Morning'],mf_youDied:['لقد قُتلت الليلة','You were killed tonight'],mf_youSil:['أنت مُسكت اليوم: لا تتكلم ولا تصوّت','You are silenced today: no talking, no voting'],mf_talk:['تناقشوا… من هو المافيا؟','Discuss… who is the mafia?'],mf_vote:['التصويت','The vote'],mf_voteQ:['من تريد إخراجه؟','Whom do you vote out?'],mf_noVote:['لا أحد','Nobody'],mf_voted:['تم تصويتك','Vote cast'],mf_verdict:['الحكم','The verdict'],mf_youOut:['تم إخراجك','You were voted out'],mf_win_town:['فاز الأبرياء! 🎉','The town wins! 🎉'],mf_win_mafia:['فازت المافيا! 🎩','The mafia wins! 🎩'],mf_died:['قُتل {0}','{0} was killed'],mf_diedBack:['مات القناص {0} لأنه أصاب بريئاً','Sniper {0} died for shooting an innocent'],mf_nobody:['لم يمت أحد الليلة','Nobody died tonight'],mf_silenced:['{0} مُسكت اليوم','{0} is silenced today'],mf_outV:['تم إخراج {0}','{0} was voted out'],mf_tie:['لا أغلبية — لم يخرج أحد','No majority — nobody leaves'],
+mf_judge:['أنت الحكم','You are the judge'],mf_jRole:['البطاقات وصلت للهواتف','Cards are on the phones'],mf_startNight:['ابدأ الليل','Start the night'],mf_jNight:['اطلب من الجميع إغماض أعينهم… الأدوار تعمل على هواتفها','Ask everyone to close their eyes… the roles act on their phones'],mf_endNight:['أنهِ الليل','End the night'],mf_jTalk:['أعلن ما حدث، ثم دعهم يتناقشون','Announce what happened, then let them talk'],mf_startVote:['ابدأ التصويت','Start the vote'],mf_endVote:['أنهِ التصويت','End the vote'],mf_nextNight:['الليلة التالية','Next night'],mf_reveal:['اكشف البطاقات','Reveal the cards'],mf_showJ:['اعرض الأدوار (للحكم فقط)','Show roles (judge only)'],mf_hideJ:['إخفاء','Hide'],mf_dayN:['اليوم {0}','Day {0}'],
 m_cpu:['ضد الكمبيوتر','Vs computer'],m_cpuD:['اختر مستوى الصعوبة','Pick the level'],
 sec_board:['ألعاب اللوح','Board games'],sec_boardD:['شطرنج، داما، وأربعة في صف','Chess, dama and connect four'],
 sec_dice:['نرد ودومينو','Dice & dominoes'],sec_diceD:['لودو، طاولة، سلم وحيّة، ودومينو','Ludo, backgammon, snakes & ladders and dominoes'],
@@ -1439,7 +1514,7 @@ f4_sum:['نتيجة الجولة {0}','Round {0} result'],f4_bid:['طلب','Bid'
 f4_weWin:['🏆 فاز فريقكم!','🏆 Your team wins!'],f4_theyWin:['فاز الفريق الآخر','The other team wins'],f4_together:['نلعب معاً كفريق','We play as a team'],f4_vs:['ضد بعض','Against each other'],f4_teams:['الفرق','Teams'],f4_first:['الأولى','led'],f4_need:['اللون المطلوب: {0}','Colour to follow: {0}'],f4c_r:['أحمر','red'],f4c_y:['أصفر','yellow'],f4c_g:['أخضر','green'],f4c_b:['أزرق','blue'],f4_teamA:['فريق أ','Team A'],f4_teamB:['فريق ب','Team B'],f4_teamAuto:['تلقائي','Auto'],f4_teamFull:['هذا الفريق فيه لاعبان','That team already has two players'],f4_teamPick:['اختر فريق كل لاعب. المقاعد الفارغة يأخذها الكمبيوتر.','Pick each player’s team. Empty seats are taken by the computer.'],
 f4_teamSeek:['ابحثا عن خصمين أونلاين','Find two opponents online'],f4_teamSeekD:['أنتما فريق واحد ضد لاعبَين من أي مكان.','You two as one team against two players from anywhere.'],f4_partySearch:['تبحثان كفريق عن خصمين…','Searching for two opponents as a team…'],f4_partyBots:['العبا ضد الكمبيوتر','Play the computer'],
 sec_puzzle:['ألغاز الأشكال','Block Puzzle'],sec_puzzleD:['ركّب كل القطع داخل اللوح أولاً','Fit every piece first'],
-sec_feud:['عشرة أجوبة','Top Ten'],sec_feudD:['فرق وحكم: خمّنوا الأجوبة الأشهر','Teams and a judge: guess the top answers'],
+sec_feud:['عشرة أجوبة','Top Ten'],sec_feudD:['خمّنوا الأجوبة الأشهر: بحكم أو من الهواتف','Guess the top answers — with a judge or on phones'],
 g_map:['أين على الخريطة؟','Where on the map?'],g_mapD:['ضع دبوسك في المكان الصحيح.','Drop your pin in the right place.'],
 g_spy:['الجاسوس','The Spy'],g_spyD:['كلمة سرية للجميع… إلا واحداً.','A secret word for all… but one.'],
 g_survive:['البقاء للأقوى','Last One Standing'],g_surviveD:['الإجابة الخاطئة تُخرجك فوراً.','A wrong answer knocks you out.'],
@@ -1449,7 +1524,7 @@ r_map:[['تظهر خريطة دولة أو قارة وسؤال: أين يقع ب
 r_spy:[['كل اللاعبين يرون الكلمة السرية نفسها، إلا لاعباً واحداً هو الجاسوس: يعرف الفئة فقط.','مع الأصدقاء أو على التلفاز: يكتب كل لاعب تلميحاً من كلمة واحدة، مرتين، دون أن يكتب الكلمة نفسها.','بعد التلميحات يصوّت الجميع على من يظنونه الجاسوس.','إن نجا الجاسوس يأخذ 3 نقاط. إن كُشف، يأخذ كل من صوّت عليه نقطة، وللجاسوس فرصة أخيرة: إن خمّن الكلمة يأخذ نقطتين.','على نفس الجهاز: مرّروا الهاتف ليرى كل لاعب دوره، ثم تناقشوا بصوت عالٍ وصوّتوا. يلزم 3 لاعبين على الأقل.'],['Everyone sees the same secret word except one player, the spy, who only knows the category.','With friends or on a TV: each player writes a one-word clue, twice, without writing the word itself.','After the clues everyone votes for who they think the spy is.','If the spy escapes they get 3 points. If caught, everyone who voted for them gets 1 point, and the spy gets a last chance: guess the word for 2 points.','On one device: pass the phone so each player sees their role, then discuss out loud and vote. At least 3 players.']],
 r_survive:[['لعبة جماعية فقط: مع أصدقائك، على التلفاز، أو أونلاين.','يظهر سؤال بخيارات ولكل سؤال 15 ثانية.','من يجيب خطأ أو لا يجيب يخرج فوراً، ويبقى من يجيب صح.','إذا أخطأ كل الباقين في السؤال نفسه لا يخرج أحد.','الفائز آخر من يبقى. إن بقي أكثر من لاعب بعد آخر سؤال يفوز الأسرع إجابةً في المجموع.'],['Group play only: with friends, on a TV or online.','A multiple-choice question appears, 15 seconds each.','A wrong answer or no answer knocks you out at once; right answers stay in.','If everyone left gets the same question wrong, nobody is out.','The last player standing wins. If several survive the last question, the fastest overall wins.']],
 r_blocks:[['اسحب القطع (مثل T وL و+) وضعها داخل اللوح حتى يمتلئ كله.','المس القطعة لمرة واحدة لتديرها، واسحبها خارج اللوح لإرجاعها.','نفس اللغز لكل اللاعبين، وله حل مضمون دائماً.','أول من يملأ اللوح يفوز. إذا انتهى الوقت يُرتَّب اللاعبون حسب ما أنجزوه.','على التلفاز: تعرض الشاشة الوقت المتبقي وتقدّم كل لاعب ثم الفائز.'],['Drag the pieces (like T, L and +) into the board until it is completely full.','Tap a piece once to turn it; drag it off the board to take it back.','Everyone gets the same puzzle, and it always has a solution.','The first to fill the board wins. If time runs out, players are ranked by progress.','On a TV: the screen shows the time left, everyone\'s progress, then the winner.']],
-r_feud:[['تلعب بفرق من 2 إلى 5، ومعكم حكم يدير اللعبة على هذا الجهاز (يمكن وصله بتلفاز).','لكل سؤال عشرة أجوبة مرتبة من الأشهر: الأول 1000 نقطة ثم 900… حتى 100.','بالدور: يقول الفريق جواباً، فيكتبه الحكم ويضغط «تحقق»، أو يضغط على الجواب مباشرة إذا عرفه.','الجواب الصحيح يكشف خانته ويضيف نقاطها للفريق؛ الخطأ ✗. وفي الحالتين ينتقل الدور للفريق التالي.','يستطيع الحكم كتابة أسئلته الخاصة بأجوبتها العشرة.'],['Play in 2 to 5 teams with a judge running the game on this device (it can be connected to a TV).','Each question has ten answers ranked by popularity: the top one is worth 1000, then 900… down to 100.','Teams take turns: a team says an answer, the judge types it and presses Check, or taps the answer directly.','A right answer reveals its slot and adds its points to the team; a wrong one gets ✗. Either way the next team plays.','The judge can write their own questions with ten answers.']],
+r_feud:[['تلعب بفرق من 2 إلى 5، ومعكم حكم يدير اللعبة على هذا الجهاز (يمكن وصله بتلفاز).','لكل سؤال عشرة أجوبة مرتبة من الأشهر: الأول 100 نقطة ثم 90… حتى 10.','على الهواتف (غرفة، تلفاز أو أونلاين): أفراد حتى 6 أو فريقان؛ الجميع يكتب من هاتفه، ومن يكتب جواباً أولاً يأخذ نقاطه. ينتهي السؤال بكشف الأجوبة أو انتهاء الوقت، واللعبة 10 أسئلة.','بالدور: يقول الفريق جواباً، فيكتبه الحكم ويضغط «تحقق»، أو يضغط على الجواب مباشرة إذا عرفه.','الجواب الصحيح يكشف خانته ويضيف نقاطها للفريق؛ الخطأ ✗. وفي الحالتين ينتقل الدور للفريق التالي.','يستطيع الحكم كتابة أسئلته الخاصة بأجوبتها العشرة.'],['Play in 2 to 5 teams with a judge running the game on this device (it can be connected to a TV).','Each question has ten answers ranked by popularity: the top one is worth 100, then 90… down to 10.','On phones (room, TV or online): up to 6 individuals or two teams; everyone types on their phone and whoever writes an answer first takes its points. A question ends when every answer is found or time runs out; a game is 10 questions.','Teams take turns: a team says an answer, the judge types it and presses Check, or taps the answer directly.','A right answer reveals its slot and adds its points to the team; a wrong one gets ✗. Either way the next team plays.','The judge can write their own questions with ten answers.']],
 mp_land:['معالم ومدن','Landmarks & cities'],mp_ctry:['دول','Countries'],mp_cap:['عواصم','Capitals'],mp_mix:['منوّعة','Mixed'],
 mp_q:['حدّد مكان: {0}','Find: {0}'],mp_qC:['أين تقع {0}؟','Where is {0}?'],mp_confirm:['تأكيد','Confirm'],mp_sent:['تم! بانتظار الآخرين…','Done! Waiting for the others…'],mp_load:['نجهّز الخريطة…','Loading the map…'],mp_noMap:['تعذّر تحميل الخريطة. تأكد من الإنترنت.','Could not load the map. Check your connection.'],
 mp_km:['المسافة: {0}','Distance: {0}'],mp_kmU:['كم','km'],mp_inside:['داخل الهدف 🎯','Right inside 🎯'],mp_noPin:['لم تضع دبوساً','No pin'],mp_next:['التالي','Next'],mp_end:['النتيجة','Results'],mp_hits:['إصابات {0}','Hits {0}'],
@@ -1600,7 +1675,7 @@ ART.uno=unoArt([['#2EA44F','7',-16,38],['#E5393B','+2',0,60],['#222','+4',16,82]
 ART.unom=unoArt([['#2F6FE0','⊘⊘',-16,38],['#222','+6',0,60],['#222','+10',16,82]]);
 ART.unof=unoArt([['#F2C200','⟲',-16,38],['#7B3FE4','+5',0,60,'#111'],['#11A8A0','9',16,82,'#111']]);
 
-ART.feud=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="9">${[0,1,2,3,4].flatMap(r=>[0,1].map(c=>`<rect x="${22+c*40}" y="${10+r*13}" width="36" height="10" rx="3" fill="${r<2&&c===0||r===0?'#FFB547':'#1F2E4D'}"/>`)).join('')}<text x="52" y="18" fill="#2B1900" text-anchor="end">1000</text></svg>`;
+ART.feud=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="9">${[0,1,2,3,4].flatMap(r=>[0,1].map(c=>`<rect x="${22+c*40}" y="${10+r*13}" width="36" height="10" rx="3" fill="${r<2&&c===0||r===0?'#FFB547':'#1F2E4D'}"/>`)).join('')}<text x="52" y="18" fill="#2B1900" text-anchor="end">100</text></svg>`;
 ART.chess=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3].map(c=>`<rect x="${32+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#2A3B5E':'#F4EFE3'}"/>`)).join('')}<text x="60" y="60" font-size="46" text-anchor="middle" fill="#FFB547" stroke="#17223A" stroke-width="2">♞&#xFE0E;</text></svg>`;
 ART.dama=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#9C7148':'#CFA477'}"/>`)).join('')}${[[32,19,'#C8333A'],[46,19,'#C8333A'],[74,19,'#C8333A'],[46,47,'#F4EFE3'],[60,61,'#F4EFE3'],[88,61,'#F4EFE3']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="#17223A" stroke-width="1.2"/>`).join('')}<path d="M46 33l14 0" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>`;
 ART.checkers=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#2A3B5E':'#E9DFC9'}"/>`)).join('')}${[[46,19,'#C8333A'],[74,19,'#C8333A'],[60,33,'#C8333A'],[32,47,'#F4EFE3'],[46,61,'#F4EFE3'],[74,61,'#F4EFE3']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="#17223A" stroke-width="1.2"/>`).join('')}<path d="M32 47l26-26" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>`;
@@ -1610,7 +1685,14 @@ ART.ludo=`<svg viewBox="0 0 120 80"><rect x="30" y="10" width="60" height="60" r
 ART.backgammon=`<svg viewBox="0 0 120 80"><rect x="18" y="10" width="84" height="60" rx="6" fill="#6B4A2E"/><rect x="58" y="10" width="4" height="60" fill="#4A321E"/>${[0,1,2,3,4,5].map(i=>{const x=22+i*6+(i>2?0:0);return''}).join('')}${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const x=(i<6?21:63)+(i%6)*6.2;return`<polygon points="${x},12 ${x+6},12 ${x+3},36" fill="${i%2?'#F4EFE3':'#C8333A'}"/><polygon points="${x},68 ${x+6},68 ${x+3},44" fill="${i%2?'#C8333A':'#F4EFE3'}"/>`}).join('')}${[[24,64],[24,58],[24,52],[96,16],[96,22]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="3" fill="${k<3?'#F4EFE3':'#2B2F3A'}" stroke="#17223A" stroke-width=".8"/>`).join('')}<rect x="44" y="34" width="12" height="12" rx="2.5" fill="#fff"/><circle cx="47.5" cy="37.5" r="1.4" fill="#17223A"/><circle cx="52.5" cy="42.5" r="1.4" fill="#17223A"/><rect x="64" y="34" width="12" height="12" rx="2.5" fill="#fff"/><circle cx="70" cy="40" r="1.4" fill="#17223A"/></svg>`;
 ART.domino=`<svg viewBox="0 0 120 80">${[[26,28,0,[1,5]],[52,28,0,[5,3]],[78,22,90,[3,3]]].map(([x,y,r,[a,b]])=>`<g transform="rotate(${r} ${x+12} ${y+12})"><rect x="${x}" y="${y}" width="24" height="12" rx="2.5" fill="#F4EFE3" stroke="#17223A" stroke-width="1"/><path d="M${x+12} ${y+2}v8" stroke="#17223A" stroke-width=".8"/>${[a,b].map((v,h)=>[[3,3],[9,9],[3,9],[9,3],[6,6],[3,6],[9,6]].slice(0,v).map(([px,py])=>`<circle cx="${x+h*12+px*.9+.6}" cy="${y+py*.9+.6}" r="1.1" fill="#17223A"/>`).join('')).join('')}</g>`).join('')}</svg>`;
 ART.board=ART.chess;ART.dice=ART.ludo;
-const TINT={chess:'var(--c-blue)',dama:'var(--wood)',checkers:'var(--c-red)',c4:'var(--c-yellow)',snakes:'var(--c-green)',ludo:'var(--c-violet)',backgammon:'var(--wood2)',domino:'var(--accent)',hhj:'var(--c-green)',cards:'var(--c-red)',c400:'var(--c-red)',uno:'var(--c-red)',unom:'var(--c-violet)',unof:'var(--c-yellow)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',clock:'var(--c-red)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
+ART.mind=`<svg viewBox="0 0 120 80"><circle cx="38" cy="38" r="18" fill="#9D8CFF"/><circle cx="82" cy="38" r="18" fill="#4FD1C5"/><path d="M30 34q8-8 16 0M74 34q8-8 16 0" stroke="#17223A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M54 40h12" stroke="#FFB547" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="40" r="6" fill="#FFD23F" stroke="#17223A" stroke-width="1.5"/><text x="60" y="72" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">= ?</text></svg>`;
+ART.truth=`<svg viewBox="0 0 120 80"><rect x="20" y="16" width="38" height="50" rx="8" fill="#4C8DFF" transform="rotate(-8 39 41)"/><rect x="62" y="16" width="38" height="50" rx="8" fill="#FF5E5B" transform="rotate(8 81 41)"/><text x="38" y="50" font-size="22" text-anchor="middle">💬</text><text x="82" y="50" font-size="22" text-anchor="middle">🔥</text></svg>`;
+ART.mafia=`<svg viewBox="0 0 120 80"><ellipse cx="60" cy="52" rx="34" ry="8" fill="#17223A"/><rect x="40" y="20" width="40" height="32" rx="6" fill="#17223A"/><rect x="40" y="42" width="40" height="6" fill="#E5484D"/><rect x="26" y="60" width="68" height="12" rx="6" fill="#2A3B5E"/><text x="60" y="70" font-size="9" text-anchor="middle" fill="#FFD23F" font-weight="800">🃏 🎩 🔍 🎯</text></svg>`;
+ART.couple=`<svg viewBox="0 0 120 80"><circle cx="48" cy="42" r="18" fill="none" stroke="#FFD23F" stroke-width="6"/><circle cx="72" cy="42" r="18" fill="none" stroke="#F4EFE3" stroke-width="6"/><path d="M60 16l4 6h-8z" fill="#9DE7FF"/><text x="60" y="76" font-size="11" text-anchor="middle" fill="#fff" font-weight="800">♥</text></svg>`;
+ART.rank=`<svg viewBox="0 0 120 80" font-weight="800">${[[30,46,'#35D07F',3],[52,30,'#4C8DFF',2],[74,14,'#FFB547',1]].map(([x,y,f,n])=>`<rect x="${x}" y="${y}" width="18" height="${66-y}" rx="4" fill="${f}"/><text x="${x+9}" y="${y-4}" font-size="12" text-anchor="middle" fill="#fff">${n}</text>`).join('')}<path d="M24 68h72" stroke="#fff" stroke-width="2"/></svg>`;
+ART.xword=`<svg viewBox="0 0 120 80" font-weight="800" font-size="10">${[[0,1],[1,1],[2,1],[3,1],[4,1],[2,0],[2,2],[2,3],[4,2],[4,3]].map(([c,r])=>`<rect x="${30+c*12}" y="${12+r*14}" width="11" height="13" rx="2" fill="#F4EFE3"/>`).join('')}${[['ك',30,1],['ل',42,1],['م',54,1],['ة',66,1],['ق',54,0]].map(([ch,x,r])=>`<text x="${x+5.5}" y="${22+r*14}" text-anchor="middle" fill="#17223A">${ch}</text>`).join('')}</svg>`;
+ART.party=ART.truth;
+const TINT={mind:'var(--c-violet)',truth:'var(--c-red)',mafia:'var(--c-blue)',couple:'var(--c-yellow)',rank:'var(--c-green)',xword:'var(--teal)',chess:'var(--c-blue)',dama:'var(--wood)',checkers:'var(--c-red)',c4:'var(--c-yellow)',snakes:'var(--c-green)',ludo:'var(--c-violet)',backgammon:'var(--wood2)',domino:'var(--accent)',hhj:'var(--c-green)',cards:'var(--c-red)',c400:'var(--c-red)',uno:'var(--c-red)',unom:'var(--c-violet)',unof:'var(--c-yellow)',map:'var(--c-blue)',maps:'var(--c-blue)',spy:'var(--c-violet)',survive:'var(--c-red)',blocks:'var(--c-green)',puzzle:'var(--c-green)',feud:'var(--accent)',wall:'var(--c-red)',huroof:'var(--c-yellow)',speed:'var(--c-yellow)',pic:'var(--c-blue)',clock:'var(--c-red)',rx_green:'var(--c-green)',rx_target:'var(--c-red)',rx_color:'var(--c-violet)',rx_pair:'var(--teal)',quiz:'var(--c-blue)',sudoku:'var(--teal)',deceit:'var(--c-violet)',memory:'var(--c-red)',stones:'var(--c-violet)',numbers:'var(--teal)',pairs:'var(--c-red)',drawing:'var(--c-yellow)',sequence:'var(--c-green)',locations:'var(--c-blue)',vanish:'var(--c-red)',shapes:'var(--c-green)',words:'var(--c-violet)'};
 
 /* drawing shapes (100x100) */
 function starPath(){let s='';for(let i=0;i<10;i++){const r=i%2?16:38,a=-Math.PI/2+i*Math.PI/5;s+=(i?'L':'M')+(50+r*Math.cos(a)).toFixed(1)+' '+(53+r*Math.sin(a)).toFixed(1)}return s+'Z'}
@@ -1646,7 +1728,7 @@ GAMES.push(
 {id:'survive',sec:'quiz',ready:true,def:0,modes:['friends','tv','online'],diffs:[{k:'s10',lbl:'sv_10',n:10,mult:1.2},{k:'s20',lbl:'sv_20',n:20,mult:1.4},{k:'s30',lbl:'sv_30',n:30,mult:1.6}],run:()=>gSurvive()},
 {id:'spy',sec:'spy',ready:true,def:0,modes:['local','friends','tv'],diffs:[{k:'r3',lbl:'sp_r3',n:3,mult:1.2},{k:'r5',lbl:'sp_r5',n:5,mult:1.5}],run:()=>gSpy()},
 {id:'blocks',sec:'puzzle',ready:true,def:1,modes:TV_MODES,lower:true,diffs:[{k:'easy',lbl:'bk_easy',w:5,h:4,min:4,max:5,T:120,target:45,mult:1},{k:'normal',lbl:'bk_normal',w:5,h:5,min:4,max:5,T:180,target:75,mult:1.3},{k:'hard',lbl:'bk_hard',w:6,h:5,min:4,max:5,T:240,target:110,mult:1.6},{k:'expert',lbl:'bk_expert',w:8,h:5,min:4,max:5,T:300,target:170,mult:2}],run:()=>gBlocks()},
-{id:'feud',sec:'feud',ready:true,def:0,modes:['teams'],diffs:[{k:'std',lbl:'fd_std',mult:1}],run:()=>gFeud()},
+{id:'feud',sec:'feud',ready:true,def:0,modes:['teams','friends','tv','online'],diffs:[{k:'std',lbl:'fd_std',mult:1}],run:()=>gFeud()},
 {id:'c400',sec:'cards',ready:true,def:0,modes:SOLO_MODES,diffs:[{k:'t41',lbl:'f4_41',target:41,mult:1.5},{k:'t31',lbl:'f4_31',target:31,mult:1.2}],run:()=>gC400()},
   ...[['uno',2],['unom',2],['unof',2]].map(([id,def])=>({id,sec:'cards',ready:true,def,modes:SOLO_MODES,diffs:[{k:'p2',lbl:'un_p2',n:2,mult:1},{k:'p3',lbl:'un_p3',n:3,mult:1.1},{k:'p4',lbl:'un_p4',n:4,mult:1.2}],run:()=>gUno(id)})));
 /* board and dice games: the difficulty of two-seat games is the computer's level; for the others it is how many play */
@@ -1656,7 +1738,14 @@ GAMES.push(...['chess','dama','checkers','c4'].map(id=>({id,sec:'board',ready:tr
   {id:'ludo',sec:'dice',ready:true,def:2,bg:true,byN:true,modes:BG_MODES,diffs:[...[2,3,4].map(n=>({k:'p'+n,lbl:'un_p'+n,n,tok:4,mult:1.3})),{k:'q2',lbl:'lu_q2',n:2,tok:2,mult:1},{k:'q4',lbl:'lu_q4',n:4,tok:2,mult:1.1}],run:()=>gBoard('ludo')},
   {id:'backgammon',sec:'dice',ready:true,def:1,bg:true,bg2:true,modes:BG_MODES,diffs:BGL,run:()=>gBoard('backgammon')},
   {id:'domino',sec:'dice',ready:true,def:2,bg:true,byN:true,modes:['solo','friends','tv','online'],diffs:[2,3,4].map(n=>({k:'p'+n,lbl:'un_p'+n,n,target:51,mult:1.2})),run:()=>gBoard('domino')});
-const SECTIONS=['memory','quiz','board','dice','cards','maps','huroof','speed','spy','puzzle','wall','sudoku','deceit','feud'];
+/* party games, ordering and the crossword race */
+GAMES.push({id:'mind',sec:'party',ready:true,def:1,modes:['friends','tv'],minP:4,evenP:true,diffs:[{k:'w3',lbl:'ml_w3',n:3,mult:1},{k:'w5',lbl:'ml_w5',n:5,mult:1.2},{k:'w8',lbl:'ml_w8',n:8,mult:1.4}],run:()=>gMind()},
+  {id:'truth',sec:'party',ready:true,def:1,modes:['local','friends','tv'],minP:2,diffs:[{k:'t3',lbl:'td_r3',n:3,mult:1},{k:'t5',lbl:'td_r5',n:5,mult:1},{k:'t8',lbl:'td_r8',n:8,mult:1}],run:()=>gTruth()},
+  {id:'mafia',sec:'party',ready:true,def:0,modes:['tv'],minP:6,diffs:[{k:'std',lbl:'mf_std',mult:1}],run:()=>gMafia()},
+  {id:'couple',sec:'party',ready:true,def:0,modes:['friends','tv'],minP:4,evenP:true,diffs:[{k:'q15',lbl:'cp_q15',n:15,mult:1}],run:()=>gCouple()},
+  {id:'rank',sec:'quiz',ready:true,def:0,modes:TV_MODES,diffs:[{k:'n10',lbl:'rk_n10',n:10,mult:1.2},{k:'n15',lbl:'rk_n15',n:15,mult:1.3}],run:()=>gRank()},
+  {id:'xword',sec:'puzzle',ready:true,def:0,modes:['friends','tv','online'],minP:2,diffs:[{k:'s1',lbl:'xw_s1',n:1,mult:1.2},{k:'s3',lbl:'xw_s3',n:3,mult:1.4}],run:()=>gXword()});
+const SECTIONS=['memory','quiz','party','board','dice','cards','maps','huroof','speed','spy','puzzle','wall','sudoku','deceit','feud'];
 const GAME=id=>GAMES.find(g=>g.id===id);
 const fmtTime=s=>{s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const PCT_GAMES=['drawing','stones','numbers','pairs'];
@@ -2131,7 +2220,7 @@ function getQs(kind,n){const uq=M.cfg.opts&&M.cfg.opts.uqs;if(uq&&uq.length)retu
 function hostOpts(cfg,extra){const o={...(cfg.opts||{}),extraTurn:extra};delete o.qids;
   if(o.uqs&&o.uqs.length){if(cfg.game==='quiz')o.x2=qzDoubles(o.uqs,Math.floor(Math.random()*2**31));return o}
   if(cfg.game==='pic'){o.qids=picPick(GAME('pic').diffs[cfg.diffIdx].n,o.cats,true).map(q=>q.id);return o}
-  if(cfg.game==='hhj'){o.lang=L()?'en':'ar';return o}
+  if(cfg.game==='hhj'||cfg.game==='xword'){o.lang=L()?'en':'ar';return o}
   if(cfg.game==='clock'){o.qids=picPick(PCK.DECK,o.cats,true).map(q=>q.id);return o}
   if(cfg.game==='deceit'){o.cats=(o.cats||[]).filter(c=>!catLocked(c));return o}
   if(cfg.game==='quiz'||cfg.game==='survive'){const n=GAME(cfg.game).diffs[cfg.diffIdx].n;const qs=pickQuestions(cfg.game==='survive'?'quiz':cfg.game,n,o.cats||o.cat,true,cfg.game==='survive'?['mc','tf']:o.qts);o.qids=qs.map(q=>q.id);if(cfg.game==='quiz')o.x2=qzDoubles(qs,Math.floor(Math.random()*2**31))}return o}
@@ -2265,6 +2354,7 @@ NET.hostStart=function(cfg){
   const cap=cfg.cap||(NET.lobbyCfg&&NET.lobbyCfg.cap)||4,tv=!!cfg.tv;
   const tourP=cfg.tour&&cfg.tour.p;   // a tournament match: only its own players, whoever else opened the room
   const order=shuffle(NET.players().filter(x=>!(tv&&x.pid===NET.pid)&&(!tourP||tourP.includes(x.uid))).slice(0,cap).map(x=>({pid:x.pid,uid:x.uid||null,nm:String(x.nm||'').slice(0,16),av:x.av||'🙂'})));if(tourP&&order.length<2){toast(t('startNeed'));return}if(tv&&!order.length)return;if(cfg.game==='spy'&&order.length<3){toast(t('sp_min3'));return}
+  {const GG=GAME(cfg.game);if(GG&&GG.minP&&order.length<GG.minP){toast(t('px_minP',GG.minP));return}if(GG&&GG.evenP&&order.length%2){toast(t('px_even'));return}}
   const extra=cfg.opts&&cfg.opts.extraTurn!=null?cfg.opts.extraTurn:settings.extraTurn;
   const ho=hostOpts(cfg,extra);if(Array.isArray(ho.qids)&&!ho.qids.length&&!(ho.uqs&&ho.uqs.length))return;   // this section has run out (toast already shown)
   const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...ho,tv}},order,tour:cfg.tour||null};
@@ -2693,12 +2783,12 @@ SCREENS.setup=function(p){
   const g=GAME(p.game);
   const MODES=g.modes||['solo','local','friends','online'];
   if(gameLocked(g)){go('premium',{back:'games'});return}
-  const st={cats:[],qts:qtDefault(),uset:p.uset||null,mode:MODES.includes(p.mode)&&!modeLocked(p.mode,g)?p.mode:(MODES.includes('solo')?'solo':MODES[0]),diff:diffLocked(g,g.diffs[g.def])?Math.max(0,g.diffs.findIndex(d=>!diffLocked(g,d))):g.def,count:g.id==='spy'?4:2,names:Array(10).fill(''),teams:2,tnames:['','','','',''],frounds:5,fsrc:'bank',set:'animals',size:2,cat:'all',invite:p.invite||null};
+  const st={cats:[],qts:qtDefault(),uset:p.uset||null,mode:MODES.includes(p.mode)&&!modeLocked(p.mode,g)?p.mode:(MODES.includes('solo')?'solo':MODES[0]),diff:diffLocked(g,g.diffs[g.def])?Math.max(0,g.diffs.findIndex(d=>!diffLocked(g,d))):g.def,count:g.id==='spy'?4:2,names:Array(10).fill(''),teams:2,tnames:['','','','',''],frounds:5,fsrc:'bank',fdt:'solo',tdl:'cpu',tdp:'secret',set:'animals',size:2,cat:'all',invite:p.invite||null};
   const render=()=>{
     app.innerHTML=head(t('g_'+g.id),GAMES.filter(x=>x.sec===g.sec).length>1?'games':'home')+`<div class="stack">
     <div class="setup-art" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div>
     <div class="panel"><h3 style="margin-bottom:8px">${t('howTo')}</h3><ul class="rules">${t('r_'+g.id).map(r=>`<li>${r}</li>`).join('')}</ul></div>
-    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t(g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):g.id==='huroof'&&m==='teams'?'hf_teamsD':'m_'+m+'D')}</span></button>`).join('')}</div></div>
+    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.id==='mafia'?'mf_mode':g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t(g.id==='mafia'?'mf_modeD':g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):g.id==='huroof'&&m==='teams'?'hf_teamsD':'m_'+m+'D')}</span></button>`).join('')}</div></div>
       ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
       ${g.diffs.length<2?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
       ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${(CONTENT.psets||[]).filter(x=>x[3]&&x[3].length>=4).map(x=>`<button class="chip ${st.set===x[0]?'on':''}" data-set="${esc(x[0])}"><img src="${esc(x[3][0])}" alt="" class="chip-img"> ${esc(L()?x[2]||x[1]:x[1])}</button>`).join('')}${Object.keys(PAIR_SETS).filter(k=>!(((CONTENT.off||{}).psets)||[]).includes(k)).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
@@ -2706,9 +2796,11 @@ SCREENS.setup=function(p){
       ${g.id==='quiz'?`<div><h3 style="margin-bottom:8px">${t('qt_title')}</h3><div class="chips">${QTYPES.map(k=>`<button class="chip ${st.qts.includes(k)?'on':''}" data-qt="${k}">${t('qt_'+k)}${qtLocked(k)?lockTag():''}</button>`).join('')}</div></div>`:''}
       ${(g.id==='quiz'||g.id==='deceit'||g.id==='pic'||g.id==='clock'||g.id==='survive')?`<div><h3 style="margin-bottom:2px">${t('category')}</h3><p class="small muted" style="margin:0 0 8px">${t('catsPick')}</p><div class="chips"><button class="chip ${!st.cats.length&&!st.uset?'on':''}" data-cat="all">${t('allCats')}</button>${(g.id==='pic'||g.id==='clock'?picCats():playCats(g.id==='survive'?'quiz':g.id)).map(c=>`<button class="chip ${st.cats.includes(c)?'on':''}" data-cat="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="chip-img">`:''}${esc(catLabel(c))}${catLocked(c)?lockTag():''}${catDone(g.id,c)?`<span class="small muted"> · ${t('catDone')}</span>`:''}</button>`).join('')}</div></div>
       ${g.id==='pic'||g.id==='clock'||g.id==='survive'?'':`<div><div class="row between" style="margin-bottom:8px"><h3>${t('us_mine')}</h3><button class="btn ghost sm" data-go="sets" data-p='{"kind":"${g.id}"}'>${t('us_manage')}</button></div>${usets(g.id).length||xsets(g.id).length?`<div class="chips">${usets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">⭐ ${esc(x.name)} · ${x.qs.length}</button>`).join('')}${xsets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">🌐 ${esc(x.name)} · ${x.qs.length}</button>`).join('')}</div>`:`<p class="small muted">${t('us_none')}</p>`}<button class="btn ghost sm" style="margin-top:8px" data-go="psets" data-p='{"kind":"${g.id}"}'>🌐 ${t('ps_title')}</button></div>`}`:''}
-      ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.bg2?[2]:g.id==='spy'?[3,4,5,6,7,8]:g.id==='clock'?[2,3,4,5,6,8,10]:[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
+      ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.bg2?[2]:g.id==='truth'?[2,3,4,6,8,10]:g.id==='spy'?[3,4,5,6,7,8]:g.id==='clock'?[2,3,4,5,6,8,10]:[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
         <div class="stack" style="gap:8px"><input type="text" value="${esc(profile.name)}" disabled aria-label="${t('playerN',1)}">${[...Array(st.count-1)].map((_,i)=>`<input type="text" id="pn${i}" maxlength="14" placeholder="${t('playerN',i+2)}" value="${esc(st.names[i])}" data-ni="${i}">`).join('')}</div></div>`:''}
       ${st.mode==='online'&&!g.bg?`<div><h3 style="margin-bottom:8px">${t('matchSize')}</h3><div class="seg">${[2,3,4].map(n=>`<button data-size="${n}" class="${st.size===n?'on':''}">${t('nPlayers',n)}</button>`).join('')}</div></div>`:''}
+      ${g.id==='feud'&&st.mode!=='teams'?`<div><h3 style="margin-bottom:8px">${t('fd_play')}</h3><div class="chips">${['solo','teams'].map(k=>`<button class="chip ${st.fdt===k?'on':''}" data-fdt="${k}">${t(k==='solo'?'fd_solo':'fd_teams2')}</button>`).join('')}</div></div>`:''}
+      ${g.id==='truth'?`<div><h3 style="margin-bottom:8px">${t('td_mode')}</h3><div class="chips">${(st.mode==='local'?['cpu','pick']:['secret','cpu']).map(k=>`<button class="chip ${(st.mode==='local'?st.tdl:st.tdp)===k?'on':''}" data-tdm="${k}">${t('td_m_'+k)}</button>`).join('')}</div></div>`:''}
       ${st.mode==='teams'?(g.id==='huroof'?hfSetupHtml(st):feudSetupHtml(st)):''}
       <button class="btn primary block" id="go">${ic('play')} ${t('startMatch')}</button></div></div>`;
     $$('[data-mode]').forEach(b=>b.onclick=()=>{if(modeLocked(b.dataset.mode,g)){needPrem();return}sfx('tap');st.mode=b.dataset.mode;render()});
@@ -2720,16 +2812,16 @@ SCREENS.setup=function(p){
     $$('[data-count]').forEach(b=>b.onclick=()=>{if(g.id==='clock'&&+b.dataset.count>pckCap()){needPrem();return}st.count=+b.dataset.count;while(st.names.length<st.count-1)st.names.push('');render()});
     $$('[data-size]').forEach(b=>b.onclick=()=>{st.size=+b.dataset.size;render()});
     $$('[data-ni]').forEach(i=>i.oninput=()=>{st.names[+i.dataset.ni]=i.value});
-    $$('[data-teams]').forEach(b=>b.onclick=()=>{st.teams=+b.dataset.teams;render()});$$('[data-hcol]').forEach(b=>b.onclick=()=>{st.hcol=+b.dataset.hcol;sfx('tick');render()});$$('[data-tn]').forEach(i=>i.oninput=()=>{st.tnames[+i.dataset.tn]=i.value});$$('[data-fr]').forEach(b=>b.onclick=()=>{st.frounds=+b.dataset.fr;render()});$$('[data-fs]').forEach(b=>b.onclick=()=>{st.fsrc=b.dataset.fs;render()});
+    $$('[data-teams]').forEach(b=>b.onclick=()=>{st.teams=+b.dataset.teams;render()});$$('[data-hcol]').forEach(b=>b.onclick=()=>{st.hcol=+b.dataset.hcol;sfx('tick');render()});$$('[data-tn]').forEach(i=>i.oninput=()=>{st.tnames[+i.dataset.tn]=i.value});$$('[data-fr]').forEach(b=>b.onclick=()=>{st.frounds=+b.dataset.fr;render()});$$('[data-fs]').forEach(b=>b.onclick=()=>{st.fsrc=b.dataset.fs;render()});$$('[data-fdt]').forEach(b=>b.onclick=()=>{sfx('tap');st.fdt=b.dataset.fdt;render()});$$('[data-tdm]').forEach(b=>b.onclick=()=>{sfx('tap');if(st.mode==='local')st.tdl=b.dataset.tdm;else st.tdp=b.dataset.tdm;render()});
     const xt=$('#xt');if(xt)xt.onclick=()=>{settings.extraTurn=!settings.extraTurn;store.set('settings',settings);render()};
     $('#go').onclick=async()=>{if(g.id==='survive')st.qts=['mc','tf'];if(modeLocked(st.mode,g)||diffLocked(g,g.diffs[st.diff])||st.cats.some(catLocked)){needPrem();return}sfx('tap');const uqs=st.uset?usetQs(st.uset,g.diffs[st.diff].n||QZ.N):null;if(st.uset&&(!uqs||!uqs.length)){toast(t('us_empty'));return}
       if(st.uset&&XSETS.some(x=>x.id===st.uset)){const sb=ACC.client();if(sb)sb.rpc('set_played',{p_id:st.uset}).then(()=>{},()=>{})}
-      const cfg={game:g.id,diffIdx:st.diff,mode:st.mode,opts:{set:st.set,cats:st.cats,qts:st.qts,names:st.names.slice(0,st.count-1),size:st.size,uqs,teams:st.tnames.slice(0,st.teams).map((x,i)=>x.trim()||t('fd_teamN',i+1)),frounds:st.frounds,fsrc:st.fsrc}};
+      const cfg={game:g.id,diffIdx:st.diff,mode:st.mode,opts:{set:st.set,cats:st.cats,qts:st.qts,names:st.names.slice(0,st.count-1),size:st.size,uqs,teams:st.tnames.slice(0,st.teams).map((x,i)=>x.trim()||t('fd_teamN',i+1)),frounds:st.frounds,fsrc:st.fsrc,fdt:st.fdt,tdm:st.mode==='local'?st.tdl:st.tdp}};
       if(g.id==='huroof'&&st.mode==='teams'){cfg.opts.teams=[0,1].map(i=>(st.tnames[i]||'').trim()||t('fd_teamN',i+1));cfg.opts.hcol=st.hcol||0}
       if(g.bg){cfg.opts.size=bgSeats(g,g.diffs[st.diff]);if(g.bg2&&st.mode==='online')cfg.diffIdx=g.def}
-      if(st.mode==='tv'){$('#go').disabled=true;const ok=await NET.readyP;if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{cats:st.cats,qts:st.qts,uqs},tv:true,cap:roomCap(g.id)})){go('lobby',{});return}$('#go').disabled=false;noLiveModal();return}
+      if(st.mode==='tv'){$('#go').disabled=true;const ok=await NET.readyP;if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{cats:st.cats,qts:st.qts,uqs,fdt:st.fdt,tdm:st.tdp},tv:true,cap:roomCap(g.id)})){go('lobby',{});return}$('#go').disabled=false;noLiveModal();return}
       if(st.mode==='friends'){$('#go').disabled=true;const ok=await NET.readyP;
-        if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{set:st.set,cats:st.cats,qts:st.qts,uqs},cap:roomCap(g.id),voice:true})){go('lobby',{});return}
+        if(ok&&NET.ok&&await NET.join(newCode(),true,{game:g.id,diffIdx:st.diff,opts:{set:st.set,cats:st.cats,qts:st.qts,uqs,fdt:st.fdt,tdm:st.tdp},cap:roomCap(g.id),voice:true})){go('lobby',{});return}
         go('lobby',{cfg,demo:true,invite:st.invite})}
       else if(st.mode==='online'){cfg.opts.uqs=null;go('match',{cfg})}else startMatch(cfg)};
   };render();
@@ -3485,7 +3577,7 @@ const qT=q=>q&&+q.t>=5&&+q.t<=120?+q.t:20;
 const qzLeft=ms=>Math.max(0,Math.min(QZ.T-1,Math.floor(QZ.T-ms/1000)));
 const qzGain=(ms,x2)=>(QZ.BASE+qzLeft(ms))*(x2?2:1);
 const qzBonus=n=>(n>0&&n%6===0?3:0)+(n===10?5:0)+(n===20?10:0);
-const roomCap=gid=>['chess','dama','checkers','c4','backgammon'].includes(gid)?2:['snakes','ludo','domino'].includes(gid)?4:gid==='clock'?pckCap():gid==='hhj'?Math.max(4,LIM().quizCap):gid==='spy'?10:gid==='map'||gid==='survive'||gid==='blocks'?LIM().quizCap:gid==='wall'?4:gid==='sudoku'?(isPrem()?4:2):gid==='quiz'||gid==='pic'||gid==='huroof'||/^rx_/.test(gid)?LIM().quizCap:gid==='deceit'?LIM().dcCap:4;
+const roomCap=gid=>gid==='mafia'?16:gid==='couple'?8:gid==='truth'?10:gid==='mind'||gid==='xword'||gid==='feud'?6:['chess','dama','checkers','c4','backgammon'].includes(gid)?2:['snakes','ludo','domino'].includes(gid)?4:gid==='clock'?pckCap():gid==='hhj'?Math.max(4,LIM().quizCap):gid==='spy'?10:gid==='map'||gid==='survive'||gid==='blocks'?LIM().quizCap:gid==='wall'?4:gid==='sudoku'?(isPrem()?4:2):gid==='quiz'||gid==='pic'||gid==='huroof'||/^rx_/.test(gid)?LIM().quizCap:gid==='deceit'?LIM().dcCap:4;
 const TRUE_RE=/^(صح|صحيح|true|yes|نعم)$/i;
 /* option order depends only on the match seed and the question number, so every screen shows the same colours */
 function qzOpts(seed,i,q){const o=q.a.map((txt,k)=>({txt,ok:k===0}));
@@ -5564,6 +5656,697 @@ async function gBoardLive(gid){const g=NET.game,e=BGE[gid];BGU.k=-1;
       if(!(e.rnd&&e.rnd(m))){const c=bgClone(s);if(e.apply(c,me,m,Math.random))bgView(v,c,me,null,{T:0})}}:null;
     bgView(v,s,me,act,{T:e.T,fresh:true})})}
 
+/* ========= party games: content ========= */
+/* mind link: the word every team starts from [ar,en] */
+const MIND_W=[['بحر','Sea'],['شمس','Sun'],['مدرسة','School'],['قهوة','Coffee'],['سفر','Travel'],['مطر','Rain'],['عرس','Wedding'],['كرة','Ball'],['هاتف','Phone'],['ليل','Night'],
+['شتاء','Winter'],['صيف','Summer'],['مطبخ','Kitchen'],['مستشفى','Hospital'],['طائرة','Plane'],['سيارة','Car'],['قمر','Moon'],['حديقة','Garden'],['عيد','Eid'],['رمضان','Ramadan'],
+['جبل','Mountain'],['صحراء','Desert'],['نار','Fire'],['ثلج','Snow'],['ملعب','Stadium'],['كتاب','Book'],['موسيقى','Music'],['سينما','Cinema'],['شاطئ','Beach'],['غابة','Forest'],
+['حلم','Dream'],['صداقة','Friendship'],['عمل','Work'],['مال','Money'],['ذهب','Gold'],['قلب','Heart'],['وقت','Time'],['ساعة','Clock'],['طفولة','Childhood'],['جدة','Grandma'],
+['سوق','Market'],['مطار','Airport'],['شوكولاتة','Chocolate'],['قطة','Cat'],['أسد','Lion'],['حصان','Horse'],['سمك','Fish'],['خبز','Bread'],['شاي','Tea'],['هدية','Gift'],
+['عطلة','Holiday'],['امتحان','Exam'],['ضحك','Laughter'],['خوف','Fear'],['لون','Colour'],['بيت','Home'],['مدينة','City'],['قطار','Train'],['نجمة','Star'],['ورد','Roses'],
+['بطل','Hero'],['كرسي','Chair'],['مفتاح','Key'],['باب','Door'],['نافذة','Window'],['مرآة','Mirror'],['حاسوب','Computer'],['ملك','King'],['فضاء','Space'],['ديناصور','Dinosaur']];
+
+/* truth or dare: questions [ar,en] — deep, inspiring, embarrassing, beautiful, straight from the heart */
+const TD_TRUTH=[
+['ما أكثر شيء تندم أنك لم تقله لشخص ما؟','What do you most regret not saying to someone?'],
+['لو عاد بك الزمن خمس سنوات، ما النصيحة التي تعطيها لنفسك؟','If you could go back five years, what advice would you give yourself?'],
+['ما الموقف الذي غيّر نظرتك للحياة؟','What moment changed the way you see life?'],
+['من الشخص الذي تتمنى أن يفتخر بك أكثر من أي أحد؟','Whose pride in you matters most to you?'],
+['ما أكثر شيء محرج حصل لك أمام الناس؟','What is the most embarrassing thing that happened to you in public?'],
+['ما الكذبة التي قلتها وما زلت تذكرها؟','What lie have you told that you still remember?'],
+['ما أجمل كلمة قالها لك أحد ولم تنسها؟','What is the nicest thing anyone ever said to you?'],
+['ما الحلم الذي تخجل أن تقوله بصوت عالٍ؟','What dream are you shy to say out loud?'],
+['متى كانت آخر مرة بكيت فيها، ولماذا؟','When did you last cry, and why?'],
+['ما الصفة التي تتمنى أن يلاحظها الناس فيك؟','What quality do you wish people noticed in you?'],
+['من أكثر شخص في هذه الجلسة تثق به؟ ولماذا؟','Who in this room do you trust the most, and why?'],
+['ما أكثر شيء تخاف أن تخسره؟','What are you most afraid of losing?'],
+['ما العادة السيئة التي لم تستطع التخلص منها؟','What bad habit have you never managed to drop?'],
+['لو كان عندك يوم واحد فقط بلا مسؤوليات، كيف تقضيه؟','If you had one day with no responsibilities, how would you spend it?'],
+['ما أغرب شيء تفعله وأنت وحدك؟','What is the strangest thing you do when you are alone?'],
+['ما الشيء الذي تفتخر به ولا يعرفه أحد؟','What are you proud of that nobody knows about?'],
+['ما أصعب قرار اتخذته في حياتك؟','What is the hardest decision you have ever made?'],
+['لو تستطيع أن تعتذر لشخص واحد الآن، من يكون؟','If you could apologise to one person right now, who would it be?'],
+['ما أول انطباع أخذته عن الشخص الذي على يمينك؟','What was your first impression of the person on your right?'],
+['ما الشيء الذي يجعلك تشعر بالأمان؟','What makes you feel safe?'],
+['ما أكثر تطبيق تقضي عليه وقتك ولا تريد أن يعرف أحد كم؟','Which app eats your time, and how many hours are you hiding?'],
+['ما آخر شيء بحثت عنه في الإنترنت؟','What was the last thing you searched online?'],
+['ما الشيء الذي تتمنى أن يتغيّر فيك؟','What would you change about yourself?'],
+['ما أجمل ذكرى من طفولتك؟','What is your most beautiful childhood memory?'],
+['من الشخص الذي غيّر حياتك دون أن يعرف؟','Who changed your life without knowing it?'],
+['ما الشيء الذي لو عرفه أهلك لتفاجؤوا؟','What would surprise your family if they found out?'],
+['ما أكثر موقف شعرت فيه بالغيرة؟','When did you feel most jealous?'],
+['ما الشيء الذي تحبه في نفسك فعلاً؟','What do you genuinely love about yourself?'],
+['لو كتبوا عنك كتاباً، ما عنوانه؟','If a book were written about you, what would its title be?'],
+['ما أطول مدة قضيتها بلا هاتف، وكيف كانت؟','What is the longest you have gone without your phone, and how was it?'],
+['ما الشيء الذي تؤجله منذ زمن طويل؟','What have you been putting off for a long time?'],
+['ما أكبر خطأ ارتكبته وتعلمت منه؟','What is the biggest mistake that taught you something?'],
+['هل سبق أن تظاهرت بأنك تحب هدية؟ ما هي؟','Have you ever pretended to like a gift? What was it?'],
+['ما الأغنية التي تغنيها وحدك بصوت عالٍ؟','Which song do you sing loudly when you are alone?'],
+['ما الشيء الذي يضحكك مهما كانت حالتك؟','What makes you laugh no matter what?'],
+['لو تستطيع أن تعيش في أي زمن، أي زمن تختار؟','If you could live in any era, which would it be?'],
+['ما الذي يجعلك تفقد أعصابك بسرعة؟','What makes you lose your temper quickly?'],
+['من الشخص الذي تشتاق إليه الآن؟','Who do you miss right now?'],
+['ما الشيء الذي لا تسامح فيه أبداً؟','What will you never forgive?'],
+['ما أغرب حلم حلمت به؟','What is the weirdest dream you have had?'],
+['ما الصفة التي تكرهها في الناس ولكنك تملكها؟','What trait do you dislike in others but have yourself?'],
+['لو ربحت مليون دولار اليوم، ما أول شيء تفعله؟','If you won a million dollars today, what would you do first?'],
+['ما أكثر شيء تخجل منه في طفولتك؟','What from your childhood are you most embarrassed about?'],
+['ما الشيء الذي تعلمته متأخراً وتمنيت لو عرفته باكراً؟','What did you learn late that you wish you had known earlier?'],
+['من آخر شخص راسلته، وماذا قلت له؟','Who did you last message, and what did you say?'],
+['ما الشيء الذي يجعلك تشعر أنك ناجح؟','What makes you feel successful?'],
+['ما أكثر كلمة تقولها في يومك؟','What word do you say most often?'],
+['هل تؤمن بالحب من النظرة الأولى؟ لماذا؟','Do you believe in love at first sight? Why?'],
+['ما أكثر ما يقلقك بشأن المستقبل؟','What worries you most about the future?'],
+['ما الشيء الذي تفعله لتسعد غيرك ولا يعرف عنه أحد؟','What do you do to make others happy that nobody knows about?'],
+['لو تستطيع أن تتقن مهارة في يوم واحد، ماذا تختار؟','If you could master one skill overnight, which would it be?'],
+['ما الموقف الذي ضحكت فيه في وقت غير مناسب؟','When did you laugh at the worst possible moment?'],
+['ما الشيء الذي يجعل يومك جميلاً؟','What makes a day beautiful for you?'],
+['من أكثر شخص تعلمت منه في حياتك؟','Who have you learned the most from?'],
+['ما أكثر تعليق محرج كتبته أو أرسلته بالخطأ؟','What is the most awkward message you sent by mistake?'],
+['لو تستطيع أن تكون شخصاً آخر ليوم واحد، من تختار؟','If you could be someone else for a day, who would it be?'],
+['ما الشيء الذي تخاف أن يعرفه الناس عنك؟','What are you afraid people will find out about you?'],
+['ما الشيء الذي تحبه في الشخص الذي على يسارك؟','What do you like about the person on your left?'],
+['ما الوعد الذي قطعته لنفسك ولم تفِ به؟','What promise to yourself have you broken?'],
+['ما أجمل مكان زرته ولماذا؟','What is the most beautiful place you have been to, and why?'],
+['ما الذي يجعلك تقول لا بصعوبة؟','What makes it hard for you to say no?'],
+['ما أكثر شيء أنت ممتن له اليوم؟','What are you most grateful for today?'],
+['ما أطرف عقاب تلقيته وأنت صغير؟','What is the funniest punishment you got as a kid?'],
+['من الشخص الذي تتمنى أن تعود صداقتك معه؟','Whose friendship do you wish you could get back?'],
+['ما الرسالة التي تريد أن تتركها للعالم؟','What message would you leave for the world?'],
+['ما أكثر شيء أكلته بشراهة ثم ندمت؟','What did you once overeat and regret?'],
+['ما أول شيء تفعله عندما تستيقظ؟','What is the first thing you do when you wake up?'],
+['لو قرأ أحد رسائلك الأخيرة، ما الشيء الذي سيحرجك؟','If someone read your last messages, what would embarrass you?'],
+['ما الحلم الذي حققته وكنت تظنه مستحيلاً؟','What dream did you achieve that once seemed impossible?'],
+['ما الصفة التي ورثتها من أحد والديك وتحبها؟','What trait did you inherit from a parent that you love?']];
+/* dares get harder each time round the table: level 1 to 5 */
+const TD_DARE=[
+[['قلّد صوت حيوان يختاره الشخص الذي على يمينك','Make the animal sound the person on your right chooses'],['قل اسمك بالعكس ثلاث مرات بسرعة','Say your name backwards three times fast'],['ابتسم لمدة 30 ثانية دون توقف','Keep smiling for 30 seconds without stopping'],['صفّق 10 مرات وأنت مغمض العينين','Clap 10 times with your eyes closed'],['قل جملة مديح صادقة لكل شخص في الجلسة','Give everyone here a sincere compliment'],['تكلّم بلهجة مختلفة حتى دورك القادم','Speak in a different accent until your next turn'],['قف على قدم واحدة حتى ينتهي الدور التالي','Stand on one foot until the next turn is over'],['اذكر 5 فواكه في 5 ثوانٍ','Name 5 fruits in 5 seconds']],
+[['غنِّ مقطعاً من أغنية يختارها الجميع','Sing a line of a song the group chooses'],['قلّد شخصاً من الجلسة ودعهم يخمّنون من هو','Imitate someone here and let them guess who'],['ارقص 20 ثانية بدون موسيقى','Dance for 20 seconds with no music'],['اشرح كيف تُصنع الشاي كأنك مذيع أخبار','Explain how to make tea like a news anchor'],['تكلّم دقيقة كاملة دون أن تقول كلمة "أنا"','Talk for a full minute without saying "I"'],['اعمل 10 تمارين ضغط أو 20 قفزة','Do 10 push-ups or 20 jumping jacks'],['اجعل الجميع يضحك خلال 30 ثانية','Make everyone laugh within 30 seconds'],['ارسم صورة لشخص في الجلسة بعينين مغمضتين','Draw someone here with your eyes closed']],
+[['أرِ الجميع آخر صورة في هاتفك','Show everyone the last photo in your gallery'],['اتصل بصديق وقل له إنك تشتاق إليه','Call a friend and tell them you miss them'],['دع الشخص الذي على يسارك يكتب لك حالة واتساب لمدة ساعة','Let the person on your left write your WhatsApp status for an hour'],['أرسل رسالة "شكراً لأنك في حياتي" لثالث شخص في محادثاتك','Send "thank you for being in my life" to the third chat on your phone'],['اقرأ آخر رسالة أرسلتها بصوت درامي','Read your last sent message in a dramatic voice'],['ألقِ خطبة قصيرة عن سبب كونك أفضل شخص هنا','Give a short speech on why you are the best person here'],['تكلّم مثل روبوت حتى دورك القادم','Talk like a robot until your next turn'],['دع الجميع يختارون لك تسريحة شعر الآن','Let the group restyle your hair right now']],
+[['اتصل بأحد والديك وقل له إنك تحبه','Call one of your parents and tell them you love them'],['دع الشخص الذي على يمينك يرسل رسالة واحدة من هاتفك (بموافقتك)','Let the person on your right send one message from your phone (you approve it)'],['انشر قصة مكتوب فيها "أحب هذه الجلسة" مع صورة للمجموعة','Post a story saying "I love this group" with a group photo'],['غنِّ أغنية كاملة الآن أمام الجميع','Sing a whole song in front of everyone'],['اعترف بشيء لم تخبر به أحداً في الجلسة','Confess something you never told anyone here'],['أرِ الجميع سجل بحثك في يوتيوب','Show everyone your YouTube search history'],['اكتب رسالة اعتذار صادقة لشخص أخطأت بحقه وأرسلها','Write a sincere apology to someone you wronged and send it'],['قل لكل شخص هنا شيئاً تتمنى أن يتغير فيه بلطف','Tell each person here, kindly, one thing you wish they would change']],
+[['اتصل بآخر شخص اتصلت به وغنِّ له تهنئة عيد ميلاد','Call the last person you phoned and sing them happy birthday'],['دع المجموعة تختار صورة ملفك الشخصي لمدة يوم','Let the group pick your profile picture for a day'],['أرسل رسالة صوتية لصديق قديم لم تكلمه منذ سنة','Send a voice note to an old friend you have not spoken to in a year'],['اقرأ بصوت عالٍ آخر 5 رسائل في محادثة يختارها الجميع','Read aloud the last 5 messages of a chat the group chooses'],['اترك هاتفك مع المجموعة حتى نهاية اللعبة','Hand your phone to the group until the game ends'],['اكتب منشوراً عن أكثر شيء أحرجك وانشره 10 دقائق','Write a post about your most embarrassing moment and keep it up for 10 minutes'],['اتصل بشخص واطلب منه أن يقول ما أكثر شيء يحبه فيك','Call someone and ask what they like most about you'],['اسمح للشخص الذي على يسارك بأن يسأل أي سؤال وعليك الإجابة بصدق','Let the person on your left ask anything, and answer honestly']]];
+
+/* ordering: [topic ar, topic en, top ar, bottom ar, top en, bottom en, kind, items [ar,en,value]] — kind 'y' is a year (8 years apart at least) */
+const RANK_POOLS=[
+['مساحة الدول','Countries by area','الأكبر','الأصغر','largest','smallest','n',[['روسيا','Russia',17.1e6],['كندا','Canada',9.98e6],['البرازيل','Brazil',8.5e6],['أستراليا','Australia',7.7e6],['الهند','India',3.29e6],['الجزائر','Algeria',2.38e6],['السعودية','Saudi Arabia',2.15e6],['مصر','Egypt',1.0e6],['العراق','Iraq',4.38e5],['الأردن','Jordan',8.9e4],['الكويت','Kuwait',1.78e4],['لبنان','Lebanon',1.04e4],['البحرين','Bahrain',780]]],
+['عدد السكان','Countries by population','الأكثر','الأقل','most','fewest','n',[['الصين','China',1410],['الولايات المتحدة','USA',340],['إندونيسيا','Indonesia',280],['البرازيل','Brazil',212],['مصر','Egypt',114],['الجزائر','Algeria',46],['السعودية','Saudi Arabia',33],['الأردن','Jordan',11.4],['لبنان','Lebanon',5.8],['قطر','Qatar',2.7],['البحرين','Bahrain',1.5]]],
+['حجم الكواكب','Planets by size','الأكبر','الأصغر','largest','smallest','n',[['المشتري','Jupiter',139820],['زحل','Saturn',116460],['أورانوس','Uranus',50724],['الأرض','Earth',12742],['المريخ','Mars',6779],['عطارد','Mercury',4879]]],
+['بُعد الكواكب عن الشمس','Planets by distance from the Sun','الأبعد','الأقرب','farthest','nearest','n',[['عطارد','Mercury',1],['الزهرة','Venus',2],['الأرض','Earth',3],['المريخ','Mars',4],['المشتري','Jupiter',5],['زحل','Saturn',6],['أورانوس','Uranus',7],['نبتون','Neptune',8]]],
+['سرعة الحيوانات','Animals by top speed','الأسرع','الأبطأ','fastest','slowest','n',[['الفهد','Cheetah',110],['الأسد','Lion',80],['النعامة','Ostrich',70],['الأرنب','Rabbit',56],['الفيل','Elephant',40],['الدجاجة','Chicken',14],['السلحفاة','Tortoise',0.3],['الحلزون','Snail',0.05]]],
+['وزن الحيوانات','Animals by weight','الأثقل','الأخف','heaviest','lightest','n',[['الحوت الأزرق','Blue whale',150000],['الفيل','Elephant',6000],['الزرافة','Giraffe',1200],['الحصان','Horse',500],['الأسد','Lion',190],['الكلب','Dog',30],['القطة','Cat',4],['الفأر','Mouse',0.02]]],
+['ارتفاع المباني والمعالم','Buildings and landmarks by height','الأعلى','الأقصر','tallest','shortest','n',[['برج خليفة','Burj Khalifa',828],['برج شنغهاي','Shanghai Tower',632],['برج الساعة في مكة','Makkah Clock Tower',601],['مبنى إمباير ستيت','Empire State Building',443],['برج التحرير في الكويت','Liberation Tower, Kuwait',372],['برج إيفل','Eiffel Tower',330],['هرم خوفو','Great Pyramid of Giza',139],['ساعة بيغ بن','Big Ben',96]]],
+['الاختراعات','Inventions','الأحدث','الأقدم','newest','oldest','y',[['الطباعة','Printing press',1440],['التلسكوب','Telescope',1608],['المحرك البخاري','Steam engine',1712],['الهاتف','Telephone',1876],['السيارة','Car',1886],['الطائرة','Aeroplane',1903],['التلفاز','Television',1927],['الهاتف المحمول','Mobile phone',1973],['الإنترنت','Internet',1983],['الآيفون','iPhone',2007]]],
+['أحداث تاريخية','Historical events','الأحدث','الأقدم','most recent','oldest','y',[['الهجرة النبوية','The Hijra',622],['معركة حطين','Battle of Hattin',1187],['سقوط غرناطة','Fall of Granada',1492],['الثورة الفرنسية','French Revolution',1789],['الحرب العالمية الأولى','World War I',1914],['أول كأس عالم','First World Cup',1930],['تأسيس جامعة الدول العربية','Founding of the Arab League',1945],['استقلال الكويت','Kuwait independence',1961],['الهبوط على القمر','Moon landing',1969],['سقوط جدار برلين','Fall of the Berlin Wall',1989]]],
+['تأسيس الشركات','Companies by founding year','الأحدث','الأقدم','newest','oldest','y',[['كوكاكولا','Coca-Cola',1886],['تويوتا','Toyota',1937],['أديداس','Adidas',1949],['نايكي','Nike',1964],['مايكروسوفت','Microsoft',1975],['أمازون','Amazon',1994],['غوغل','Google',1998],['فيسبوك','Facebook',2004],['إنستغرام','Instagram',2010],['تيك توك','TikTok',2016]]],
+['طول الأنهار','Rivers by length','الأطول','الأقصر','longest','shortest','n',[['النيل','Nile',6650],['الكونغو','Congo',4700],['الفولغا','Volga',3530],['الفرات','Euphrates',2800],['دجلة','Tigris',1850],['التايمز','Thames',346],['نهر الأردن','Jordan River',251]]],
+['ارتفاع الجبال','Mountains by height','الأعلى','الأقل','highest','lowest','n',[['إيفرست','Everest',8849],['أكونكاغوا','Aconcagua',6961],['كليمنجارو','Kilimanjaro',5895],['مون بلان','Mont Blanc',4808],['جبل فوجي','Mount Fuji',3776],['جبل الشيخ','Mount Hermon',2814]]],
+['مساحة القارات','Continents by area','الأكبر','الأصغر','largest','smallest','n',[['آسيا','Asia',44.6],['أفريقيا','Africa',30.4],['أمريكا الشمالية','North America',24.7],['أمريكا الجنوبية','South America',17.8],['القارة القطبية الجنوبية','Antarctica',14.2],['أوروبا','Europe',10.2],['أستراليا','Australia',8.6]]],
+['مساحة المحيطات','Oceans by area','الأكبر','الأصغر','largest','smallest','n',[['المحيط الهادئ','Pacific',165],['المحيط الأطلسي','Atlantic',106],['المحيط الهندي','Indian',70.5],['المحيط الجنوبي','Southern',21.9],['المحيط المتجمد الشمالي','Arctic',15.6]]],
+['وحدات الطول','Units of length','الأطول','الأقصر','longest','shortest','n',[['المليمتر','Millimetre',1],['السنتيمتر','Centimetre',10],['الإنش','Inch',25.4],['القدم','Foot',304.8],['المتر','Metre',1000],['الكيلومتر','Kilometre',1e6],['الميل','Mile',1.609e6]]],
+['وحدات الزمن','Units of time','الأطول','الأقصر','longest','shortest','n',[['الثانية','Second',1],['الدقيقة','Minute',60],['الساعة','Hour',3600],['اليوم','Day',86400],['الأسبوع','Week',604800],['الشهر','Month',2.6e6],['السنة','Year',3.15e7],['القرن','Century',3.15e9]]],
+['وحدات التخزين','Storage units','الأكبر','الأصغر','largest','smallest','n',[['البايت','Byte',1],['الكيلوبايت','Kilobyte',1e3],['الميغابايت','Megabyte',1e6],['الغيغابايت','Gigabyte',1e9],['التيرابايت','Terabyte',1e12]]],
+['عدد اللاعبين في الفريق','Players per team','الأكثر','الأقل','most','fewest','n',[['كرة السلة','Basketball',5],['كرة الطائرة','Volleyball',6],['كرة اليد','Handball',7],['البيسبول','Baseball',9],['كرة القدم','Football',11],['الرغبي','Rugby',15]]],
+['عدد الأرجل','Number of legs','الأكثر','الأقل','most','fewest','n',[['الأفعى','Snake',0],['الإنسان','Human',2],['القطة','Cat',4],['النملة','Ant',6],['العنكبوت','Spider',8],['السلطعون','Crab',10]]],
+['سرعة وسائل النقل','Transport by speed','الأسرع','الأبطأ','fastest','slowest','n',[['المشي','Walking',5],['الدراجة','Bicycle',20],['السيارة','Car',120],['القطار السريع','High-speed train',300],['الطائرة','Plane',900],['الصاروخ','Rocket',28000]]],
+['متوسط عمر الكائنات','Animals by lifespan','الأطول عمراً','الأقصر عمراً','longest-living','shortest-living','n',[['السلحفاة العملاقة','Giant tortoise',150],['الإنسان','Human',73],['الحصان','Horse',28],['الكلب','Dog',12],['الأرنب','Rabbit',9],['الهامستر','Hamster',2.5]]],
+['حجم الفواكه','Fruit by size','الأكبر','الأصغر','biggest','smallest','n',[['البطيخ','Watermelon',7000],['الأناناس','Pineapple',1500],['جوز الهند','Coconut',700],['التفاحة','Apple',180],['الفراولة','Strawberry',15],['حبة العنب','Grape',5]]]];
+
+/* crossword: [answer, clue]; answers without «ال», 3–7 letters */
+const XW_AR=[['أسد','ملك الغابة'],['نمر','حيوان مفترس مخطط'],['فيل','أكبر حيوان بري'],['جمل','سفينة الصحراء'],['حصان','يركبه الفارس'],['قطة','حيوان أليف يموء'],['كلب','حيوان وفي ينبح'],['ذئب','يعوي في الليل'],['ثعلب','يضرب به المثل في المكر'],['أرنب','له أذنان طويلتان ويحب الجزر'],
+['دلفين','حيوان بحري ذكي'],['حوت','أضخم كائن في البحر'],['نحلة','تصنع العسل'],['نملة','حشرة صغيرة مجتهدة'],['صقر','طائر جارح يحبه أهل الخليج'],['حمامة','رمز السلام'],['بطريق','طائر لا يطير يعيش في الجليد'],['زرافة','أطول الحيوانات رقبة'],['تمساح','زاحف كبير يعيش في الأنهار'],['سلحفاة','تحمل بيتها على ظهرها'],
+['تفاح','فاكهة سقطت على نيوتن'],['موز','فاكهة صفراء طويلة'],['عنب','يصنع منه الزبيب'],['بطيخ','فاكهة صيفية حمراء من الداخل'],['ليمون','حمضي أصفر'],['رمان','فاكهة حباتها حمراء كثيرة'],['تمر','ثمر النخيل'],['زيتون','شجرة مباركة يستخرج منها الزيت'],['جزر','خضار برتقالي يحبه الأرنب'],['بصل','يبكيك عند تقطيعه'],
+['خبز','يُخبز في الفرن ويؤكل يومياً'],['أرز','حبوب بيضاء تطبخ مع الكبسة'],['عسل','غذاء حلو تصنعه النحلة'],['حليب','شراب أبيض من البقرة'],['قهوة','مشروب يقدم مع التمر'],['شاي','مشروب ساخن بالنعناع أحياناً'],['ملح','يضاف للطعام ليصبح مالحاً'],['سكر','يحلي الشاي'],['جبنة','تصنع من الحليب'],['بيض','تضعه الدجاجة'],
+['شمس','نجم يضيء النهار'],['قمر','يضيء الليل'],['نجمة','تلمع في السماء ليلاً'],['مطر','ماء ينزل من السحاب'],['ثلج','ماء متجمد أبيض'],['رعد','صوت يتبع البرق'],['بحر','ماء مالح واسع'],['نهر','ماء عذب يجري'],['جبل','أعلى من التل'],['رمل','يغطي الصحراء'],
+['قلم','أداة للكتابة'],['كتاب','تقرؤه وفيه صفحات'],['دفتر','تكتب فيه الواجبات'],['مدرسة','مكان التعلم'],['معلم','يشرح الدرس'],['ساعة','تعرف منها الوقت'],['مفتاح','يفتح الباب'],['كرسي','تجلس عليه'],['سرير','تنام عليه'],['مرآة','ترى فيها وجهك'],
+['طائرة','تطير بالمسافرين'],['سيارة','لها أربع عجلات'],['قطار','يسير على سكة'],['سفينة','تبحر في البحر'],['دراجة','لها عجلتان وتدوسها'],['هاتف','تتصل منه'],['حاسوب','جهاز تعمل وتلعب عليه'],['تلفاز','تشاهد عليه البرامج'],['ثلاجة','تحفظ الطعام بارداً'],['فرن','يُخبز فيه الطعام'],
+['طبيب','يعالج المرضى'],['شرطي','يحفظ الأمن'],['طيار','يقود الطائرة'],['نجار','يعمل بالخشب'],['خباز','يصنع الخبز'],['مهندس','يصمم المباني'],['رسام','يرسم اللوحات'],['مزارع','يزرع الأرض'],['صياد','يصطاد السمك'],['حلاق','يقص الشعر'],
+['قلب','يضخ الدم'],['عين','بها نرى'],['أذن','بها نسمع'],['أنف','به نشم'],['يد','لها خمس أصابع'],['رأس','أعلى الجسم'],['شعر','ينمو على الرأس'],['سن','بها نقضم الطعام'],['قدم','نمشي عليها'],['عظم','هيكل الجسم'],
+['بيروت','عاصمة لبنان'],['دمشق','عاصمة سوريا'],['عمان','عاصمة الأردن'],['القاهرة','عاصمة مصر'],['الرياض','عاصمة السعودية'],['الكويت','دولة وعاصمة على الخليج'],['الدوحة','عاصمة قطر'],['مسقط','عاصمة عمان'],['تونس','دولة عاصمتها بنفس الاسم في شمال أفريقيا'],['بغداد','عاصمة العراق'],
+['باريس','عاصمة فرنسا'],['لندن','عاصمة بريطانيا'],['روما','عاصمة إيطاليا'],['طوكيو','عاصمة اليابان'],['مدريد','عاصمة إسبانيا'],['برلين','عاصمة ألمانيا'],['موسكو','عاصمة روسيا'],['آسيا','أكبر قارة'],['أفريقيا','قارة فيها مصر والمغرب'],['أوروبا','قارة فيها فرنسا'],
+['أحمر','لون الدم'],['أخضر','لون العشب'],['أزرق','لون السماء'],['أصفر','لون الموز'],['أسود','لون الليل'],['أبيض','لون الثلج'],['كرة','تلعب بها القدم والسلة'],['ملعب','تقام فيه المباريات'],['هدف','يسجله المهاجم'],['سباحة','رياضة في الماء'],
+['عيد','يوم فرح بعد رمضان'],['هدية','تقدمها في المناسبات'],['صديق','رفيق تثق به'],['بيت','تسكن فيه العائلة'],['حديقة','فيها أشجار وورود'],['وردة','زهرة جميلة لها شوك'],['شجرة','لها جذع وأغصان'],['غيمة','سحابة في السماء'],['نافذة','تطل منها على الخارج'],['باب','تدخل منه البيت']];
+const XW_EN=[['LION','King of the jungle'],['TIGER','Big striped cat'],['CAMEL','Ship of the desert'],['HORSE','A rider sits on it'],['SHEEP','Gives us wool'],['ZEBRA','Striped horse of Africa'],['WHALE','Largest animal in the sea'],['SHARK','Feared fish with sharp teeth'],['EAGLE','Large bird of prey'],['OWL','Wise bird of the night'],
+['BEE','Makes honey'],['ANT','Small hard-working insect'],['FROG','Green and it croaks'],['SNAKE','Long reptile without legs'],['MOUSE','Small rodent, or a computer tool'],['PANDA','Black-and-white bear'],['APPLE','Fell on Newton'],['BANANA','Long yellow fruit'],['GRAPE','Grows in bunches'],['LEMON','Sour yellow fruit'],
+['MANGO','Sweet tropical fruit'],['PEAR','Fruit shaped like a light bulb'],['MELON','Big round summer fruit'],['DATE','Fruit of the palm tree'],['OLIVE','Small fruit pressed for oil'],['BREAD','Baked every day'],['RICE','Small white grains'],['HONEY','Sweet food bees make'],['MILK','White drink from cows'],['TEA','Hot drink with leaves'],
+['SALT','Makes food salty'],['SUGAR','Makes tea sweet'],['CHEESE','Made from milk'],['EGG','A hen lays it'],['SUN','Star of the day'],['MOON','Lights up the night'],['STAR','Twinkles in the sky'],['RAIN','Water from clouds'],['SNOW','Frozen white flakes'],['RIVER','Fresh water that flows'],
+['OCEAN','The Pacific is the biggest'],['DESERT','Sand everywhere'],['ISLAND','Land with water all around'],['CLOUD','White and floating'],['PEN','You write with it'],['BOOK','Has pages to read'],['SCHOOL','Where pupils learn'],['CLOCK','Tells the time'],['KEY','Opens a lock'],['CHAIR','You sit on it'],
+['BED','You sleep in it'],['MIRROR','Shows your face'],['PLANE','Flies passengers'],['TRAIN','Runs on rails'],['SHIP','Sails the sea'],['BIKE','Two wheels, pedal power'],['PHONE','You call with it'],['DOCTOR','Treats patients'],['PILOT','Flies a plane'],['CHEF','Cooks in a restaurant'],
+['FARMER','Grows crops'],['NURSE','Cares for patients'],['HEART','Pumps blood'],['EYE','You see with it'],['EAR','You hear with it'],['NOSE','You smell with it'],['HAND','Has five fingers'],['TOOTH','You bite with it'],['PARIS','Capital of France'],['LONDON','Capital of the UK'],
+['ROME','Capital of Italy'],['TOKYO','Capital of Japan'],['CAIRO','Capital of Egypt'],['BEIRUT','Capital of Lebanon'],['DUBAI','City of the Burj Khalifa'],['MADRID','Capital of Spain'],['ASIA','Largest continent'],['AFRICA','Continent of Egypt and Kenya'],['EUROPE','Continent of France'],['RED','Colour of blood'],
+['GREEN','Colour of grass'],['BLUE','Colour of the sky'],['YELLOW','Colour of a banana'],['BLACK','Colour of night'],['WHITE','Colour of snow'],['BALL','Kicked or thrown in games'],['GOAL','What a striker scores'],['TENNIS','Sport with rackets and a net'],['CHESS','Board game with a king and queen'],['SWIM','Move through water'],
+['GIFT','A present'],['FRIEND','Someone you trust'],['HOUSE','Where a family lives'],['GARDEN','Has flowers and trees'],['ROSE','Flower with thorns'],['TREE','Has a trunk and branches'],['DOOR','You walk through it'],['WINDOW','You look out of it'],['MUSIC','Songs and melodies'],['DREAM','Happens while you sleep'],
+['SMILE','A happy face'],['TIGER','Orange cat with stripes'],['PIZZA','Italian dish with cheese'],['PASTA','Spaghetti is one'],['SOUP','Eaten with a spoon, served hot'],['CAKE','Eaten on birthdays'],['MAP','Shows where places are'],['GOLD','Precious yellow metal'],['KING','Rules a kingdom'],['QUEEN','Wife of the king']];
+
+/* couples: {p} is «الزوج»/«الزوجة» in Arabic and husband/wife in English; options [ar,en] */
+const CP_Q=[
+['ما لون {p} المفضل؟','What is the {p}\'s favourite colour?',[['أزرق','Blue'],['أحمر','Red'],['أسود','Black'],['أبيض','White'],['أخضر','Green'],['وردي','Pink']]],
+['ما أكلة {p} المفضلة؟','What is the {p}\'s favourite food?',[['كبسة أو مندي','Kabsa or mandi'],['مشاوي','Grills'],['بيتزا','Pizza'],['برغر','Burger'],['سوشي','Sushi'],['أكل بيتي','Home cooking']]],
+['ما المشروب الذي لا يستغني عنه {p}؟','Which drink can the {p} not live without?',[['قهوة','Coffee'],['شاي','Tea'],['عصير','Juice'],['مشروب غازي','Fizzy drink'],['ماء فقط','Just water'],['كرك','Karak']]],
+['متى ينام {p} عادة؟','When does the {p} usually sleep?',[['قبل 10 مساءً','Before 10 pm'],['بين 10 و12','10 pm to midnight'],['بين 12 و2','Midnight to 2 am'],['بعد 2 فجراً','After 2 am']]],
+['ما أكثر شيء يغضب {p}؟','What annoys the {p} most?',[['التأخير','Lateness'],['الفوضى','Mess'],['عدم الرد على الهاتف','Unanswered calls'],['الكذب','Lying'],['الجوع','Being hungry'],['الضجيج','Noise']]],
+['أين يحب {p} أن يقضي العطلة؟','Where does the {p} like to spend a holiday?',[['البحر','At the beach'],['الجبال','In the mountains'],['مدينة أوروبية','A European city'],['البيت','At home'],['عند الأهل','With family'],['رحلة مغامرة','On an adventure']]],
+['ما أكثر تطبيق يستخدمه {p}؟','Which app does the {p} use most?',[['واتساب','WhatsApp'],['إنستغرام','Instagram'],['تيك توك','TikTok'],['يوتيوب','YouTube'],['سناب شات','Snapchat'],['إكس','X']]],
+['ما أكثر شيء يخاف منه {p}؟','What is the {p} most afraid of?',[['الحشرات','Insects'],['المرتفعات','Heights'],['الظلام','The dark'],['الطيران','Flying'],['الأماكن المغلقة','Small spaces'],['لا شيء','Nothing']]],
+['كيف يقضي {p} يوم الجمعة؟','How does the {p} spend a day off?',[['النوم','Sleeping'],['زيارة الأهل','Visiting family'],['الخروج','Going out'],['الرياضة','Sport'],['المسلسلات','Series'],['التسوق','Shopping']]],
+['ما الهدية التي تفرح {p} أكثر؟','Which gift makes the {p} happiest?',[['عطر','Perfume'],['ساعة','A watch'],['ورد','Flowers'],['رحلة','A trip'],['جهاز إلكتروني','A gadget'],['مال','Money']]],
+['ما الموسم المفضل عند {p}؟','What is the {p}\'s favourite season?',[['الصيف','Summer'],['الشتاء','Winter'],['الربيع','Spring'],['الخريف','Autumn']]],
+['ماذا يفعل {p} أولاً عندما يستيقظ؟','What does the {p} do first after waking up?',[['يمسك الهاتف','Checks the phone'],['يشرب القهوة','Drinks coffee'],['يتوضأ ويصلي','Prays'],['يستحم','Showers'],['يعود للنوم','Goes back to sleep'],['يأكل','Eats']]],
+['ما نوع الأفلام المفضل عند {p}؟','What kind of film does the {p} prefer?',[['أكشن','Action'],['كوميدي','Comedy'],['رومانسي','Romance'],['رعب','Horror'],['وثائقي','Documentary'],['كرتون','Animation']]],
+['ما الحلوى المفضلة عند {p}؟','What is the {p}\'s favourite dessert?',[['شوكولاتة','Chocolate'],['كنافة','Kunafa'],['آيس كريم','Ice cream'],['كيك','Cake'],['بقلاوة','Baklava'],['لا يحب الحلو','No sweet tooth']]],
+['كم ساعة يقضي {p} على الهاتف يومياً؟','How many hours a day is the {p} on the phone?',[['أقل من ساعتين','Under 2'],['2 إلى 4','2 to 4'],['4 إلى 6','4 to 6'],['أكثر من 6','Over 6']]],
+['ما الصفة التي يتميز بها {p}؟','What is the {p}\'s strongest trait?',[['الكرم','Generosity'],['الصبر','Patience'],['المرح','Humour'],['الذكاء','Intelligence'],['الحنان','Kindness'],['العناد','Stubbornness']]],
+['أين يحب {p} أن يأكل خارج البيت؟','Where does the {p} like to eat out?',[['مطعم شعبي','A local diner'],['مطعم فاخر','A fancy restaurant'],['وجبات سريعة','Fast food'],['مقهى','A café'],['على البحر','By the sea'],['لا يحب الأكل خارجاً','Prefers home']]],
+['ما الرياضة التي يحبها {p}؟','Which sport does the {p} like?',[['كرة القدم','Football'],['المشي','Walking'],['السباحة','Swimming'],['النادي الرياضي','The gym'],['البادل','Padel'],['لا يحب الرياضة','None']]],
+['ماذا يفعل {p} عندما يكون حزيناً؟','What does the {p} do when sad?',[['ينام','Sleeps'],['يأكل','Eats'],['يتكلم مع أحد','Talks to someone'],['يبقى وحده','Stays alone'],['يخرج','Goes out'],['يبكي','Cries']]],
+['ما أكثر شيء يحب {p} شراءه؟','What does the {p} love buying?',[['ملابس','Clothes'],['أحذية','Shoes'],['أجهزة','Gadgets'],['عطور','Perfume'],['أكل','Food'],['أغراض للبيت','Things for the home']]],
+['ما أكثر شيء يحبه {p} في شريكه؟','What does the {p} love most about their partner?',[['الضحكة','The smile'],['الطيبة','The kindness'],['الاهتمام','The care'],['الشكل','The looks'],['الطبخ','The cooking'],['الصبر','The patience']]],
+['ما الذي يجعل {p} يتأخر عادة؟','What usually makes the {p} late?',[['الهاتف','The phone'],['اللبس','Getting dressed'],['النوم','Oversleeping'],['الزحمة','Traffic'],['لا يتأخر أبداً','Never late'],['الأولاد','The kids']]],
+['ما الحيوان الذي يشبه {p}؟','Which animal is the {p} most like?',[['أسد','Lion'],['قطة','Cat'],['دب','Bear'],['ثعلب','Fox'],['نسر','Eagle'],['باندا','Panda']]],
+['ما أكثر كلمة يقولها {p}؟','What does the {p} say most?',[['يلا','Come on'],['إن شاء الله','God willing'],['ماشي','OK'],['والله','I swear'],['حبيبي','Darling'],['شو؟','What?']]],
+['أين التقى الزوجان أول مرة حسب {p}؟','Where did the couple first meet, according to the {p}?',[['في العائلة','Through family'],['في العمل','At work'],['في الدراسة','While studying'],['عن طريق الأصدقاء','Through friends'],['على الإنترنت','Online'],['صدفة','By chance']]],
+['ما أكثر وجبة يتقن {p} طبخها؟','Which dish does the {p} cook best?',[['البيض','Eggs'],['المعكرونة','Pasta'],['الأرز','Rice'],['المشاوي','Grills'],['الحلويات','Desserts'],['لا يطبخ','Does not cook']]],
+['ماذا يرتدي {p} في البيت غالباً؟','What does the {p} usually wear at home?',[['بيجامة','Pyjamas'],['ملابس رياضية','Sportswear'],['دشداشة أو جلابية','A dishdasha or jalabiya'],['تيشيرت وشورت','T-shirt and shorts'],['ملابس الخروج','Going-out clothes']]],
+['ما أكثر شيء ينساه {p}؟','What does the {p} forget most?',[['المفاتيح','Keys'],['المواعيد','Appointments'],['الهاتف','The phone'],['المحفظة','The wallet'],['الأسماء','Names'],['لا ينسى شيئاً','Nothing']]],
+['كيف يحتفل {p} بعيد ميلاده؟','How does the {p} like to celebrate a birthday?',[['عشاء هادئ','Quiet dinner'],['حفلة كبيرة','Big party'],['سفر','A trip'],['مع العائلة','With family'],['لا يحتفل','Does not celebrate'],['مفاجأة','A surprise']]],
+['ما الذي يُضحك {p} بسرعة؟','What makes the {p} laugh fastest?',[['النكت','Jokes'],['المقالب','Pranks'],['مقاطع الفيديو','Videos'],['الأطفال','Kids'],['المواقف المحرجة','Awkward moments'],['شريكه','Their partner']]]];
+
+/* ========= party games: shared pieces ========= */
+const PX={T_MIND:60,T_CP:25,CP_N:15,CP_PTS:10,T_RANK:30,T_XW:300,T_TD:90,T_FD:60,FD_N:10};
+const PXC=[['#FF5E5B','🔴'],['#4C8DFF','🔵'],['#35D07F','🟢'],['#FFD23F','🟡']];
+const pxL=x=>x?(x[L()]!=null?x[L()]:x[0]):'';
+const pxN=w=>normA(w).replace(/\s+/g,'');
+const pxSame=(a,b)=>{a=pxN(a);b=pxN(b);return !!a&&!!b&&(a===b||(a.length>=5&&b.length>=5&&lev(a,b)<=1))};
+const pxLb=ps=>ps.slice().sort((a,b)=>b.score-a.score).map(p=>[p.pid,p.score,p.gain||0,0,0]);
+/* the room creator's director: every publish gets a new number so phones redraw */
+function pxDir(g){const run=++BZD.run,H=bzHelpers(g,run);let i=0;BZD.skip=false;return{...H,run,pub:st=>H.pub({...st,i:++i})}}
+/* a phone countdown: counts down in el until it disappears */
+function pxClock(v,sel,left){const end=performance.now()+left,tick=()=>{const c=$(sel,v);if(!c||!document.body.contains(c))return;const s=Math.max(0,Math.ceil((end-performance.now())/1000));c.textContent=s;c.classList.toggle('low',s<=5);if(s>0)setTimeout(tick,250)};tick()}
+const pxName=(who,pid,me)=>pid===me?t('youTag'):esc((who[pid]||{}).nm||'?');
+const pxAv=(who,pid)=>esc((who[pid]||{}).av||'🙂');
+const pxHostBtn=(id,txt)=>NET.isHost?`<button class="btn primary block" id="${id}">${txt}</button>`:'';
+const pxBindSkip=(v,id)=>{const b=$('#'+id,v);if(b)b.onclick=()=>{sfx('tap');b.disabled=true;BZD.skip=true;bzNotify()}};
+const pxTeamName=k=>`${PXC[k%4][1]} ${t('px_team',k+1)}`;
+
+/* ----- picking teams (and seats, e.g. husband / wife) ----- *
+   state: {ph:'tp', n:teams, size:players per team (0 = any), seats:['h','w']|null, at:{pid:[team,seat]}} */
+async function pxTeams(D,g,o){
+  const ids=g.order.map(x=>x.pid),seen={};let at={},sig='';
+  const want=pid=>{const a=D.ans(pid,'tp');return Array.isArray(a)?a:null};
+  const resolve=()=>{const nat={},used={},cnt=Array(o.n).fill(0);
+    const ord=ids.filter(p=>D.here(p)&&want(p)).sort((a,b)=>(seen[a]||0)-(seen[b]||0));
+    ord.forEach(p=>{const w=want(p);if(w[0]<0||w[0]>=o.n)return;
+      if(o.seats){const k=w[0]+':'+w[1];if(used[k])return;used[k]=p;nat[p]=[w[0],w[1]]}
+      else{if(o.size&&cnt[w[0]]>=o.size)return;cnt[w[0]]++;nat[p]=[w[0],-1]}});
+    return nat};
+  const full=a=>{const here=ids.filter(D.here);if(!here.every(p=>a[p]))return false;
+    const cnt=Array(o.n).fill(0);here.forEach(p=>cnt[a[p][0]]++);return o.size?cnt.every(c=>c===o.size):cnt.every(c=>c>0)};
+  const pub=()=>D.pub({ph:'tp',n:o.n,size:o.size||0,seats:o.seats||null,at,lb:[]});
+  pub();
+  while(D.live()&&!BZD.skip){
+    ids.forEach(p=>{const w=want(p),k=w?w.join(':'):'';if(k&&seen['k'+p]!==k){seen['k'+p]=k;seen[p]=Date.now()}});
+    const nat=resolve(),s2=JSON.stringify(nat);if(s2!==sig){sig=s2;at=nat;pub()}
+    if(full(at)){await sleep(1500);if(JSON.stringify(resolve())===sig)break;continue}
+    await sleep(250)}
+  BZD.skip=false;if(!D.live())return null;
+  /* whoever has not picked goes to a free place */
+  const teams=[...Array(o.n)].map(()=>o.seats?Array(o.seats.length).fill(null):[]);
+  ids.forEach(p=>{const a=at[p];if(!a)return;if(o.seats)teams[a[0]][a[1]]=p;else teams[a[0]].push(p)});
+  shuffle(ids.filter(p=>!at[p])).forEach(p=>{
+    if(o.seats){for(const tm of teams){const s=tm.indexOf(null);if(s>=0){tm[s]=p;return}}}
+    else{const k=teams.map((x,i)=>i).sort((a,b)=>teams[a].length-teams[b].length)[0];if(!o.size||teams[k].length<o.size)teams[k].push(p)}});
+  return teams.map(tm=>tm.filter(Boolean))}
+function pxTeamsView(st,v,who,me,isTv,canPick){
+  const mine=me&&st.at[me];
+  const seatName=s=>t(st.seats[s]==='h'?'cp_h':'cp_w');
+  v.innerHTML=`<div class="px"><h2 class="px-h">${t(st.seats?'cp_pick':'px_pick')}</h2>${isTv?`<p class="px-sub">${t('px_pickTv')}</p>`:mine?`<p class="px-sub">${t('px_picked')}</p>`:''}
+    <div class="px-teams">${[...Array(st.n)].map((_,k)=>{const mem=Object.keys(st.at).filter(p=>st.at[p][0]===k);
+      return `<div class="px-tm" style="--tc:${PXC[k%4][0]}"><b>${pxTeamName(k)}</b>${st.seats?st.seats.map((s,j)=>{const p=mem.find(x=>st.at[x][1]===j);
+        return p?`<div class="px-seat on"><small>${seatName(j)}</small><span>${pxAv(who,p)} ${pxName(who,p,me)}</span></div>`:`<button class="px-seat" ${canPick?'':'disabled'} data-tp="${k}:${j}"><small>${seatName(j)}</small><span>${t('px_sit')}</span></button>`}).join('')
+        :`${mem.map(p=>`<div class="px-seat on"><span>${pxAv(who,p)} ${pxName(who,p,me)}</span></div>`).join('')}${canPick&&(!st.size||mem.length<st.size)&&!(mine&&mine[0]===k)?`<button class="px-seat" data-tp="${k}:-1"><span>${t('px_join')}</span></button>`:''}`}</div>`}).join('')}</div>
+    <p class="px-sub small muted">${t('px_waitP',Object.keys(st.at).length,Object.keys(who).length)}</p>
+    ${NET.isHost?`<button class="btn block" id="pxrand">${t('px_rand')}</button>`:''}</div>`;
+  if(canPick)$$('[data-tp]',v).forEach(b=>b.onclick=()=>{const [k,s]=b.dataset.tp.split(':').map(Number);sfx('tap');bzSend(NET.game,'tp',[k,s])});
+  pxBindSkip(v,'pxrand')}
+/* the team a player is in, from the published teams [[pid…]…] */
+const pxTeamOf=(teams,pid)=>(teams||[]).findIndex(tm=>tm.includes(pid));
+
+/* ========= mind link: two minds, one word ========= */
+async function mindDirect(g){
+  const D=pxDir(g),o=g.cfg.opts||{},R=mulberry(g.seed),n=(GAME('mind').diffs[g.cfg.diffIdx]||{n:5}).n;await sleep(1200);
+  const N=g.order.length,teams=await pxTeams(D,g,{n:Math.max(1,Math.floor(N/2)),size:2});if(!teams)return;
+  const ps=g.order.map(x=>({pid:x.pid,score:0,gain:0})),words=pckShuf(MIND_W.map((_,i)=>i),R).slice(0,n);
+  for(let r=0;r<words.length;r++){if(!D.live())return;
+    const T=teams.map(()=>({a:1,h:[],done:0,pts:0,dl:Date.now()+PX.T_MIND*1000}));
+    const view=()=>T.map(x=>({a:x.a,h:x.h,done:x.done,pts:x.pts,left:Math.max(0,x.dl-Date.now())}));
+    D.pub({ph:'w',r,n:words.length,w:words[r],teams,T:view(),lb:pxLb(ps)});
+    while(D.live()){let ch=false;
+      teams.forEach((tm,k)=>{const x=T[k];if(x.done)return;const key='m'+r+'_'+x.a,wa=tm.map(p=>D.ans(p,key));
+        const gone=tm.some(p=>!D.here(p)),late=Date.now()>x.dl;
+        if(wa.every(w=>w!=null)||late||gone){const pair=wa.map(w=>String(w||'').slice(0,24));x.h.push(pair);ch=true;
+          if(pair.length===2&&pxSame(pair[0],pair[1])){x.done=1;x.pts=(11-x.a)*10}
+          else if(x.a>=10||gone){x.done=2}else{x.a++;x.dl=Date.now()+PX.T_MIND*1000}}});
+      if(ch)D.pub({ph:'w',r,n:words.length,w:words[r],teams,T:view(),lb:pxLb(ps)});
+      if(T.every(x=>x.done))break;await sleep(300)}
+    if(!D.live())return;
+    ps.forEach(p=>{const k=pxTeamOf(teams,p.pid);p.gain=k>=0?T[k].pts:0;p.score+=p.gain});
+    BZD.skip=false;D.pub({ph:'r',r,n:words.length,w:words[r],teams,T:view(),last:r===words.length-1,lb:pxLb(ps)});
+    await until(()=>!D.live()||BZD.skip,120000);BZD.skip=false}
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
+function mindResults(st,who,me){return`<div class="px-cards">${st.teams.map((tm,k)=>{const x=st.T[k];
+  return`<div class="px-card ${tm.includes(me)?'me':''}" style="--tc:${PXC[k%4][0]}"><div class="px-ch"><b>${pxTeamName(k)}</b><span class="px-pts tnum">${x.done===1?'+'+x.pts:x.done===2?'✗':'…'}</span></div>
+    <div class="ml-mem">${tm.map(p=>`<span>${pxAv(who,p)} ${pxName(who,p,me)}</span>`).join('')}</div>
+    ${x.h.map((pr,j)=>`<div class="ml-row ${j===x.h.length-1&&x.done===1?'ok':''}"><i class="tnum">${j+1}</i><span dir="auto">${esc(pr[0]||'—')}</span><span dir="auto">${esc(pr[1]||'—')}</span></div>`).join('')||`<p class="small muted">${t('ml_none')}</p>`}</div>`}).join('')}</div>`}
+function mindStatus(st){return`<div class="ml-status">${st.teams.map((tm,k)=>{const x=st.T[k];return`<span style="--tc:${PXC[k%4][0]}">${pxTeamName(k)} · ${x.done===1?'✓ '+t('ml_linked',x.a):x.done===2?'✗':t('ml_try',x.a)}</span>`}).join('')}</div>`}
+async function gMind(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>mindDirect(g),0);
+  let sig='';
+  return bzLive(g,t('g_mind'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('ml_word',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
+    if(st.ph==='tp'){sig='';pxTeamsView(st,v,who,me,tv,!tv);return}
+    const word=pxL(MIND_W[st.w]);
+    if(st.ph==='w'){const k=pxTeamOf(st.teams,me),x=k>=0?st.T[k]:null,mate=k>=0?st.teams[k].find(p=>p!==me):null;
+      if(tv||!x){sig='';v.innerHTML=`<div class="px tv-center"><p class="px-sub">${t('ml_start')}</p><b class="ml-word">${esc(word)}</b>${mindStatus(st)}${tv?'':`<p class="px-sub">${t('ml_watch')}</p>`}</div>`;return}
+      const sent=BZL.my.a['m'+st.r+'_'+x.a]!=null,s2=[st.r,x.a,x.done,sent].join('|');
+      if(s2===sig&&$('#mlst',v)){setHTML($('#mlst',v),mindStatus(st));return}sig=s2;
+      const last=x.h[x.h.length-1],base=x.a===1?[word]:last;
+      v.innerHTML=`<div class="px"><div class="ml-head"><small>${t('ml_start')}</small><b class="ml-word">${esc(word)}</b></div>
+        <p class="px-sub">${t('ml_mate',pxAv(who,mate)+' '+pxName(who,mate,me))}</p>
+        ${x.h.length?`<div class="ml-hist">${x.h.map((pr,j)=>`<div class="ml-row"><i class="tnum">${j+1}</i><span dir="auto">${esc(pr[0]||'—')}</span><span dir="auto">${esc(pr[1]||'—')}</span></div>`).join('')}</div>`:''}
+        ${x.done===1?`<div class="px-big ok">✓ ${t('ml_linked',x.a)} · +${x.pts}</div>`:x.done===2?`<div class="px-big bad">✗ ${t('ml_out')}</div>`
+        :sent?`<div class="px-big">${t('ml_waitMate')}</div>`
+        :`<p class="ml-task">${x.a===1?t('ml_task1',esc(word)):t('ml_taskN',esc(base[0]||'—'),esc(base[1]||'—'))}</p>
+          <form class="pic-form" id="mlf" autocomplete="off"><input type="text" id="mli" maxlength="24" dir="auto" enterkeyhint="send" placeholder="${t('ml_ph')}"><button class="btn primary" type="submit">${t('pc_send')}</button></form>
+          <p class="small px-sub"><span>${t('ml_tryN',x.a)}</span> · <b class="tnum" id="mlclk"></b></p><p class="small" id="mle" style="text-align:center;color:var(--bad);margin:0"></p>`}
+        <div id="mlst">${mindStatus(st)}</div></div>`;
+      if(!x.done&&!sent){pxClock(v,'#mlclk',x.left);const inp=$('#mli',v);setTimeout(()=>{try{inp.focus()}catch(_){}},60);
+        $('#mlf',v).onsubmit=ev=>{ev.preventDefault();const w=inp.value.trim().replace(/\s+/g,' ');if(!w)return;
+          if(base.some(b=>pxSame(b,w))){$('#mle',v).textContent=t('ml_noSame');sfx('bad');return}
+          bzSend(g,'m'+st.r+'_'+x.a,w);sfx('tap');sig=''}}
+      if(x.done===1)sfx('good');return}
+    if(st.ph==='r'){sig='';sfx('tap');
+      v.innerHTML=`<div class="px px-wide"><div class="ml-head"><small>${t('ml_start')}</small><b class="ml-word">${esc(word)}</b></div>${mindResults(st,who,me)}${tv?tvLb(st.lb,who):''}
+        ${pxHostBtn('pxnext',st.last?t('hj_final')+' ▶':t('ml_next')+' ▶')}${NET.isHost?'':`<p class="px-sub muted">${t('hj_waitJudge')}</p>`}</div>`;
+      pxBindSkip(v,'pxnext')}})}
+
+/* ========= couples: does your partner know you? ========= */
+async function cpDirect(g){
+  const D=pxDir(g),R=mulberry(g.seed);await sleep(1200);
+  const N=g.order.length,teams=await pxTeams(D,g,{n:Math.max(1,Math.floor(N/2)),size:2,seats:['h','w']});if(!teams)return;
+  const ps=g.order.map(x=>({pid:x.pid,score:0,gain:0})),qs=pckShuf(CP_Q.map((_,i)=>i),R).slice(0,PX.CP_N),ab=pckShuf(qs.map((_,i)=>i%2?'w':'h'),R);
+  const tsc=teams.map(()=>0);
+  for(let r=0;r<qs.length;r++){if(!D.live())return;
+    D.pub({ph:'q',r,n:qs.length,q:qs[r],ab:ab[r],teams,left:PX.T_CP*1000,tsc,lb:pxLb(ps)});
+    const t0=Date.now(),all=()=>teams.every(tm=>tm.every(p=>!D.here(p)||D.ans(p,'q'+r)!=null));
+    await until(()=>!D.live()||all(),PX.T_CP*1000);if(!D.live())return;await sleep(600);
+    const ans={},match=teams.map(tm=>{tm.forEach(p=>{const a=D.ans(p,'q'+r);ans[p]=a==null?-1:a});return tm.length===2&&ans[tm[0]]>=0&&ans[tm[0]]===ans[tm[1]]});
+    match.forEach((m,k)=>{if(m)tsc[k]+=PX.CP_PTS});
+    ps.forEach(p=>{const k=pxTeamOf(teams,p.pid);p.gain=k>=0&&match[k]?PX.CP_PTS:0;p.score+=p.gain});
+    BZD.skip=false;D.pub({ph:'r',r,n:qs.length,q:qs[r],ab:ab[r],teams,ans,match,tsc,last:r===qs.length-1,lb:pxLb(ps)});
+    await until(()=>!D.live()||BZD.skip,9000);BZD.skip=false}
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
+const cpQ=(q,ab)=>{const x=CP_Q[q];return(L()?x[1]:x[0]).split('{p}').join(t(ab==='h'?'cp_hP':'cp_wP'))};
+function cpBoard(st,who,me){return`<div class="px-cards">${st.teams.map((tm,k)=>{const ok=st.match&&st.match[k];
+  return`<div class="px-card ${tm.includes(me)?'me':''} ${st.match?(ok?'win':'miss'):''}" style="--tc:${PXC[k%4][0]}"><div class="px-ch"><b>${pxTeamName(k)}</b><span class="px-pts tnum">${st.tsc[k]}</span></div>
+    ${tm.map((p,j)=>{const a=st.ans?st.ans[p]:null,o=a!=null&&a>=0?CP_Q[st.q][2][a]:null;return`<div class="cp-row"><small>${t(j?'cp_w':'cp_h')}</small><span>${pxAv(who,p)} ${pxName(who,p,me)}</span>${st.ans?`<b dir="auto">${o?esc(pxL(o)):'—'}</b>`:''}</div>`}).join('')}
+    ${st.match?`<div class="cp-verdict">${ok?'✓ +'+PX.CP_PTS:'✗'}</div>`:''}</div>`}).join('')}</div>`}
+async function gCouple(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>cpDirect(g),0);
+  return bzLive(g,t('g_couple'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
+    if(st.ph==='tp'){pxTeamsView(st,v,who,me,tv,!tv);return}
+    const q=CP_Q[st.q],k=pxTeamOf(st.teams,me),seat=k>=0?st.teams[k].indexOf(me):-1,mine=seat>=0&&((seat===0)===(st.ab==='h'));
+    if(st.ph==='q'){
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}"><span class="cp-about">${t(st.ab==='h'?'cp_aboutH':'cp_aboutW')}</span><h2 class="px-q" dir="auto">${esc(cpQ(st.q,st.ab))}</h2>
+        ${k>=0?`<p class="px-sub">${mine?t('cp_you'):t('cp_guess')}</p><div class="cp-opts">${q[2].map((o,j)=>`<button class="cp-opt" data-o="${j}">${esc(pxL(o))}</button>`).join('')}</div>`:''}
+        <p class="px-sub"><b class="tnum" id="cpclk"></b></p>${tv?cpBoard(st,who,me):''}</div>`;
+      pxClock(v,'#cpclk',st.left);sfx('turn');let done=false;
+      $$('.cp-opt',v).forEach(b=>b.onclick=()=>{if(done)return;done=true;bzSend(g,'q'+st.r,+b.dataset.o);b.classList.add('on');$$('.cp-opt',v).forEach(x=>x.disabled=true);sfx('tap')});return}
+    if(st.ph==='r'){const ok=k>=0&&st.match[k];sfx(k<0?'tap':ok?'good':'bad');
+      v.innerHTML=`<div class="px px-wide"><span class="cp-about">${t(st.ab==='h'?'cp_aboutH':'cp_aboutW')}</span><h2 class="px-q" dir="auto">${esc(cpQ(st.q,st.ab))}</h2>
+        ${k>=0?`<div class="px-big ${ok?'ok':'bad'}">${ok?t('cp_same'):t('cp_diff')}</div>`:''}${cpBoard(st,who,me)}
+        ${pxHostBtn('pxnext',st.last?t('hj_final')+' ▶':t('px_next')+' ▶')}</div>`;
+      pxBindSkip(v,'pxnext')}})}
+
+/* ========= truth or dare ========= */
+const tdLvl=(turn,n)=>Math.min(TD_DARE.length-1,Math.floor(turn/Math.max(1,n)));
+function tdCard(kind,idx,lvl,whoHtml){const x=kind==='t'?TD_TRUTH[idx]:TD_DARE[lvl][idx];
+  return`<div class="td-card ${kind==='t'?'truth':'dare'}"><span class="td-kind">${kind==='t'?'💬 '+t('td_truth'):'🔥 '+t('td_dare')}${kind==='d'?` · <i>${t('td_lvl',lvl+1)}</i>`:''}</span>${whoHtml||''}<p dir="auto">${esc(pxL(x))}</p></div>`}
+/* one device: the computer chooses, or you choose who asks and who answers */
+async function gTruth(){
+  if(M.net)return gTruthLive();
+  const id=M.id,o=M.cfg.opts||{},mode=o.tdm||'cpu',ps=M.players,n=ps.length,turns=(M.diff.n||3)*n;
+  ps.forEach(p=>{p.score=0;p.scoreText='0'});M.showTurn=true;M.cur=0;gameShell();renderPlayers();
+  const board=$('#gboard'),foot=$('#gfoot'),usedT=new Set(),usedD=new Set(),R=Math.random;
+  const pickT=()=>{let a=TD_TRUTH.map((_,i)=>i).filter(i=>!usedT.has(i));if(!a.length){usedT.clear();a=TD_TRUTH.map((_,i)=>i)}const i=a[Math.floor(R()*a.length)];usedT.add(i);return i};
+  const pickD=l=>{let a=TD_DARE[l].map((_,i)=>i).filter(i=>!usedD.has(l+':'+i));if(!a.length){TD_DARE[l].forEach((_,i)=>usedD.delete(l+':'+i));a=TD_DARE[l].map((_,i)=>i)}const i=a[Math.floor(R()*a.length)];usedD.add(l+':'+i);return i};
+  const btns=(arr)=>new Promise(res=>{arr.forEach(([sel,v])=>{const b=$(sel);if(b)b.onclick=()=>{sfx('tap');res(v)}})});
+  let last=-1;
+  for(let k=0;k<turns;k++){if(!alive(id))return;const lvl=tdLvl(k,n);status(t('td_turnN',k+1,turns));
+    let asker=-1,ans,kind;
+    if(mode==='pick'){
+      const choose=(title,skip)=>{board.innerHTML=`<h2 class="px-h">${title}</h2><div class="td-ppl">${ps.map((p,i)=>i===skip?'':`<button class="td-p" data-i="${i}"><span>${esc(p.avatar)}</span>${esc(p.name)}</button>`).join('')}</div>`;foot.innerHTML='';
+        return new Promise(res=>$$('.td-p',board).forEach(b=>b.onclick=()=>{sfx('tap');res(+b.dataset.i)}))};
+      asker=await choose(t('td_whoAsks'),-1);if(!alive(id))return;ans=await choose(t('td_whoAns',esc(ps[asker].name)),asker);if(!alive(id))return;
+      M.cur=ans;renderPlayers();
+      board.innerHTML=`<h2 class="px-h">${esc(ps[ans].avatar+' '+ps[ans].name)}</h2><p class="px-sub">${t('td_choose')}</p><div class="td-pick"><button class="td-big truth" id="tdt">💬 ${t('td_truth')}</button><button class="td-big dare" id="tdd">🔥 ${t('td_dare')}</button></div>`;
+      kind=await btns([['#tdt','t'],['#tdd','d']]);if(!alive(id))return}
+    else{/* the computer spins the names */
+      do{ans=Math.floor(R()*n)}while(n>1&&ans===last);last=ans;kind=R()<.5?'t':'d';
+      board.innerHTML=`<div class="td-spin"><b id="tdspin"></b></div>`;foot.innerHTML='';
+      for(let s=0;s<14;s++){const el=$('#tdspin');if(!el||!alive(id))return;const p=ps[(ans+s+1)%n];el.textContent=p.avatar+' '+p.name;sfx('tick');await sleep(60+s*12)}
+      M.cur=ans;renderPlayers();sfx('turn')}
+    let idx=kind==='t'?pickT():pickD(lvl);
+    const v=await new Promise(res=>{const draw=()=>{const who=`<b class="td-who">${esc(ps[ans].avatar+' '+ps[ans].name)}${asker>=0?` <small>· ${t('td_asks',esc(ps[asker].name))}</small>`:''}</b>`;
+      board.innerHTML=tdCard(kind,idx,lvl,who)+(mode==='pick'?`<button class="btn ghost sm" id="tdalt" style="margin:8px auto 0;display:block">↻ ${t('td_other')}</button>`:'');
+      foot.innerHTML=`<div class="row" style="gap:8px"><button class="btn primary" style="flex:2" id="tdok">✓ ${t('td_done')}</button><button class="btn" style="flex:1" id="tdskip">${t('td_skip')}</button></div>`;
+      $('#tdok').onclick=()=>{sfx('good');res(1)};$('#tdskip').onclick=()=>{sfx('bad');res(0)};
+      const a=$('#tdalt');if(a)a.onclick=()=>{sfx('tap');idx=kind==='t'?pickT():pickD(lvl);draw()}};draw()});
+    if(!alive(id))return;ps[ans].score+=v;ps[ans].scoreText=ps[ans].score;renderPlayers()}
+  finish({order:ps.map(p=>({p,val:p.score,txt:t('td_doneN',p.score)}))})}
+/* phones: «secret» — everyone answers, only one random answer is shown and nobody knows whose; «cpu» — the computer picks a player */
+async function tdDirect(g){
+  const D=pxDir(g),o=g.cfg.opts||{},R=mulberry(g.seed),n=(GAME('truth').diffs[g.cfg.diffIdx]||{n:3}).n,mode=o.tdm==='cpu'?'cpu':'secret';
+  const ps=g.order.map(x=>({pid:x.pid,score:0,gain:0})),N=ps.length,rounds=mode==='cpu'?n*N:n*2,tq=pckShuf(TD_TRUTH.map((_,i)=>i),R);let ti=0,last=null;
+  const dq={};const pickD=l=>{dq[l]=dq[l]&&dq[l].length?dq[l]:pckShuf(TD_DARE[l].map((_,i)=>i),R);return dq[l].pop()};
+  await sleep(1200);
+  for(let r=0;r<rounds;r++){if(!D.live())return;ps.forEach(p=>p.gain=0);
+    if(mode==='secret'){const q=tq[ti++%tq.length];
+      D.pub({ph:'a',r,n:rounds,m:mode,q,left:PX.T_TD*1000,lb:pxLb(ps)});
+      await until(()=>!D.live()||BZD.skip||ps.every(p=>!D.here(p.pid)||D.ans(p.pid,'a'+r)!=null),PX.T_TD*1000);BZD.skip=false;if(!D.live())return;
+      const got=ps.filter(p=>{const a=D.ans(p.pid,'a'+r);return a&&String(a).trim()});
+      const txt=got.length?String(D.ans(got[Math.floor(R()*got.length)].pid,'a'+r)).slice(0,300):'';
+      D.pub({ph:'s',r,n:rounds,m:mode,q,txt,cnt:got.length,last:r===rounds-1,lb:pxLb(ps)});
+      await until(()=>!D.live()||BZD.skip,120000);BZD.skip=false}
+    else{const here=ps.filter(p=>D.here(p.pid));if(!here.length)break;
+      let p;do{p=here[Math.floor(R()*here.length)]}while(here.length>1&&p.pid===last);last=p.pid;
+      const lvl=tdLvl(r,N),kind=R()<.5?'t':'d',idx=kind==='t'?tq[ti++%tq.length]:pickD(lvl);
+      D.pub({ph:'c',r,n:rounds,m:mode,pid:p.pid,kind,idx,lvl,lb:pxLb(ps)});
+      await until(()=>!D.live()||BZD.skip||D.ans(p.pid,'c'+r)!=null||!D.here(p.pid),600000);BZD.skip=false;if(!D.live())return;
+      const v=D.ans(p.pid,'c'+r);if(v===1){p.score++;p.gain=1}
+      D.pub({ph:'cr',r,n:rounds,m:mode,pid:p.pid,kind,idx,lvl,v:v===1?1:0,lb:pxLb(ps)});await sleep(2200)}}
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps).map(r=>[...r,r[1],o.tdm==='cpu'?t('td_doneN',r[1]):'🎉'])})}
+async function gTruthLive(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>tdDirect(g),0);
+  return bzLive(g,t('g_truth'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('td_turnN',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
+    if(st.ph==='a'){const q=pxL(TD_TRUTH[st.q]);
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}">${tdCard('t',st.q,0,'')}<p class="px-sub">${t('td_secretHow')}</p>
+        ${tv?`<p class="px-sub" id="tdcnt"></p>`:`<form class="td-form" id="tdf" autocomplete="off"><textarea id="tdi" maxlength="300" rows="3" dir="auto" placeholder="${t('td_ansPh')}"></textarea><button class="btn primary block" type="submit">${t('pc_send')}</button></form><p class="small px-sub" id="tde"></p>`}
+        <p class="px-sub"><b class="tnum" id="tdclk"></b></p>${NET.isHost?`<button class="btn block ghost" id="pxnext">${t('td_showNow')}</button>`:''}</div>`;
+      pxClock(v,'#tdclk',st.left);pxBindSkip(v,'pxnext');sfx('turn');
+      if(tv){const k0=st.ph+':'+st.i,f=()=>{const s=bzState()||{},el=$('#tdcnt',v);if(!el||s.ph+':'+s.i!==k0)return;const c=g.order.filter(x=>{const a=(NET.pres[x.pid]||{}).ba;return a&&a.gid===g.gid&&a.a&&a.a['a'+st.r]!=null}).length;el.textContent=t('mp_tvAns',c,g.order.length);setTimeout(f,500)};f()}
+      else $('#tdf',v).onsubmit=ev=>{ev.preventDefault();const x=$('#tdi',v).value.trim();if(!x)return;bzSend(g,'a'+st.r,x);$('#tdi',v).disabled=true;$('#tdf button',v).disabled=true;$('#tde',v).textContent='✓ '+t('td_sent');sfx('tap')};
+      return}
+    if(st.ph==='s'){sfx('good');
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}">${tdCard('t',st.q,0,'')}<div class="td-ans"><small>${t('td_oneAns')}</small><p dir="auto">${st.txt?esc(st.txt):t('td_noAns')}</p></div><p class="px-sub small muted">${t('td_secretNote',st.cnt)}</p>
+        ${pxHostBtn('pxnext',st.last?t('hj_final')+' ▶':t('px_next')+' ▶')}</div>`;pxBindSkip(v,'pxnext');return}
+    if(st.ph==='c'||st.ph==='cr'){const mine=st.pid===me,whoH=`<b class="td-who">${pxAv(who,st.pid)} ${pxName(who,st.pid,me)}</b>`;
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}">${tdCard(st.kind,st.idx,st.lvl,whoH)}
+        ${st.ph==='cr'?`<div class="px-big ${st.v?'ok':'bad'}">${st.v?'✓ '+t('td_did'):t('td_skipped')}</div>`
+        :mine?`<div class="row" style="gap:8px"><button class="btn primary" style="flex:2" id="tdok">✓ ${t('td_done')}</button><button class="btn" style="flex:1" id="tdskip">${t('td_skip')}</button></div>`
+        :`<p class="px-sub">${t('td_watch')}</p>${NET.isHost?`<button class="btn ghost block" id="pxnext">${t('td_force')}</button>`:''}`}</div>`;
+      if(st.ph==='c'){sfx(mine?'turn':'tap');pxBindSkip(v,'pxnext');const ok=$('#tdok',v),sk=$('#tdskip',v);
+        if(ok)ok.onclick=()=>{sfx('good');bzSend(g,'c'+st.r,1);ok.disabled=sk.disabled=true};if(sk)sk.onclick=()=>{sfx('bad');bzSend(g,'c'+st.r,0);ok.disabled=sk.disabled=true}}}})}
+
+/* ========= ten answers on phones: whoever types an answer first takes its points ========= */
+async function fdDirect(g){
+  const D=pxDir(g),o=g.cfg.opts||{},R=mulberry(g.seed);await sleep(1200);
+  const ps=g.order.map(x=>({pid:x.pid,score:0,gain:0,own:0})),teamMode=o.fdt==='teams'&&ps.length>=2;
+  let teams=null;if(teamMode){teams=await pxTeams(D,g,{n:2,size:0});if(!teams)return}
+  const pool=pckShuf(FEUD_BANK.map((_,i)=>i).filter(i=>FEUD_BANK[i][2].length>=5),R).slice(0,PX.FD_N);
+  const tot=()=>{if(teamMode){const ts=teams.map(tm=>ps.filter(p=>tm.includes(p.pid)).reduce((a,p)=>a+p.own,0));ps.forEach(p=>{const k=pxTeamOf(teams,p.pid);p.score=k>=0?ts[k]:p.own});return ts}ps.forEach(p=>p.score=p.own);return null};
+  for(let r=0;r<pool.length;r++){if(!D.live())return;const q=FEUD_BANK[pool[r]],A=q[2],rev=[],took={},seen={},end=Date.now()+PX.T_FD*1000;ps.forEach(p=>p.gain=0);
+    const pub=ph=>{const ts=tot();D.pub({ph,r,n:pool.length,q:pool[r],rev:rev.slice(),teams,ts,left:Math.max(0,end-Date.now()),last:r===pool.length-1,lb:pxLb(ps)})};
+    pub('q');
+    while(D.live()&&Date.now()<end&&rev.length<A.length&&!BZD.skip){let ch=false;
+      for(const p of ps){const gs=D.ans(p.pid,'g'+r);if(!Array.isArray(gs))continue;for(let j=seen[p.pid]||0;j<gs.length;j++){
+        const txt=gs[j],k=A.findIndex((a,x)=>!took[x]&&(feudMatch(a[0],txt)||feudMatch(a[1],txt)));
+        if(k>=0){took[k]=p.pid;rev.push([k,p.pid]);const pts=(10-k)*10;p.own+=pts;p.gain+=pts;ch=true}}seen[p.pid]=gs.length}
+      if(ps.every(p=>!D.here(p.pid)||D.ans(p.pid,'p'+r)))break;
+      if(ch)pub('q');await sleep(150)}
+    BZD.skip=false;if(!D.live())return;
+    pub('r');await until(()=>!D.live()||BZD.skip,12000);BZD.skip=false}
+  if(D.live()){tot();D.pub({ph:'e',lb:pxLb(ps)})}}
+function fdSlots(st,who,me,all){const A=FEUD_BANK[st.q][2],by={};st.rev.forEach(([k,p])=>by[k]=p);
+  return`<div class="fd-grid">${A.map((a,k)=>{const p=by[k],show=p||all;return`<div class="fd-slot ${p?'on':''} ${!p&&all?'miss':''}"><span class="n tnum">${k+1}</span><span class="tx">${show?esc(String(pxL(a)).split('/')[0]):''}</span>${p?`<em class="fd-who">${pxAv(who,p)}</em>`:''}<b class="pt tnum">${(10-k)*10}</b></div>`}).join('')}</div>`}
+const fdTeams=st=>st.teams?`<div class="ml-status">${st.teams.map((tm,k)=>`<span style="--tc:${PXC[k%4][0]}">${pxTeamName(k)} · <b class="tnum">${st.ts[k]}</b></span>`).join('')}</div>`:'';
+async function gFeudLive(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>fdDirect(g),0);
+  let curR=-1;const mine=[];
+  return bzLive(g,t('g_feud'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
+    if(st.ph==='tp'){pxTeamsView(st,v,who,me,tv,!tv);return}
+    const q=pxL(FEUD_BANK[st.q]);
+    if(st.ph==='q'){
+      if(curR===st.r&&$('#fdslots',v)){setHTML($('#fdslots',v),fdSlots(st,who,me,false)+fdTeams(st));return}
+      curR=st.r;mine.length=0;
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}"><div class="fd-q">${esc(q)}</div><p class="px-sub"><b class="tnum" id="fdclk"></b></p><div id="fdslots">${fdSlots(st,who,me,false)+fdTeams(st)}</div>
+        ${tv?'':`<form class="pic-form" id="fdf" autocomplete="off"><input type="text" id="fdi" maxlength="40" dir="auto" enterkeyhint="send" placeholder="${t('fd_typeLive')}"><button class="btn primary" type="submit">${t('pc_send')}</button></form><p class="small px-sub" id="fdm"></p><button class="btn ghost sm" id="fdpass" style="display:block;margin:4px auto 0">${t('fd_pass')}</button>`}
+        ${NET.isHost?`<button class="btn ghost block" id="pxnext">${t('fd_endRound')}</button>`:''}</div>`;
+      pxClock(v,'#fdclk',st.left);pxBindSkip(v,'pxnext');sfx('turn');if(tv)return;
+      const inp=$('#fdi',v);setTimeout(()=>{try{inp.focus()}catch(_){}},60);
+      $('#fdf',v).onsubmit=ev=>{ev.preventDefault();const x=inp.value.trim();if(!x)return;mine.push(x.slice(0,40));bzSend(g,'g'+st.r,mine.slice());inp.value='';$('#fdm',v).textContent='… '+x;sfx('tap')};
+      $('#fdpass',v).onclick=()=>{sfx('tap');bzSend(g,'p'+st.r,1);$('#fdpass',v).disabled=true;$('#fdm',v).textContent=t('fd_passed')};return}
+    if(st.ph==='r'){curR=-1;const my=(st.lb||[]).find(x=>x[0]===me);sfx(my&&my[2]?'good':'tap');
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}"><div class="fd-q">${esc(q)}</div>${fdSlots(st,who,me,true)}${fdTeams(st)}${my&&my[2]?`<p class="pic-ans">+${my[2]}</p>`:''}
+        ${tv?tvLb(st.lb,who):''}${pxHostBtn('pxnext',st.last?t('hj_final')+' ▶':t('fd_nextQ')+' ▶')}</div>`;pxBindSkip(v,'pxnext')}})}
+
+/* ========= ordering: put the answers in the right order ========= */
+function rkMake(R){
+  for(let at=0;at<200;at++){const p=Math.floor(R()*RANK_POOLS.length),P=RANK_POOLS[p],k=R()<.5?3:4,its=pckShuf(P[7].map((_,i)=>i),R).slice(0,k);
+    const vs=its.map(i=>P[7][i][2]).sort((a,b)=>a-b);let ok=true;
+    for(let j=1;j<vs.length;j++){if(P[6]==='y'?vs[j]-vs[j-1]<8:!(vs[j]>0&&(vs[j-1]===0||vs[j]/vs[j-1]>=1.12)))ok=false}
+    if(!ok)continue;const d=R()<.5?'hi':'lo',ans=its.slice().sort((a,b)=>d==='hi'?P[7][b][2]-P[7][a][2]:P[7][a][2]-P[7][b][2]);return{p,it:its,d,ans}}
+  return null}
+const rkPrompt=Q=>{const P=RANK_POOLS[Q.p],l=L();const hi=l?P[4]:P[2],lo=l?P[5]:P[3];return t('rk_q',esc(l?P[1]:P[0]),esc(Q.d==='hi'?hi:lo),esc(Q.d==='hi'?lo:hi))};
+const rkItem=(Q,i)=>pxL(RANK_POOLS[Q.p][7][i]);
+const rkPts=Q=>Q.it.length===4?10:5;
+const rkOk=(Q,a)=>Array.isArray(a)&&a.length===Q.ans.length&&a.every((x,j)=>x===Q.ans[j]);
+/* the tap-to-order pad; onDone(order) when confirmed */
+function rkPad(box,Q,onDone){const pick=[];
+  const draw=()=>{box.innerHTML=`<div class="rk-items">${Q.it.map(i=>{const k=pick.indexOf(i);return`<button class="rk-it ${k>=0?'on':''}" data-i="${i}"><b class="tnum">${k>=0?k+1:''}</b><span dir="auto">${esc(rkItem(Q,i))}</span></button>`}).join('')}</div>
+    <button class="btn primary block" id="rkok" ${pick.length===Q.it.length?'':'disabled'}>${t('rk_ok')}</button>`;
+    $$('.rk-it',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=pick.indexOf(i);if(k>=0)pick.splice(k);else pick.push(i);sfx('tick');draw()});
+    $('#rkok',box).onclick=()=>{sfx('tap');$$('button',box).forEach(x=>x.disabled=true);onDone(pick.slice())}};draw()}
+function rkReveal(Q,who,res,me){const P=RANK_POOLS[Q.p];
+  return`<ol class="rk-ans">${Q.ans.map(i=>`<li><span dir="auto">${esc(rkItem(Q,i))}</span>${P[6]==='y'?`<small class="tnum">${P[7][i][2]}</small>`:''}</li>`).join('')}</ol>
+  ${res?`<div class="rk-who">${Object.keys(res.ok).map(p=>`<span class="${res.ok[p]?'ok':'bad'} ${p===me?'me':''}">${pxAv(who,p)} ${pxName(who,p,me)} ${res.ok[p]?'✓':'✗'}${res.fast===p?' ⚡':''}</span>`).join('')}</div>`:''}`}
+async function gRank(){
+  if(M.net)return gRankLive();
+  const id=M.id,n=M.diff.n||10,me=M.players[0];me.score=0;me.scoreText='0';M.showTurn=false;gameShell();renderPlayers();
+  const board=$('#gboard'),foot=$('#gfoot'),R=Math.random;let max=0,cor=0;foot.innerHTML='';
+  for(let r=0;r<n;r++){const Q=rkMake(R);if(!Q)break;status(t('qOf',r+1,n));max+=rkPts(Q)+5;
+    board.innerHTML=`<div class="px"><h2 class="px-q">${rkPrompt(Q)}</h2><p class="px-sub"><b class="tnum" id="rkclk"></b></p><div id="rkpad"></div></div>`;
+    pxClock(board,'#rkclk',PX.T_RANK*1000);const t0=performance.now();
+    const a=await new Promise(res=>{let done=false;rkPad($('#rkpad'),Q,o=>{if(!done){done=true;res(o)}});setTimeout(()=>{if(!done){done=true;res(null)}},PX.T_RANK*1000)});
+    if(!alive(id))return;const ok=rkOk(Q,a),fast=ok&&performance.now()-t0<10000,gain=ok?rkPts(Q)+(fast?5:0):0;if(ok)cor++;
+    me.score+=gain;me.scoreText=me.score;renderPlayers();sfx(ok?'good':'bad');
+    board.innerHTML=`<div class="px"><h2 class="px-q">${rkPrompt(Q)}</h2><div class="px-big ${ok?'ok':'bad'}">${ok?'✓ +'+gain+(fast?' ⚡':''):a?t('rk_wrong'):t('qTimeout')}</div>${rkReveal(Q)}</div>`;
+    await sleep(2600);if(!alive(id))return}
+  finish({perf:max?me.score/max:0,metric:me.score,line:`${t('correctN',cor+'/'+n)} · ${me.score} ${t('pts')}`})}
+async function rkDirect(g){
+  const D=pxDir(g),R=mulberry(g.seed),n=(GAME('rank').diffs[g.cfg.diffIdx]||{n:10}).n,ps=g.order.map(x=>({pid:x.pid,score:0,gain:0}));await sleep(1200);
+  for(let r=0;r<n;r++){if(!D.live())return;const Q=rkMake(R);if(!Q)break;ps.forEach(p=>p.gain=0);
+    D.pub({ph:'q',r,n,Q,left:PX.T_RANK*1000,lb:pxLb(ps)});const seen={};let fast=null;
+    await until(()=>{if(!D.live())return true;ps.forEach(p=>{const a=D.ans(p.pid,'r'+r);if(a&&!seen[p.pid]){seen[p.pid]=1;if(!fast&&rkOk(Q,a))fast=p.pid}});return ps.every(p=>!D.here(p.pid)||seen[p.pid])},PX.T_RANK*1000);
+    if(!D.live())return;const ok={};
+    ps.forEach(p=>{const a=D.ans(p.pid,'r'+r);ok[p.pid]=rkOk(Q,a)?1:0;if(ok[p.pid]){p.gain=rkPts(Q)+(fast===p.pid?5:0);p.score+=p.gain}});
+    BZD.skip=false;D.pub({ph:'r',r,n,Q,ok,fast,lb:pxLb(ps)});await until(()=>!D.live()||BZD.skip,5000);BZD.skip=false}
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
+async function gRankLive(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>rkDirect(g),0);
+  return bzLive(g,t('g_rank'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];const Q=st.Q;
+    if(st.ph==='q'){v.innerHTML=`<div class="px ${tv?'px-wide':''}"><h2 class="px-q">${rkPrompt(Q)}</h2><p class="px-sub small">${t('rk_pts',rkPts(Q))}</p><p class="px-sub"><b class="tnum" id="rkclk"></b></p>
+      ${tv?`<div class="rk-items tv">${Q.it.map(i=>`<div class="rk-it"><span>${esc(rkItem(Q,i))}</span></div>`).join('')}</div><p class="px-sub" id="rkcnt"></p>`:'<div id="rkpad"></div>'}</div>`;
+      pxClock(v,'#rkclk',st.left);sfx('turn');
+      if(tv){const k0=st.ph+':'+st.i,f=()=>{const s=bzState()||{},el=$('#rkcnt',v);if(!el||s.ph+':'+s.i!==k0)return;const c=g.order.filter(x=>{const a=(NET.pres[x.pid]||{}).ba;return a&&a.gid===g.gid&&a.a&&a.a['r'+st.r]!=null}).length;el.textContent=t('mp_tvAns',c,g.order.length);setTimeout(f,500)};f()}
+      else rkPad($('#rkpad',v),Q,o=>{bzSend(g,'r'+st.r,o);const b=$('#rkok',v);if(b)b.textContent='✓ '+t('td_sent')});return}
+    if(st.ph==='r'){const my=me&&st.ok[me];sfx(tv?'tap':my?'good':'bad');const mine=(st.lb||[]).find(x=>x[0]===me);
+      v.innerHTML=`<div class="px ${tv?'px-wide':''}"><h2 class="px-q">${rkPrompt(Q)}</h2>${tv?'':`<div class="px-big ${my?'ok':'bad'}">${my?'✓ +'+((mine||[])[2]||0)+(st.fast===me?' ⚡':''):'✗'}</div>`}${rkReveal(Q,who,st,me)}${tv?tvLb(st.lb,who):''}</div>`}})}
+
+/* ========= crossword race ========= */
+const xwN=ch=>{const c=ch.toUpperCase();return({'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ة':'ه','ى':'ي','ؤ':'و','ئ':'ي'})[c]||c};
+const xwLetters=w=>[...String(w).replace(/[ً-ْـ\s]/g,'')];
+function xwBuild(lang,R,target){
+  const bank=(lang==='en'?XW_EN:XW_AR).filter((x,i,a)=>!/^ال/.test(x[0])&&a.findIndex(y=>y[0]===x[0])===i);
+  let best=null;
+  for(let at=0;at<30;at++){const pool=pckShuf(bank.slice(),R).filter(x=>xwLetters(x[0]).length>=3&&xwLetters(x[0]).length<=7);
+    const S=15,G={},put=[],key=(r,c)=>r+','+c;
+    const fits=(L,r,c,d)=>{const dr=d?1:0,dc=d?0:1;let cross=0;
+      if(G[key(r-dr,c-dc)]||G[key(r+dr*L.length,c+dc*L.length)])return -1;
+      for(let j=0;j<L.length;j++){const rr=r+dr*j,cc=c+dc*j;if(rr<0||cc<0||rr>=S||cc>=S)return -1;const g=G[key(rr,cc)];
+        if(g){if(xwN(g.ch)!==xwN(L[j]))return -1;if(g.d.includes(d))return -1;cross++}
+        else if(G[key(rr+dc,cc+dr)]||G[key(rr-dc,cc-dr)])return -1}
+      return cross};
+    const bb=[99,-1,99,-1];
+    const place=(w,clue,L,r,c,d)=>{const dr=d?1:0,dc=d?0:1;bb[0]=Math.min(bb[0],r);bb[1]=Math.max(bb[1],r+dr*(L.length-1));bb[2]=Math.min(bb[2],c);bb[3]=Math.max(bb[3],c+dc*(L.length-1));for(let j=0;j<L.length;j++){const k=key(r+dr*j,c+dc*j);if(!G[k])G[k]={ch:L[j],d:[]};G[k].d.push(d)}put.push({w,clue,L,r,c,d})};
+    const first=pool.shift(),L0=xwLetters(first[0]);place(first[0],first[1],L0,7,Math.floor((S-L0.length)/2),0);
+    for(const x of pool){if(put.length>=target)break;const L=xwLetters(x[0]);const opts=[];
+      for(const k in G){const [r,c]=k.split(',').map(Number),g=G[k];if(g.d.length>1)continue;const d=g.d[0]?0:1;
+        L.forEach((ch,j)=>{if(xwN(ch)!==xwN(g.ch))return;const r0=d?r-j:r,c0=d?c:c-j,f=fits(L,r0,c0,d);if(f>0){const r1=d?r0+L.length-1:r0,c1=d?c0:c0+L.length-1;
+          const area=(Math.max(bb[1],r1)-Math.min(bb[0],r0)+1)*(Math.max(bb[3],c1)-Math.min(bb[2],c0)+1);opts.push([f,r0,c0,d,area+R()])}})}
+      if(!opts.length)continue;opts.sort((a,b)=>b[0]-a[0]||a[4]-b[4]);const o=opts[0];place(x[0],x[1],L,o[1],o[2],o[3])}
+    const area=(bb[1]-bb[0]+1)*(bb[3]-bb[2]+1);if(!best||put.length>best.put.length||(put.length===best.put.length&&area<best.area))best={put,area};if(put.length>=target&&at>=8)break}
+  const P=best.put,r0=Math.min(...P.map(p=>p.r)),c0=Math.min(...P.map(p=>p.c));
+  const words=P.map(p=>({r:p.r-r0,c:p.c-c0,d:p.d,a:p.L.join(''),clue:p.clue}));
+  const H=Math.max(...words.map(w=>w.r+(w.d?xwLetters(w.a).length:1))),W=Math.max(...words.map(w=>w.c+(w.d?1:xwLetters(w.a).length)));
+  const starts=[...new Set(words.map(w=>w.r*100+w.c))].sort((a,b)=>a-b);words.forEach(w=>w.n=starts.indexOf(w.r*100+w.c)+1);
+  words.sort((a,b)=>a.d-b.d||a.n-b.n);return{W,H,words,lang}}
+const xwCells=X=>{const m={};X.words.forEach((w,i)=>xwLetters(w.a).forEach((ch,j)=>{const r=w.r+(w.d?j:0),c=w.c+(w.d?0:j),k=r+','+c;if(!m[k])m[k]={ch,ws:[]};m[k].ws.push(i)}));return m};
+function xwGrid(X,solved,sel,showAll){const m=xwCells(X),num={};X.words.forEach(w=>num[w.r+','+w.c]=w.n);
+  let h='';for(let r=0;r<X.H;r++)for(let c=0;c<X.W;c++){const k=r+','+c,x=m[k];
+    if(!x){h+='<i class="xw-x"></i>';continue}const open=showAll||x.ws.some(i=>solved.includes(i)),on=sel!=null&&x.ws.includes(sel);
+    h+=`<b class="xw-c ${open?'open':''} ${on?'sel':''}" data-w="${x.ws.join(',')}">${num[k]?`<sup>${num[k]}</sup>`:''}${open?esc(x.ch):''}</b>`}
+  return`<div class="xw-grid" dir="${X.lang==='en'?'ltr':'rtl'}" style="grid-template-columns:repeat(${X.W},1fr);width:min(100%,${X.W*42}px)">${h}</div>`}
+const xwPattern=(X,i,solved)=>{const m=xwCells(X),w=X.words[i];return xwLetters(w.a).map((ch,j)=>{const r=w.r+(w.d?j:0),c=w.c+(w.d?0:j),x=m[r+','+c];return x.ws.some(k=>solved.includes(k))?ch:'_'}).join(' ')};
+function xwClues(X,solved,sel){return[0,1].map(d=>{const ws=X.words.map((w,i)=>({w,i})).filter(o=>o.w.d===d);return ws.length?`<div class="xw-cl"><h4>${t(d?'xw_down':'xw_across')}</h4>${ws.map(o=>`<button class="xw-q ${solved.includes(o.i)?'done':''} ${sel===o.i?'sel':''}" data-q="${o.i}"><b class="tnum">${o.w.n}</b><span>${esc(o.w.clue)}</span><small class="tnum">(${xwLetters(o.w.a).length})</small></button>`).join('')}</div>`:''}).join('')}
+async function xwDirect(g){
+  const D=pxDir(g),o=g.cfg.opts||{},R=mulberry(g.seed),n=(GAME('xword').diffs[g.cfg.diffIdx]||{n:1}).n,ps=g.order.map(x=>({pid:x.pid,score:0,gain:0})),lang=o.lang||'ar';await sleep(1200);
+  for(let s=0;s<n;s++){if(!D.live())return;const X=xwBuild(lang,R,7),end=Date.now()+PX.T_XW*1000;ps.forEach(p=>p.gain=0);
+    D.pub({ph:'x',r:s,n,X,left:PX.T_XW*1000,lb:pxLb(ps)});let win=null;
+    const prog=p=>{const a=D.ans(p.pid,'x'+s);return Array.isArray(a)?a.filter(i=>i>=0&&i<X.words.length).length:0};
+    await until(()=>{if(!D.live()||BZD.skip)return true;const f=ps.find(p=>prog(p)>=X.words.length);if(f){win=f.pid;return true}return ps.every(p=>!D.here(p.pid))},PX.T_XW*1000);
+    BZD.skip=false;if(!D.live())return;
+    if(!win){const top=ps.slice().sort((a,b)=>prog(b)-prog(a))[0];if(top&&prog(top))win=null}
+    const pr={};ps.forEach(p=>{pr[p.pid]=prog(p);p.gain=pr[p.pid]*2+(p.pid===win?20:0);p.score+=p.gain});
+    D.pub({ph:'r',r:s,n,X,win,pr,last:s===n-1,lb:pxLb(ps)});await until(()=>!D.live()||BZD.skip,60000);BZD.skip=false}
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
+async function gXword(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>xwDirect(g),0);
+  return bzLive(g,t('g_xword'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('xw_stage',st.r+1,st.n);
+    const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];const X=st.X;
+    if(st.ph==='x'){
+      if(tv){v.innerHTML=`<div class="px px-wide"><p class="px-sub"><b class="tnum" id="xwclk"></b></p><div class="xw-wrap tv">${xwGrid(X,[],null,false)}<div class="xw-clues">${xwClues(X,[],null)}</div></div><div class="xw-prog" id="xwprog"></div></div>`;
+        pxClock(v,'#xwclk',st.left);sfx('turn');
+        const k0=st.ph+':'+st.i,f=()=>{const s2=bzState()||{},el=$('#xwprog',v);if(!el||s2.ph+':'+s2.i!==k0)return;
+          setHTML(el,g.order.map(x=>{const a=(NET.pres[x.pid]||{}).ba,c=a&&a.gid===g.gid&&a.a&&Array.isArray(a.a['x'+st.r])?a.a['x'+st.r].length:0;return{x,c}}).sort((a,b)=>b.c-a.c).map(({x,c})=>`<div class="xw-pr"><span>${esc(x.av||'🙂')} ${esc(x.nm||'?')}</span><div class="sd-bar"><i style="width:${Math.round(c/X.words.length*100)}%"></i></div><b class="tnum">${c}/${X.words.length}</b></div>`).join(''));setTimeout(f,600)};f();return}
+      const solved=[];let sel=null;
+      const draw=()=>{v.innerHTML=`<div class="px"><p class="px-sub small">${t('xw_how')} · <b class="tnum" id="xwclk"></b></p><div class="xw-wrap">${xwGrid(X,solved,sel,false)}</div>
+        ${sel!=null?`<div class="xw-in"><p><b>${X.words[sel].n} ${t(X.words[sel].d?'xw_down':'xw_across')}:</b> ${esc(X.words[sel].clue)}</p><p class="xw-pat" dir="${X.lang==='en'?'ltr':'rtl'}">${esc(xwPattern(X,sel,solved))}</p>
+          <form class="pic-form" id="xwf" autocomplete="off"><input type="text" id="xwi" maxlength="12" dir="auto" enterkeyhint="send" placeholder="${t('xw_ph')}"><button class="btn primary" type="submit">${t('fd_check')}</button></form></div>`:''}
+        <div class="xw-clues">${xwClues(X,solved,sel)}</div><p class="px-sub small muted">${t('xw_done',solved.length,X.words.length)}</p></div>`;
+        pxClock(v,'#xwclk',Math.max(0,dl-performance.now()));
+        $$('[data-q]',v).forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(solved.includes(i))return;sel=i;sfx('tick');draw()});
+        $$('.xw-c',v).forEach(b=>b.onclick=()=>{const ws=b.dataset.w.split(',').map(Number).filter(i=>!solved.includes(i));if(!ws.length)return;sel=ws.length>1&&ws[0]===sel?ws[1]:ws[0];sfx('tick');draw()});
+        const f=$('#xwf',v);if(f){const inp=$('#xwi',v);setTimeout(()=>{try{inp.focus()}catch(_){}},40);
+          f.onsubmit=ev=>{ev.preventDefault();const w=X.words[sel];if(pxN(inp.value)&&xwLetters(inp.value.replace(/^ال/,'')).map(xwN).join('')===xwLetters(w.a).map(xwN).join('')){
+            solved.push(sel);bzSend(g,'x'+st.r,solved.slice());sfx('good');const nx=X.words.findIndex((_,i)=>!solved.includes(i));sel=nx>=0?nx:null;draw()}
+            else{sfx('bad');inp.classList.add('shake');setTimeout(()=>inp.classList.remove('shake'),400)}}}};
+      const dl=performance.now()+st.left;draw();sfx('turn');return}
+    if(st.ph==='r'){const mine=(st.lb||[]).find(x=>x[0]===me);sfx(st.win===me?'win':'tap');
+      v.innerHTML=`<div class="px px-wide"><div class="px-big ${st.win?'ok':''}">${st.win?'🏆 '+(st.win===me?t('xw_youWon'):t('xw_won',pxAv(who,st.win)+' '+pxName(who,st.win,me))):t('xw_noWin')}</div>
+        <div class="xw-wrap ${tv?'tv':''}">${xwGrid(X,[],null,true)}</div>
+        <div class="xw-prog">${Object.keys(st.pr).sort((a,b)=>st.pr[b]-st.pr[a]).map(p=>`<div class="xw-pr ${p===me?'me':''}"><span>${pxAv(who,p)} ${pxName(who,p,me)}</span><div class="sd-bar"><i style="width:${Math.round(st.pr[p]/X.words.length*100)}%"></i></div><b class="tnum">${st.pr[p]}/${X.words.length}</b></div>`).join('')}</div>
+        ${mine&&mine[2]?`<p class="pic-ans">+${mine[2]}</p>`:''}${pxHostBtn('pxnext',st.last?t('hj_final')+' ▶':t('xw_next')+' ▶')}</div>`;pxBindSkip(v,'pxnext')}})}
+
+/* ========= mafia: the judge's device runs the night, every phone shows its own card ========= */
+const MF_MAFIA=['boss','sil','maf'],mfIsMaf=r=>MF_MAFIA.includes(r);
+const MF_IC={boss:'🎩',sil:'🤐',maf:'🔪',wise:'🔍',snip:'🎯',cit:'🙂'};
+function mfDeal(N,R){const mc=N<=7?2:N<=10?3:N<=13?4:5,a=['boss','sil'];while(a.length<mc)a.push('maf');a.push('wise','snip');while(a.length<N)a.push('cit');return pckShuf(a,R)}
+const mfWin=(roles,alive)=>{const m=alive.filter(p=>mfIsMaf(roles[p])).length,tn=alive.length-m;return m===0?'town':m>=tn?'mafia':null};
+async function mfDirect(g){
+  const D=pxDir(g),R=mulberry(g.seed),ids=g.order.map(x=>x.pid),deal=mfDeal(ids.length,R),roles={};ids.forEach((p,i)=>roles[p]=deal[i]);
+  let alive=ids.slice(),bullet=1,sil=null,k=0,lastLog=[];const log=[];
+  const pub=(ph,x)=>D.pub({ph,k,roles,alive:alive.slice(),sil,bullet,log:log.slice(-40),...x});
+  await sleep(1000);pub('role',{});await until(()=>!D.live()||BZD.skip,3600000);BZD.skip=false;
+  while(D.live()){k++;sil=null;
+    pub('n',{left:90000});
+    const need=()=>alive.filter(p=>D.here(p));
+    await until(()=>!D.live()||BZD.skip||need().every(p=>D.ans(p,'n'+k)!=null),90000);BZD.skip=false;if(!D.live())return;
+    const act=p=>D.ans(p,'n'+k)||{};
+    const boss=alive.find(p=>roles[p]==='boss');let kill=boss?act(boss).kill:null;
+    if(!kill){const m=alive.filter(p=>mfIsMaf(roles[p])).map(p=>act(p).kill).filter(Boolean);kill=m[0]||null}
+    const silr=alive.find(p=>roles[p]==='sil');const s=silr?act(silr).sil:null;
+    const sn=alive.find(p=>roles[p]==='snip');let shot=sn&&bullet?act(sn).shot:null;if(shot)bullet=0;
+    const inv=alive.find(p=>roles[p]==='wise');const iv=inv?act(inv).inv:null;
+    const dead=[];if(kill&&alive.includes(kill))dead.push([kill,'kill']);
+    if(shot&&alive.includes(shot)&&!dead.some(d=>d[0]===shot))dead.push([shot,'shot']);
+    if(shot&&!mfIsMaf(roles[shot])&&sn&&!dead.some(d=>d[0]===sn))dead.push([sn,'back']);
+    alive=alive.filter(p=>!dead.some(d=>d[0]===p));sil=s&&alive.includes(s)?s:null;
+    log.push({k,kill,shot,sil:s,inv:iv,dead:dead.map(d=>d[0])});
+    const w1=mfWin(roles,alive);
+    pub('m',{dead,win:w1});
+    if(w1){await until(()=>!D.live()||BZD.skip,600000);BZD.skip=false;break}
+    await until(()=>!D.live()||BZD.skip,600000);BZD.skip=false;if(!D.live())return;
+    pub('v',{});
+    await until(()=>!D.live()||BZD.skip,600000);BZD.skip=false;if(!D.live())return;
+    const tally={};alive.filter(p=>p!==sil).forEach(p=>{const a=D.ans(p,'v'+k);if(a&&a!=='-'&&alive.includes(a))tally[a]=(tally[a]||0)+1});
+    const top=Object.keys(tally).sort((a,b)=>tally[b]-tally[a]),out=top.length&&(top.length===1||tally[top[0]]>tally[top[1]])?top[0]:null;
+    if(out)alive=alive.filter(p=>p!==out);log.push({k,out,tally});
+    const w2=mfWin(roles,alive);pub('vr',{out,tally,win:w2});
+    await until(()=>!D.live()||BZD.skip,600000);BZD.skip=false;if(!D.live())return;
+    if(w2)break}
+  if(!D.live())return;const win=mfWin(roles,alive)||'town';
+  const ps=ids.map(p=>({pid:p,score:(win==='mafia')===mfIsMaf(roles[p])?10+(alive.includes(p)?2:0):(alive.includes(p)?2:0),gain:0}));
+  pub('w',{win});await until(()=>!D.live()||BZD.skip,600000);BZD.skip=false;
+  if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
+const mfRole=r=>`<span class="mf-role ${mfIsMaf(r)?'maf':'town'}">${MF_IC[r]} ${t('mf_'+r)}</span>`;
+function mfCard(r,open){return`<button class="mf-card ${open?'open':''} ${mfIsMaf(r)?'maf':'town'}" id="mfcard">${open?`<span class="mf-ic">${MF_IC[r]}</span><b>${t('mf_'+r)}</b><small>${t('mf_'+r+'D')}</small><i>${t('mf_hide')}</i>`:`<span class="mf-ic">🂠</span><b>${t('mf_tapCard')}</b>`}</button>`}
+function mfPicker(st,who,me,list,key,title,extra){return`<div class="mf-act"><h3>${title}</h3><div class="sp-grid">${list.map(p=>`<button class="sp-who" data-${key}="${esc(p)}"><span>${pxAv(who,p)}</span>${pxName(who,p,me)}</button>`).join('')}${extra||''}</div></div>`}
+async function gMafia(){
+  const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>mfDirect(g),0);
+  let open=false,sel={};
+  return bzLive(g,t('g_mafia'),(st,v)=>{const e=$('#qzn');if(e)e.textContent=st.k?'· '+t('mf_night',st.k):'';
+    const role=me?st.roles[me]:null,isAlive=me&&st.alive.includes(me),others=st.alive.filter(p=>p!==me),mates=Object.keys(st.roles).filter(p=>mfIsMaf(st.roles[p])&&p!==me);
+    const dead=st.dead||[];
+    if(tv){mfJudge(st,v,who,g);return}
+    const cardH=()=>`<div class="mf-top">${mfCard(role,open)}${mfIsMaf(role)&&open&&mates.length?`<p class="small">${t('mf_mates')}: ${mates.map(p=>pxAv(who,p)+' '+pxName(who,p,me)+' ('+t('mf_'+st.roles[p])+')').join('، ')}</p>`:''}</div>`;
+    const bindCard=redraw=>{const c=$('#mfcard',v);if(c)c.onclick=()=>{open=!open;sfx('tick');redraw()}};
+    const gone=!isAlive&&st.ph!=='role'&&st.ph!=='w';
+    if(st.ph==='role'){const draw=()=>{const rd=BZL.my.a.rd;v.innerHTML=`<div class="px">${cardH()}<p class="px-sub">${t('mf_secret')}</p>${rd?`<div class="px-big">${t('mf_readyW')}</div>`:`<button class="btn primary block" id="mfrd">${t('mf_ready')}</button>`}</div>`;
+      bindCard(draw);const b=$('#mfrd',v);if(b)b.onclick=()=>{bzSend(g,'rd',1);sfx('tap');draw()}};open=false;draw();sfx('turn');return}
+    if(st.ph==='n'){sel={};const key='n'+st.k;
+      const draw=()=>{const sent=BZL.my.a[key]!=null;let body='';
+        if(gone)body=`<div class="px-big">${t('mf_outWatch')}</div>`;
+        else if(sent)body=`<div class="px-big">😴 ${t('mf_sleep')}</div>`;
+        else{const acts=[];
+          if(mfIsMaf(role))acts.push(mfPicker(st,who,me,others.filter(p=>!mfIsMaf(st.roles[p])),'kill',role==='boss'?t('mf_killBoss'):t('mf_killMaf')));
+          if(role==='sil')acts.push(mfPicker(st,who,me,others,'sil',t('mf_silQ')));
+          if(role==='wise')acts.push(mfPicker(st,who,me,others,'inv',t('mf_invQ')));
+          if(role==='snip')acts.push(st.bullet?mfPicker(st,who,me,others,'shot',t('mf_shotQ'),`<button class="sp-who" data-shot="-"><span>✋</span>${t('mf_hold')}</button>`):`<p class="px-sub">${t('mf_noBullet')}</p>`);
+          if(role==='cit')acts.push(mfPicker(st,who,me,others,'sus',t('mf_susQ')));
+          body=acts.join('')+`<button class="btn primary block" id="mfgo">${t('mf_doneNight')}</button>`}
+        v.innerHTML=`<div class="px mf-night"><h2 class="px-h">🌙 ${t('mf_night',st.k)}</h2>${cardH()}${body}${sel.res?`<div class="px-big ${sel.res==='m'?'bad':'ok'}">${sel.res==='m'?t('mf_isMaf',sel.resN):t('mf_notMaf',sel.resN)}</div>`:''}</div>`;
+        bindCard(draw);
+        ['kill','sil','inv','shot','sus'].forEach(k=>$$(`[data-${k}]`,v).forEach(b=>{if(sel[k]===b.dataset[k])b.classList.add('on');b.onclick=()=>{sel[k]=b.dataset[k];sfx('tap');
+          if(k==='inv'){const r=st.roles[sel.inv];sel.res=mfIsMaf(r)&&r!=='boss'?'m':'t';sel.resN=pxName(who,sel.inv,me)}draw()}}));
+        const go=$('#mfgo',v);if(go)go.onclick=()=>{const a={};if(sel.kill)a.kill=sel.kill;if(sel.sil)a.sil=sel.sil;if(sel.inv)a.inv=sel.inv;if(sel.shot&&sel.shot!=='-')a.shot=sel.shot;bzSend(g,key,a);sfx('tap');draw()}};
+      open=false;draw();sfx('turn');return}
+    if(st.ph==='m'){const meDead=dead.some(d=>d[0]===me);sfx(dead.length?'bad':'good');
+      v.innerHTML=`<div class="px"><h2 class="px-h">☀️ ${t('mf_morning')}</h2>${mfNews(st,who,me)}${meDead?`<div class="px-big bad">${t('mf_youDied')}</div>`:''}${st.sil===me?`<div class="px-big">🤐 ${t('mf_youSil')}</div>`:''}${st.win?`<div class="px-big ok">${t('mf_win_'+st.win)}</div>`:''}<p class="px-sub">${t('mf_talk')}</p></div>`;return}
+    if(st.ph==='v'){const key='v'+st.k;
+      const draw=()=>{const sent=BZL.my.a[key]!=null;v.innerHTML=`<div class="px"><h2 class="px-h">🗳 ${t('mf_vote')}</h2>${cardH()}
+        ${gone?`<div class="px-big">${t('mf_outWatch')}</div>`:st.sil===me?`<div class="px-big">🤐 ${t('mf_youSil')}</div>`:sent?`<div class="px-big">✓ ${t('mf_voted')}</div>`
+        :mfPicker(st,who,me,others,'vote',t('mf_voteQ'),`<button class="sp-who" data-vote="-"><span>🤷</span>${t('mf_noVote')}</button>`)}</div>`;
+        bindCard(draw);$$('[data-vote]',v).forEach(b=>b.onclick=()=>{bzSend(g,key,b.dataset.vote);sfx('tap');draw()})};open=false;draw();sfx('turn');return}
+    if(st.ph==='vr'){sfx(st.out?'bad':'tap');v.innerHTML=`<div class="px"><h2 class="px-h">⚖️ ${t('mf_verdict')}</h2>${mfVerdict(st,who,me)}${st.out===me?`<div class="px-big bad">${t('mf_youOut')}</div>`:''}${st.win?`<div class="px-big ok">${t('mf_win_'+st.win)}</div>`:''}</div>`;return}
+    if(st.ph==='w'){const won=(st.win==='mafia')===mfIsMaf(role);sfx(won?'win':'bad');v.innerHTML=`<div class="px"><div class="px-big ${won?'ok':'bad'}">${t('mf_win_'+st.win)}</div>${mfAllRoles(st,who,me)}</div>`}})}
+function mfNews(st,who,me){const d=st.dead||[];return`<div class="mf-news">${d.length?d.map(([p,why])=>`<p>💀 ${t(why==='back'?'mf_diedBack':'mf_died',pxAv(who,p)+' '+pxName(who,p,me))} ${mfRole(st.roles[p])}</p>`).join(''):`<p>🕊 ${t('mf_nobody')}</p>`}${st.sil?`<p>🤐 ${t('mf_silenced',pxAv(who,st.sil)+' '+pxName(who,st.sil,me))}</p>`:''}</div>`}
+function mfVerdict(st,who,me){return`<div class="mf-news">${st.out?`<p>⚖️ ${t('mf_outV',pxAv(who,st.out)+' '+pxName(who,st.out,me))} ${mfRole(st.roles[st.out])}</p>`:`<p>${t('mf_tie')}</p>`}<div class="sp-tally">${Object.keys(st.tally||{}).sort((a,b)=>st.tally[b]-st.tally[a]).map(p=>`<span>${pxAv(who,p)} ${pxName(who,p,me)} <b class="tnum">${st.tally[p]}</b></span>`).join('')}</div></div>`}
+const mfAllRoles=(st,who,me)=>`<div class="mf-all">${Object.keys(st.roles).map(p=>`<span class="${st.alive.includes(p)?'':'dead'}">${pxAv(who,p)} ${pxName(who,p,me)} ${mfRole(st.roles[p])}</span>`).join('')}</div>`;
+/* the judge's screen: controls, announcements, and (behind a button) every card and every night action */
+let MF_SHOW=false;
+function mfJudge(st,v,who,g){
+  const btn=(txt,cls)=>`<button class="btn ${cls||'primary'} block" id="pxnext">${txt}</button>`;
+  const cnt=key=>{const k0=st.ph+':'+st.i,f=()=>{const s=bzState()||{},el=$('#mfcnt',v);if(!el||s.ph+':'+s.i!==k0)return;
+    const need=st.alive.filter(p=>!(key[0]==='v'&&p===st.sil)),c=need.filter(p=>{const a=(NET.pres[p]||{}).ba;return a&&a.gid===g.gid&&a.a&&a.a[key]!=null}).length;el.textContent=t('mp_tvAns',c,need.length);
+    if(key[0]==='v'){const tl={};need.forEach(p=>{const a=(NET.pres[p]||{}).ba,x=a&&a.gid===g.gid&&a.a?a.a[key]:null;if(x&&x!=='-')tl[x]=(tl[x]||0)+1});const tv=$('#mftl',v);if(tv)setHTML(tv,Object.keys(tl).sort((a,b)=>tl[b]-tl[a]).map(p=>`<span>${pxAv(who,p)} ${esc((who[p]||{}).nm||'?')} <b class="tnum">${tl[p]}</b></span>`).join(''))}
+    setTimeout(f,600)};f()};
+  const secret=()=>`<div class="mf-secret"><button class="btn ghost sm" id="mfshow">${MF_SHOW?'🙈 '+t('mf_hideJ'):'👁 '+t('mf_showJ')}</button>${MF_SHOW?`${mfAllRoles(st,who,null)}${(st.log||[]).slice(-6).reverse().map(l=>l.out!==undefined?`<p class="small">⚖️ ${t('mf_dayN',l.k)}: ${l.out?esc((who[l.out]||{}).nm):'—'}</p>`:`<p class="small">🌙 ${t('mf_night',l.k)}: 🔪 ${l.kill?esc((who[l.kill]||{}).nm):'—'} · 🎯 ${l.shot?esc((who[l.shot]||{}).nm):'—'} · 🤐 ${l.sil?esc((who[l.sil]||{}).nm):'—'} · 🔍 ${l.inv?esc((who[l.inv]||{}).nm):'—'}</p>`).join('')}`:''}</div>`;
+  const alive=`<div class="mf-alive">${Object.keys(st.roles).map(p=>`<span class="${st.alive.includes(p)?'':'dead'}">${pxAv(who,p)} ${esc((who[p]||{}).nm||'?')}</span>`).join('')}</div>`;
+  let h='';
+  if(st.ph==='role')h=`<h1 class="tv-q">🃏 ${t('mf_jRole')}</h1><p class="px-sub" id="mfcnt"></p>${btn('🌙 '+t('mf_startNight'))}`;
+  else if(st.ph==='n')h=`<h1 class="tv-q">🌙 ${t('mf_night',st.k)}</h1><p class="tv-sub">${t('mf_jNight')}</p><p class="px-sub" id="mfcnt"></p>${btn('☀️ '+t('mf_endNight'))}`;
+  else if(st.ph==='m')h=`<h1 class="tv-q">☀️ ${t('mf_morning')}</h1>${mfNews(st,who,null)}${st.win?`<div class="px-big ok">${t('mf_win_'+st.win)}</div>${btn(t('mf_reveal'))}`:`<p class="tv-sub">${t('mf_jTalk')}</p>${btn('🗳 '+t('mf_startVote'))}`}`;
+  else if(st.ph==='v')h=`<h1 class="tv-q">🗳 ${t('mf_vote')}</h1><p class="px-sub" id="mfcnt"></p><div class="sp-tally" id="mftl"></div>${btn('⚖️ '+t('mf_endVote'))}`;
+  else if(st.ph==='vr')h=`<h1 class="tv-q">⚖️ ${t('mf_verdict')}</h1>${mfVerdict(st,who,null)}${st.win?`<div class="px-big ok">${t('mf_win_'+st.win)}</div>${btn(t('mf_reveal'))}`:btn('🌙 '+t('mf_nextNight'))}`;
+  else if(st.ph==='w')h=`<div class="px-big ok">${t('mf_win_'+st.win)}</div>${mfAllRoles(st,who,null)}${btn(t('qzFinal')+' ▶')}`;
+  v.innerHTML=`<div class="px px-wide mf-judge"><p class="mf-badge">⚖️ ${t('mf_judge')}</p>${h}${alive}${st.ph==='w'?'':secret()}</div>`;
+  pxBindSkip(v,'pxnext');const s=$('#mfshow',v);if(s)s.onclick=()=>{MF_SHOW=!MF_SHOW;mfJudge(st,v,who,g)};
+  if(st.ph==='role')cnt('rd');if(st.ph==='n')cnt('n'+st.k);if(st.ph==='v')cnt('v'+st.k);
+  if(st.ph==='n'||st.ph==='role')sfx('turn')}
+
 /* ----- big-screen host for every live game: the laptop/TV runs the room and shows the play, phones play ----- */
 const tvLb=(lb,who)=>qzBoardHtml(lb||[],who,null,40).replace('qz-lb','qz-lb tv'+((lb||[]).length<=8?' one':''));
 function tvFinal(v,lb,who,txt){sfx('win');setTimeout(()=>typeof confetti==='function'&&confetti(),200);
@@ -5727,7 +6510,7 @@ function tvLobby(cfg){
   const chips=list.map(p=>`<span class="tvl-chip"><i>${esc(p.av||'🙂')}</i>${esc(p.nm||'?')}</span>`).join('')||`<p class="muted">${t('tvWaitP')}</p>`;
   const sig=JSON.stringify([code,cfg.game,cap,cats]),old=app.querySelector('.tv-lobby');
   if(old&&old.dataset.sig===sig){setHTML($('.tvl-chips',old),chips);const c=$('.tv-count',old);if(c)c.textContent=list.length+'/'+cap;const b=$('#tvgo',old);if(b)b.disabled=!list.length;return}
-  app.innerHTML=`<section class="tvs tv-lobby" data-sig="${esc(sig)}"><header class="tv-top"><button class="icon-btn" id="tvx" aria-label="${t('leaveRoom')}">${ic('x')}</button><b>${t('g_'+(cfg.game||'quiz'))} · ${t('m_tv')}</b><button class="icon-btn" id="tvfs" aria-label="${t('tvFull')}">${FS_IC}</button></header>
+  app.innerHTML=`<section class="tvs tv-lobby" data-sig="${esc(sig)}"><header class="tv-top"><button class="icon-btn" id="tvx" aria-label="${t('leaveRoom')}">${ic('x')}</button><b>${t('g_'+(cfg.game||'quiz'))} · ${t(cfg.game==='mafia'?'mf_mode':'m_tv')}</b><button class="icon-btn" id="tvfs" aria-label="${t('tvFull')}">${FS_IC}</button></header>
   <div class="tvl-grid"><div class="tvl-join panel"><h2>${t('tvJoin')}</h2><div class="tv-qr" id="tvqr"></div><div class="room-code tnum">${code}</div><code class="small" dir="ltr">${esc(link)}</code><p class="small muted">${t('tvJoinHow')}</p>
     <div class="row"><button class="btn sm" style="flex:1" id="cp-link">${ic('copy')} ${t('copyLink')}</button>${NATIVE?`<button class="btn sm" style="flex:1" id="nshare">${ic('share')} ${t('shareRoom')}</button>`:`<a class="btn sm" style="flex:1;text-decoration:none;background:#1F8F5C" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t('app')+' — '+t('roomCode')+': '+code+'\n'+link)}">${ic('share')} ${t('shareWA')}</a>`}</div></div>
    <div class="tvl-players panel"><div class="row between"><h2>${t('players')}</h2><b class="tnum tv-count">${list.length}/${cap}</b></div>
@@ -6266,7 +7049,7 @@ async function bkTv(){const id=M.id,g=NET.game,d=M.diff,total=d.w*d.h;
     await sleep(700)}}
 
 /* ========= ten answers: teams guess the most common answers, a judge types what they say ========= */
-const FD_PTS=[1000,900,800,700,600,500,400,300,200,100];
+const FD_PTS=[100,90,80,70,60,50,40,30,20,10];
 const FD_TEAM=[['🔴','#FF5E5B'],['🔵','#4C8DFF'],['🟢','#35D07F'],['🟡','#FFD23F'],['🟣','#B47CFF']];
 const FEUD_BANK=[
 ['شيء تأخذه معك إلى الشاطئ','Something you take to the beach',[['منشفة','Towel'],['واقي شمس','Sunscreen'],['نظارة شمسية','Sunglasses'],['ماء','Water'],['مظلة','Umbrella'],['ملابس سباحة','Swimsuit'],['كرة','Ball'],['طعام','Food'],['هاتف','Phone'],['كرسي','Chair']]],
@@ -6318,7 +7101,7 @@ async function ctSave(c){c=ctNorm(c);
   else if(ACC.client()){toast(t('adm_needLogin'));return false}
   store.set('content',c);applyContent(c);return true}
 async function gFeud(){
-  await CONTENT_P;
+  await CONTENT_P;if(M.net)return gFeudLive();
   const id=M.id,o=M.cfg.opts||{},teams=M.players,n=teams.length;let qs=shuffle(feudQs(o.fsrc||'bank')).slice(0,o.frounds||5);
   if(!qs.length){toast(t('fd_none'));M.alive=false;go('home');return}
   teams.forEach(p=>{p.score=0;p.scoreText='0'});M.showTurn=true;M.cur=0;gameShell();renderPlayers();if(innerWidth>=900)document.body.classList.add('tvm');
@@ -6572,7 +7355,7 @@ SCREENS.results=function(r){
    The server keeps every player's points per game per month (public.scores): score_add after each match, score_bonus for the
    monthly subscription points, lb for the tables, my_scores for the profile. The prize text and the "subscription points count
    in the month" switch live in app_config "prizes", edited from the admin overview. */
-const SCORE_BASE={chess:60,c400:50,dama:45,backgammon:45,checkers:40,wall:40,sudoku:40,huroof:35,blocks:35,domino:35,quiz:30,survive:30,deceit:30,map:30,hhj:30,ludo:30,uno:30,unom:30,unof:30,numbers:25,drawing:25,pic:25,clock:25,spy:25,c4:25,snakes:10};
+const SCORE_BASE={mind:30,couple:20,truth:10,mafia:30,rank:25,xword:35,feud:25,chess:60,c400:50,dama:45,backgammon:45,checkers:40,wall:40,sudoku:40,huroof:35,blocks:35,domino:35,quiz:30,survive:30,deceit:30,map:30,hhj:30,ludo:30,uno:30,unom:30,unof:30,numbers:25,drawing:25,pic:25,clock:25,spy:25,c4:25,snakes:10};
 const scoreBase=gid=>SCORE_BASE[gid]||(/^rx_/.test(gid)?15:20);
 let RATE=store.get('rate',null),PRIZES=store.get('prizes',{});
 async function prizesGet(){if(!SB_ON())return PRIZES;try{const r=await fetch(ZKC.supabaseUrl+'/rest/v1/app_config?select=value&key=eq.prizes',{headers:{apikey:ZKC.supabaseKey,Authorization:'Bearer '+ZKC.supabaseKey}});
