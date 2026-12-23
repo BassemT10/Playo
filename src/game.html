@@ -107,7 +107,7 @@ input[type=text],select{font:inherit;font-weight:500;background:var(--bg2);color
 .av-pick{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .av-pick button{aspect-ratio:1;border-radius:14px;border:2px solid transparent;background:var(--surface2);font-size:26px;cursor:pointer}
 .av-pick button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface2))}
-.seg{display:flex;background:var(--bg2);border-radius:13px;padding:4px;gap:4px}
+.seg{display:flex;flex-wrap:wrap;background:var(--bg2);border-radius:13px;padding:4px;gap:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:10px;padding:8px 6px;font-weight:700;cursor:pointer;color:var(--muted);font-size:14px}
 .seg button.on{background:var(--surface2);color:var(--fg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -379,7 +379,7 @@ table.lb tr:last-child td{border-bottom:0}
 .ch-sq{position:relative;border:0;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;cursor:default}
 .ch-sq.lt{background:#EEDDBB}.ch-sq.dk{background:#A9794F}.ch-sq.last{box-shadow:inset 0 0 0 200px rgba(255,214,0,.33)}.ch-sq.sel{box-shadow:inset 0 0 0 200px rgba(76,141,255,.5)}
 .ch-sq.chk{background:radial-gradient(circle,#ff4d4d 0,#c0262d 60%,transparent 90%)}
-.ch-sq.can,.ch-sq.dot,.ch-sq.cap{cursor:pointer}.ch-sq.dot{box-shadow:inset 0 0 0 200px rgba(255,181,71,.55),inset 0 0 0 3px #FFB547}
+.ch-sq.can,.ch-sq.mv-to,.ch-sq.cap{cursor:pointer}.ch-sq.mv-to{box-shadow:inset 0 0 0 200px rgba(255,181,71,.55),inset 0 0 0 3px #FFB547}
 .ch-mv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;animation:chSlide .32s ease-out;pointer-events:none}
 @keyframes chSlide{from{transform:translate(calc(var(--dx) * 100%),calc(var(--dy) * 100%))}}
 .ch-sq.cap{box-shadow:inset 0 0 0 200px rgba(229,72,77,.5),inset 0 0 0 3px #E5484D}
@@ -392,8 +392,8 @@ table.lb tr:last-child td{border-bottom:0}
 .dr-board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,62vh,520px);aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.35);background:#9C7148}
 .dr-sq{border:0;padding:0;display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#CFA477;position:relative}
 .dr-board.tr .dr-sq{box-shadow:inset 0 0 0 1px rgba(80,50,20,.35)}.dr-board.ck .dr-sq{background:#E9DFC9}.dr-board.ck .dr-sq.pl{background:#3A5072}
-.dr-sq.last{box-shadow:inset 0 0 0 200px rgba(255,214,0,.25)}.dr-sq.sel{box-shadow:inset 0 0 0 200px rgba(76,141,255,.45)}.dr-sq.via{box-shadow:inset 0 0 0 200px rgba(76,141,255,.25)}
-.dr-sq.dot{box-shadow:inset 0 0 0 200px rgba(255,181,71,.62),inset 0 0 0 3px #FFB547!important}.dr-sq.hop{box-shadow:inset 0 0 0 200px rgba(76,141,255,.35)}.dr-sq.dot,.dr-sq.can{cursor:pointer}
+.dr-board .dr-sq.last{box-shadow:inset 0 0 0 200px rgba(255,214,0,.25)}.dr-board .dr-sq.sel{box-shadow:inset 0 0 0 200px rgba(76,141,255,.45)}.dr-board .dr-sq.via{box-shadow:inset 0 0 0 200px rgba(76,141,255,.25)}
+.dr-sq.mv-to{box-shadow:inset 0 0 0 200px rgba(255,181,71,.62),inset 0 0 0 3px #FFB547!important}.dr-board .dr-sq.hop{box-shadow:inset 0 0 0 200px rgba(76,141,255,.35)}.dr-sq.mv-to,.dr-sq.can{cursor:pointer}
 .dr-sq.took::after{content:'✕';color:rgba(200,51,58,.7);font-weight:800}
 .dr-p{width:76%;height:76%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(5vw,26px);pointer-events:none;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.4);transition:transform .2s}
 .dr-p.a{background:radial-gradient(circle at 35% 30%,#fff,#E6DCC6);color:#B07A10}.dr-p.b{background:radial-gradient(circle at 35% 30%,#F06A6F,#B5242C);color:#FFD27A}
@@ -802,7 +802,7 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 #ad .ad-promo{background:none;border:1px dashed var(--line);color:var(--accent);font:inherit;font-weight:800;font-size:14px;padding:8px 14px;border-radius:12px;cursor:pointer}
 .tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .tier-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.tier-card.premium{border-color:var(--accent)}
+.tier-card.premium{border-color:var(--accent)}.tier-card .plan-badge{position:static}
 .tier-card.cur{box-shadow:0 0 0 3px var(--teal) inset}
 .tier-card .prem-list{margin:4px 0}
 .pass-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
@@ -870,7 +870,15 @@ input[type=number],input[type=email],input[type=password]{font:inherit;font-weig
 .tvm .pic-frame{width:min(62vh,700px)}.tvm .pic-emo{font-size:min(30vh,320px)}
 .tvm .hx-wrap{--w:min(9.5vh,96px)}.tvm .hx-wrap[style*="--n"]:not(.n4):not(.n5){--w:min(calc(62vh/(var(--n)*.86)),96px)}.tvm .hx-wrap.n4{--w:min(11vh,110px)}
 .hf-tv{display:flex;flex-direction:column;align-items:center;gap:12px}.hf-tvrow{display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:center}.hf-teams.tv{font-size:22px;width:100%}
-.tvm .wr-svg{width:min(78vh,760px)}.wr-legend.tv{font-size:20px}
+.tvm .wr-svg{width:min(100%,calc(100vh - 250px))}
+/* TV: a board has the full width to work with, then is sized by the screen's height so nothing falls below the edge */
+.tvm .game .gboard{width:100%}
+.tvm .game .gboard.nums{width:calc((100vh - 220px)*.98)}.tvm .ncell{font-size:7vh}
+.tvm .game .gboard.pairs{width:calc((100vh - 220px)*.74)}.tvm .game .gboard.pairs[data-n="24"]{width:calc((100vh - 220px)*1.08)}.tvm .game .gboard.pairs[data-n="40"]{width:calc((100vh - 220px)*1.14)}.tvm .card .fc{font-size:7.5vh!important}
+.tvm .game:has(.stones){display:grid;grid-template-columns:1fr auto;align-content:start}.tvm .game:has(.stones)>:not(.gboard,.gfoot){grid-column:1/-1}.tvm .game:has(.stones)>.gfoot{align-self:center}
+.tvm .game .gboard.stones{width:calc((100vh - 230px)*.84)}
+.tvm .ch-board,.tvm .dr-board,.tvm .sl-svg,.tvm .lu-svg{width:min(100%,62vh)}.tvm .ch-pc{font-size:6.6vh}.tvm .dr-p{font-size:4.6vh}.tvm .ch-caps .ch-pc{font-size:22px}
+.tvm .c4-board{width:min(100%,68vh)}.tvm .bgv{max-width:min(100%,85vh)}.tvm .bk-svg{width:100%}.wr-legend.tv{font-size:20px}
 .rx-times.tv{max-width:700px;margin:10px auto;font-size:20px}
 .tvm .dopt{font-size:1.2em}.tvm .dq{font-size:clamp(22px,3vw,40px)}
 .sd-riv{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:4px 0 6px;font-size:13px}.sd-riv span{background:var(--surface);border-radius:999px;padding:3px 10px}.sd-riv i{font-style:normal;margin-inline-end:4px}
@@ -1233,7 +1241,7 @@ ct_title:['بياناتي','My details'],ct_why:['نستخدمها لحفظ حس
 back:['رجوع','Back'],quit:['إنهاء المباراة','Leave match'],quitQ:['هل تريد مغادرة المباراة؟ لن تُحتسب النتيجة.','Leave the match? The result will not count.'],cancel:['إلغاء','Cancel'],ok:['تم','OK'],
 howTo:['طريقة اللعب','How to play'],mode:['نمط اللعب','Mode'],difficulty:['الصعوبة','Difficulty'],
 m_solo:['فردي','Solo'],m_soloD:['ضد الوقت وأفضل نتيجة','Beat the clock and your best'],
-m_local:['على نفس الجهاز','Same device'],m_localD:['2 إلى 4 لاعبين بالتناوب','2–4 players take turns'],
+m_local:['على نفس الجهاز','Same device'],m_localD:['2 إلى 4 لاعبين بالتناوب','2–4 players take turns'],m_localD2:['لاعبان بالتناوب','2 players take turns'],m_localDn:['{0} إلى {1} لاعبين بالتناوب','{0}–{1} players take turns'],lu_full:['4 أحجار','4 tokens'],lu_quick:['سريعة · حجران','Quick · 2 tokens'],
 m_friends:['غرفة أصدقاء','Friends room'],m_friendsD:['كود، رابط، أو قائمة أصدقائك','Code, link or friends list'],
 m_online:['أونلاين','Online'],m_onlineD:['مطابقة سريعة مع لاعبين','Quick match with players'],
 players:['اللاعبون','Players'],playerN:['لاعب {0}','Player {0}'],nPlayers:['{0} لاعبين','{0} players'],
@@ -1358,7 +1366,7 @@ sec_deceit:['خداع','Deception'],sec_deceitD:['اكتشف الحقيقة وا
 g_quiz:['أسئلة','Quiz'],g_quizD:['أسئلة بخيارات، والأسرع يكسب أكثر.','Multiple choice; faster answers earn more.'],
 g_sudoku:['سودوكو الأسرع','Speed Sudoku'],g_sudokuD:['نفس اللوحة للجميع، والأسرع يفوز.','Same board for everyone; fastest wins.'],
 g_deceit:['خداع','Deception'],g_deceitD:['اكتب كذبة مقنعة واكتشف الحقيقة.','Write a convincing lie, find the truth.'],
-r_quiz:[['كل جولة 36 سؤالاً، ولكل سؤال 20 ثانية. اختر فئة أو أكثر.','الإجابة الصحيحة 10 نقاط + نقطة لكل ثانية متبقية (أجبت والعدّاد على 19 = 29 نقطة).','بعض الأسئلة بنقاط مضاعفة ×2.','مكافآت: كل 6 إجابات صحيحة +3، وعند الإجابة الصحيحة العاشرة +5، والعشرين +10.','في الغرفة أو على التلفاز: السؤال نفسه للجميع في الوقت نفسه، وبعد كل سؤال يظهر الترتيب.'],['36 questions per round, 20 seconds each. Pick one or more categories.','A correct answer is 10 points + 1 per second left (answer with 19 left = 29).','Some questions are worth double ×2.','Bonuses: every 6 correct answers +3, the 10th correct +5, the 20th +10.','In a room or on a TV: everyone gets the same question at the same time, with standings after each one.']],
+r_quiz:[['كل جولة 30 سؤالاً (أو 40 مع Premium)، ولكل سؤال 20 ثانية. اختر فئة أو أكثر.','الإجابة الصحيحة 10 نقاط + نقطة لكل ثانية متبقية (أجبت والعدّاد على 19 = 29 نقطة).','بعض الأسئلة بنقاط مضاعفة ×2.','مكافآت: كل 6 إجابات صحيحة +3، وعند الإجابة الصحيحة العاشرة +5، والعشرين +10.','في الغرفة أو على التلفاز: السؤال نفسه للجميع في الوقت نفسه، وبعد كل سؤال يظهر الترتيب.'],['30 questions per round (or 40 with Premium), 20 seconds each. Pick one or more categories.','A correct answer is 10 points + 1 per second left (answer with 19 left = 29).','Some questions are worth double ×2.','Bonuses: every 6 correct answers +3, the 10th correct +5, the 20th +10.','In a room or on a TV: everyone gets the same question at the same time, with standings after each one.']],
 r_sudoku:[['املأ الشبكة بحيث يحتوي كل صف وعمود ومربع 3×3 على الأرقام من 1 إلى 9.','اختر خانة ثم رقماً.','كل خطأ يضيف 15 ثانية إلى وقتك.','مع الأصدقاء: نفس اللوحة للجميع، وأقل وقت يفوز.'],['Fill the grid so every row, column and 3×3 box holds 1 to 9.','Pick a cell, then a number.','Each mistake adds 15 seconds to your time.','With friends: same board for all; lowest time wins.']],
 r_deceit:[['يظهر سؤال بإجابة غريبة لكنها حقيقية.','مع الأصدقاء: يكتب كل لاعب إجابة مخادعة، ثم تظهر كل الإجابات مختلطة مع الحقيقة.','اختيار الإجابة الصحيحة = 3 نقاط، واختيار كذبة = 0.','كل لاعب يختار كذبتك = نقطة لك.','وحدك: اكتشف الحقيقة بين إجابات مخادعة جاهزة.'],['A question with a strange but true answer.','With friends: each player writes a fake answer, then all answers appear mixed with the truth.','Picking the true answer = 3 points; picking a lie = 0.','Every player who picks your lie = 1 point for you.','Solo: find the truth among ready-made fake answers.']],
 nQ:['{0} أسئلة','{0} questions'],nRounds:['{0} جولات','{0} rounds'],nRoundsM:['{0} جولة','{0} rounds'],category:['الفئة','Category'],allCats:['الكل','All'],
@@ -2779,6 +2787,7 @@ SCREENS.games=function(p){
   bindGameCards(p.mode);
 };
 
+const LOCAL_N={truth:[2,3,4,6,8,10],spy:[3,4,5,6,7,8],clock:[2,3,4,5,6,8,10]};   // players on one device (others: 2–4)
 SCREENS.setup=function(p){
   const g=GAME(p.game);
   const MODES=g.modes||['solo','local','friends','online'];
@@ -2788,15 +2797,16 @@ SCREENS.setup=function(p){
     app.innerHTML=head(t('g_'+g.id),GAMES.filter(x=>x.sec===g.sec).length>1?'games':'home')+`<div class="stack">
     <div class="setup-art" style="--tint:${TINT[g.id]}">${gameArt(g.id)}</div>
     <div class="panel"><h3 style="margin-bottom:8px">${t('howTo')}</h3><ul class="rules">${t('r_'+g.id).map(r=>`<li>${r}</li>`).join('')}</ul></div>
-    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.id==='mafia'?'mf_mode':g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${t(g.id==='mafia'?'mf_modeD':g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):g.id==='huroof'&&m==='teams'?'hf_teamsD':'m_'+m+'D')}</span></button>`).join('')}</div></div>
+    <div class="panel stack"><div><h3 style="margin-bottom:8px">${t('mode')}</h3><div class="modes">${MODES.map(m=>`<button class="mode ${st.mode===m?'on':''}" data-mode="${m}"><b>${t(g.id==='mafia'?'mf_mode':g.bg&&m==='solo'?'m_cpu':'m_'+m)}${modeLocked(m,g)?lockTag():''}</b><span>${m==='local'&&g.bg2?t('m_localD2'):m==='local'&&LOCAL_N[g.id]?t('m_localDn',LOCAL_N[g.id][0],LOCAL_N[g.id].slice(-1)[0]):t(g.id==='mafia'?'mf_modeD':g.bg&&m==='solo'?(g.bg2?'m_cpuD':'m_cpu'):g.id==='huroof'&&m==='teams'?'hf_teamsD':'m_'+m+'D')}</span></button>`).join('')}</div></div>
       ${(g.id==='quiz'||g.id==='deceit'||g.sec==='speed'||g.id==='huroof'||g.id==='hhj'||['map','survive','spy','blocks'].includes(g.id))&&(st.mode==='friends'||st.mode==='tv')?`<p class="note">${t('qzCapNote',arN(roomCap(g.id),'لاعبين','لاعباً','players'))}${tierOf()==='premium'?'':' · '+t(g.id==='clock'?'capUpPk':'capUp')}</p>`:''}
-      ${g.diffs.length<2?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
+      ${st.mode==='local'&&g.id==='ludo'?`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${[[0,'lu_full'],[3,'lu_quick']].map(([i,k])=>`<button class="chip ${g.diffs[st.diff].tok===g.diffs[i].tok?'on':''}" data-diff="${i}">${t(k)}</button>`).join('')}</div></div>`
+        :g.diffs.length<2||(st.mode==='local'&&(g.bg2||g.id==='snakes'))||(st.mode==='online'&&g.bg2)?'':`<div><h3 style="margin-bottom:8px">${t('difficulty')}</h3><div class="chips">${g.diffs.map((d,i)=>`<button class="chip ${st.diff===i?'on':''}" data-diff="${i}">${dlabel(d)}${diffLocked(g,d)?lockTag():''}</button>`).join('')}</div></div>`}
       ${g.id==='pairs'?`<div><h3 style="margin-bottom:8px">${t('imageSet')}</h3><div class="chips">${(CONTENT.psets||[]).filter(x=>x[3]&&x[3].length>=4).map(x=>`<button class="chip ${st.set===x[0]?'on':''}" data-set="${esc(x[0])}"><img src="${esc(x[3][0])}" alt="" class="chip-img"> ${esc(L()?x[2]||x[1]:x[1])}</button>`).join('')}${Object.keys(PAIR_SETS).filter(k=>!(((CONTENT.off||{}).psets)||[]).includes(k)).map(s=>`<button class="chip ${st.set===s?'on':''}" data-set="${s}">${splitEmoji(PAIR_SETS[s])[0]} ${t('set_'+s)}</button>`).join('')}</div>
         <div class="toggle" style="border:0;padding-bottom:0"><span>${t('extraTurn')}</span><button class="sw ${settings.extraTurn?'on':''}" id="xt" aria-pressed="${settings.extraTurn}" aria-label="${t('extraTurn')}"></button></div></div>`:''}
       ${g.id==='quiz'?`<div><h3 style="margin-bottom:8px">${t('qt_title')}</h3><div class="chips">${QTYPES.map(k=>`<button class="chip ${st.qts.includes(k)?'on':''}" data-qt="${k}">${t('qt_'+k)}${qtLocked(k)?lockTag():''}</button>`).join('')}</div></div>`:''}
       ${(g.id==='quiz'||g.id==='deceit'||g.id==='pic'||g.id==='clock'||g.id==='survive')?`<div><h3 style="margin-bottom:2px">${t('category')}</h3><p class="small muted" style="margin:0 0 8px">${t('catsPick')}</p><div class="chips"><button class="chip ${!st.cats.length&&!st.uset?'on':''}" data-cat="all">${t('allCats')}</button>${(g.id==='pic'||g.id==='clock'?picCats():playCats(g.id==='survive'?'quiz':g.id)).map(c=>`<button class="chip ${st.cats.includes(c)?'on':''}" data-cat="${esc(c)}">${catImg(c)?`<img src="${esc(catImg(c))}" alt="" class="chip-img">`:''}${esc(catLabel(c))}${catLocked(c)?lockTag():''}${catDone(g.id,c)?`<span class="small muted"> · ${t('catDone')}</span>`:''}</button>`).join('')}</div></div>
       ${g.id==='pic'||g.id==='clock'||g.id==='survive'?'':`<div><div class="row between" style="margin-bottom:8px"><h3>${t('us_mine')}</h3><button class="btn ghost sm" data-go="sets" data-p='{"kind":"${g.id}"}'>${t('us_manage')}</button></div>${usets(g.id).length||xsets(g.id).length?`<div class="chips">${usets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">⭐ ${esc(x.name)} · ${x.qs.length}</button>`).join('')}${xsets(g.id).map(x=>`<button class="chip ${st.uset===x.id?'on':''}" data-uset="${x.id}">🌐 ${esc(x.name)} · ${x.qs.length}</button>`).join('')}</div>`:`<p class="small muted">${t('us_none')}</p>`}<button class="btn ghost sm" style="margin-top:8px" data-go="psets" data-p='{"kind":"${g.id}"}'>🌐 ${t('ps_title')}</button></div>`}`:''}
-      ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.bg2?[2]:g.id==='truth'?[2,3,4,6,8,10]:g.id==='spy'?[3,4,5,6,7,8]:g.id==='clock'?[2,3,4,5,6,8,10]:[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
+      ${st.mode==='local'?`<div><h3 style="margin-bottom:8px">${t('players')}</h3><div class="seg" style="margin-bottom:10px">${(g.bg2?[2]:LOCAL_N[g.id]||[2,3,4]).map(n=>`<button data-count="${n}" class="${st.count===n?'on':''}">${t('nPlayers',n)}${g.id==='clock'&&n>pckCap()?lockTag():''}</button>`).join('')}</div>
         <div class="stack" style="gap:8px"><input type="text" value="${esc(profile.name)}" disabled aria-label="${t('playerN',1)}">${[...Array(st.count-1)].map((_,i)=>`<input type="text" id="pn${i}" maxlength="14" placeholder="${t('playerN',i+2)}" value="${esc(st.names[i])}" data-ni="${i}">`).join('')}</div></div>`:''}
       ${st.mode==='online'&&!g.bg?`<div><h3 style="margin-bottom:8px">${t('matchSize')}</h3><div class="seg">${[2,3,4].map(n=>`<button data-size="${n}" class="${st.size===n?'on':''}">${t('nPlayers',n)}</button>`).join('')}</div></div>`:''}
       ${g.id==='feud'&&st.mode!=='teams'?`<div><h3 style="margin-bottom:8px">${t('fd_play')}</h3><div class="chips">${['solo','teams'].map(k=>`<button class="chip ${st.fdt===k?'on':''}" data-fdt="${k}">${t(k==='solo'?'fd_solo':'fd_teams2')}</button>`).join('')}</div></div>`:''}
@@ -3161,7 +3171,7 @@ function startMatch(cfg){
 }
 const alive=id=>M&&M.id===id&&M.alive;
 function gameShell(){
-  app.innerHTML=`<section class="game"><header class="gtop"><button class="icon-btn" id="gquit" aria-label="${t('quit')}">${ic('x')}</button><div class="gtitle">${t('g_'+M.g.id)} <span class="small muted">· ${dlabel(M.diff)}</span></div><div class="gtimer" id="gtimer">00:00</div></header>
+  app.innerHTML=`<section class="game"><header class="gtop"><button class="icon-btn" id="gquit" aria-label="${t('quit')}">${ic('x')}</button><div class="gtitle">${t('g_'+M.g.id)} <span class="small muted">· ${M.mode==='local'&&M.g.bg?t('nPlayers',M.players.length)+(M.diff.tok===2?' · '+t('lu_quick'):''):dlabel(M.diff)}</span></div><div class="gtimer" id="gtimer">00:00</div></header>
   <div class="pbar" id="pbar"></div><div class="gstatus" id="gstatus" aria-live="polite"></div><div class="gboard" id="gboard"></div><div class="gfoot" id="gfoot"></div></section>`;
   $('#gquit').onclick=async()=>{if(await confirmBox(t('quitQ'),t('quit'))){M.alive=false;clearInterval(M.tid);if(M.net)NET.leave();go('home')}};
   const id=M.id;clearInterval(M.tid);M.tid=setInterval(()=>{if(!alive(id)){clearInterval(M.tid);return}const s=Math.floor((Date.now()-M.t0)/1000),el=$('#gtimer');if(el)el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
@@ -4058,7 +4068,7 @@ async function gHhjLive(){
   const tv=!!M.tvHost,me=tv?null:NET.pid,name=pid=>pid===me?t('youTag'):esc((who[pid]||{}).nm||'?');
   const send=(key,val)=>bzSend(g,key,val),isJudge=()=>NET.isHost;
   return bzLive(g,t('g_hhj'),(st,v)=>{const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
-    const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('hj_round',st.r+1,st.n);
+    const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('hj_round',st.r+1,st.n);
     const jtag=isJudge()?`<p class="hj-judge">⚖ ${t('hj_youJudge')}</p>`:'';
     if(st.ph==='w'){
       if(tv){const dl=performance.now()+st.left;v.innerHTML=`<div class="hj tv"><div class="hj-top"><div class="hj-letter big">${esc(st.L)}</div><div class="hj-time tnum" id="hjt">${fmtClock(st.left)}</div></div><p class="hj-sub">${t('hj_tvWrite')}</p></div>`;
@@ -5352,7 +5362,7 @@ const doPlayable=(s,seat)=>s.hands[seat].filter(id=>doFits(s,id).length);
 function doRoundEnd(s,w,blocked){const pts=s.hands.reduce((x,h,i)=>i===w?x:x+doPips(h),0);s.sc[w]+=pts;s.res={w,pts,blocked,hands:s.hands.map(h=>h.slice())};s.ph='round';s.turn=w;
   if(s.sc[w]>=s.target){s.over=true;s.win=w}}
 function doApply(s,seat,m,R){if(s.over||seat!==s.turn||!m)return false;
-  if(s.ph==='round'&&m.t==='next'){doDeal(s,R);s.turn=s.res?s.res.w:0;s.k++;s.last={seat,t:'next'};return true}
+  if(s.ph==='round'&&m.t==='next'){const w=s.res?s.res.w:seat;doDeal(s,R);s.turn=w;s.k++;s.last={seat,t:'next'};return true}
   if(s.ph!=='play')return false;
   if(m.t==='play'){const id=m.id|0;if(!s.hands[seat].includes(id))return false;const fits=doFits(s,id),side=fits.includes(m.side)?m.side:fits[0];if(!side)return false;
     const [a,b]=DOM[id];if(!s.chain.length){s.chain.push({id,a,b});s.L=a;s.R=b}
@@ -5383,7 +5393,7 @@ const BGE={c4:{init:c4Init,apply:c4Apply,bot:c4Bot,order:c4Order,T:30},chess:{in
 /* ========= BOARD GAMES: screens =========
    bgView draws the players strip, the message line and the game's own board (BGV[g].draw). act(move) is given only when it is
    this phone's turn. BGU keeps what the player has tapped (selected piece, path…) until the state moves on. */
-const BGU={k:-1,g:'',sel:null,path:[],promo:null,pick:null};
+const BGU={vt:0,k:-1,g:'',sel:null,path:[],promo:null,pick:null};
 /* moves are replayed: dama hops square by square and each taken piece goes one at a time; chess pieces slide; snakes & ladders and
    ludo tokens walk square by square. BGA.until tells the computer (and the live host) to wait for the animation to finish. */
 const BGA={key:'',tok:0,until:0};
@@ -5402,21 +5412,25 @@ const BGC4=['#E5484D','#F2C200'],BGLU=['#E5484D','#22B573','#F2C200','#3E7BFA'];
 setInterval(()=>$$('.bg-clk[data-end]').forEach(e=>{const left=Math.max(0,Math.ceil((+e.dataset.end-Date.now())/1000));e.textContent=left;e.classList.toggle('low',left<=5)}),500);
 function bgView(v,s,me,act,ui){ui={...(ui||{})};const V=BGV[s.g];if(BGU.k!==s.k||BGU.g!==s.g){BGU.k=s.k;BGU.g=s.g;BGU.sel=null;BGU.path=[];BGU.promo=null;BGU.pick=null}
   const akey=s.g+':'+s.k+':'+(s.round||0);
-  if(BGA.key===akey&&BGA.until>Date.now()){clearTimeout(BGA.defer);BGA.defer=setTimeout(()=>bgView(v,s,me,act,ui),BGA.until-Date.now()+40);return}  // same move still playing: draw when it ends
+  if(BGA.key===akey&&BGA.until>Date.now()){clearTimeout(BGA.defer);if(ui.T&&!ui.end)ui.end=Date.now()+ui.T*1000;BGA.defer=setTimeout(()=>bgView(v,s,me,act,ui),BGA.until-Date.now()+40);return}  // same move still playing: draw when it ends
   if(BGA.key!==akey){clearTimeout(BGA.defer);BGA.tok++;BGA.until=0;BGA.key=akey;ui.anim=!!s.last}
+  if(ui.T&&!ui.end)ui.end=Date.now()+ui.T*1000;
   const myTurn=!!act&&!s.over&&s.turn===me;
   const head=`<div class="bg-pls">${s.seats.map((x,i)=>`<div class="bg-pl ${s.turn===i&&!s.over?'on':''} ${s.win===i?'won':''}" style="--pc:${V.col(s,i)}"><i class="bg-dot"></i><span class="bg-av">${esc(x.av||'🙂')}</span><b dir="auto">${bgName(s,i,me)}</b>${V.stat?`<span class="tnum bg-st">${V.stat(s,i)}</span>`:''}</div>`).join('')}</div>`;
   let msg;if(s.over)msg=s.win<0?(V.drawTxt?V.drawTxt(s):t('bg_draw')):s.win===me&&me>=0?t('bg_youWin'):t('bg_wins',bgName(s,s.win,me));
   else if(myTurn)msg=V.prompt?V.prompt(s,me):t('bg_yourTurn');
   else msg=t('bg_turnOf',bgName(s,s.turn,me));
-  const clk=ui.T&&!s.over&&!(s.seats[s.turn]||{}).bot?`<b class="bg-clk tnum" data-end="${Date.now()+ui.T*1000}">${ui.T}</b>`:'';
+  const clk=ui.T&&!s.over&&!(s.seats[s.turn]||{}).bot?`<b class="bg-clk tnum" data-end="${ui.end}">${Math.max(0,Math.ceil((ui.end-Date.now())/1000))}</b>`:'';
   const ev=V.ev?V.ev(s,me):'';
   const shell=v.querySelector(':scope > .bgv');
   if(!shell||shell.dataset.g!==s.g)v.innerHTML=`<div class="bgv bgv-${s.g}" data-g="${s.g}"><div class="bg-top"></div><p class="bg-msg"></p><p class="bg-ev"></p><div class="bg-board" dir="ltr"></div><div class="bg-ctl"></div></div>`;
   const root=v.querySelector(':scope > .bgv');
   setHTML($('.bg-top',root),head);const m=$('.bg-msg',root);m.className='bg-msg'+(myTurn?' mine':'')+(s.over?' over':'');m.innerHTML=`<span>${msg}</span>${clk}`;
   setHTML($('.bg-ev',root),ev||'&nbsp;');
-  const redraw=()=>bgView(v,s,me,act,ui);
+  /* a tap only repaints: no replay of the last move, no turn sound, and the clock keeps running. Squares are reused between
+     paints, so handlers left from an earlier turn are removed first (they would bring that turn's board back) */
+  $$('.bg-board [data-sq],.bg-board [data-c],.bg-board [data-tk],.bg-board [data-pt]',root).forEach(e=>e.onclick=null);
+  const vt=++BGU.vt,redraw=()=>{if(vt===BGU.vt)bgView(v,s,me,act,{...ui,anim:false,fresh:false})};
   V.draw($('.bg-board',root),$('.bg-ctl',root),s,me,myTurn?act:null,ui,redraw);
   if(ui.fresh){if(myTurn)sfx('turn');else if(!s.over)sfx('tap')}}
 
@@ -5430,7 +5444,7 @@ function chDraw(box,ctl,s,me,act,ui,redraw){const flip=me===1&&!ui.local,p=chPos
   const targets=BGU.sel!=null?legal.filter(m=>m.f===BGU.sel):[];
   const kingSq=s.check?s.b.indexOf(s.turn===0?'K':'k'):-1;
   let h='';for(let vis=0;vis<64;vis++){const i=flip?63-vis:vis,r=i>>3,c=i&7,pc=s.b[i],tg=targets.find(m=>m.t===i);
-    const cls=['ch-sq',(r+c)%2?'dk':'lt',s.last&&(s.last.f===i||s.last.t===i)?'last':'',BGU.sel===i?'sel':'',i===kingSq?'chk':'',tg?(pc!=='.'?'cap':'dot'):'',act&&mineAt(i)&&legal.some(m=>m.f===i)?'can':''].join(' ');
+    const cls=['ch-sq',(r+c)%2?'dk':'lt',s.last&&(s.last.f===i||s.last.t===i)?'last':'',BGU.sel===i?'sel':'',i===kingSq?'chk':'',tg?(pc!=='.'?'cap':'mv-to'):'',act&&mineAt(i)&&legal.some(m=>m.f===i)?'can':''].join(' ');
     const lab=(vis%8===0?`<i class="ch-rk">${chRank(i)}</i>`:'')+(vis>=56?`<i class="ch-fl">${chFile(i)}</i>`:'');
     let pcH=pc!=='.'?chGlyph(pc):'';
     if(ui.anim&&s.last&&s.last.t===i&&pc!=='.'){const vf=flip?63-s.last.f:s.last.f;pcH=`<span class="ch-mv" style="--dx:${(vf&7)-(vis&7)};--dy:${(vf>>3)-(vis>>3)}">${pcH}</span>`}
@@ -5458,7 +5472,7 @@ function drPaint(box,ctl,s,me,act,ui,redraw,fr){const flip=me===1&&!ui.local,ck=
   const gone=new Set(path.length>1?(cand[0]||{c:[]}).c.slice(0,path.length-1):[]);
   const lastSet=new Set(!fr&&s.last?s.last.p:[]),lastCap=new Set(fr?fr.gone:s.last?s.last.c:[]);
   let h='';for(let vis=0;vis<64;vis++){const i=flip?63-vis:vis,r=i>>3,c=i&7,x=B[i],play=!ck||(r+c)%2===1;
-    const cls=['dr-sq',play?'pl':'off',lastSet.has(i)?'last':'',starts.includes(i)?'can':'',path[0]===i?'sel':'',path.slice(1).includes(i)?'via':'',next.includes(i)?'dot':'',lastCap.has(i)&&!x?'took':'',fr&&fr.at===i?'hop':''].join(' ');
+    const cls=['dr-sq',play?'pl':'off',lastSet.has(i)?'last':'',starts.includes(i)?'can':'',path[0]===i?'sel':'',path.slice(1).includes(i)?'via':'',next.includes(i)?'mv-to':'',lastCap.has(i)&&!x?'took':'',fr&&fr.at===i?'hop':''].join(' ');
     h+=`<button class="${cls}" data-sq="${i}" ${act?'':'tabindex="-1"'}>${x?`<span class="dr-p ${x>0?'a':'b'} ${Math.abs(x)===2?'k':''} ${gone.has(i)?'gone':''}">${Math.abs(x)===2?'♛':''}</span>`:''}</button>`}
   morphHTML(box,`<div class="dr-board ${ck?'ck':'tr'}">${h}</div>`);
   const cnt=seat=>B.filter(x=>seat===0?x>0:x<0).length;
@@ -5498,7 +5512,7 @@ function slDraw(box,ctl,s,me,act,ui){const l=s.last;
   if(ui&&ui.anim&&l&&l.d){const path=[];let p=l.from,dir=1;for(let k=0;k<l.d;k++){if(p===100)dir=-1;p+=dir;path.push(p)}if(l.via)path.push(l.to);
     bgPlay(path.map((v,k)=>({v,slide:l.via&&k===path.length-1})),f=>{const pos=s.pos.slice();pos[l.seat]=f.v;slPaint(box,ctl,s,me,null,pos,f.slide);sfx(f.slide?(l.via==='l'?'good':'bad'):'tick')},path.map((_,k)=>l.via&&k===path.length-1?650:170),()=>slPaint(box,ctl,s,me,act,s.pos,false));return}
   slPaint(box,ctl,s,me,act,s.pos,false)}
-function slPaint(box,ctl,s,me,act,POS,slide){let cells='';for(let n=1;n<=100;n++){const [x,y]=slXY(n);cells+=`<rect x="${x-.5}" y="${y-.5}" width="1" height="1" class="sl-c ${(Math.floor((n-1)/10)+n)%2?'a':'b'}"/><text x="${x-.42}" y="${y-.2}" class="sl-n">${n}</text>`}
+function slPaint(box,ctl,s,me,act,POS,slide){let cells='';for(let n=1;n<=100;n++){const [x,y]=slXY(n);cells+=`<rect x="${x-.5}" y="${y-.5}" width="1" height="1" class="sl-c ${(Math.floor(x)+Math.floor(y))%2?'a':'b'}"/><text x="${x-.42}" y="${y-.2}" class="sl-n">${n}</text>`}
   const toks=POS.map((p,i)=>{const [x,y]=p?slXY(p):[-.2,9.5],o=[[-.2,-.18],[.2,-.18],[-.2,.2],[.2,.2]][i];return`<g class="sl-tk ${s.turn===i&&!s.over?'on':''} ${slide&&s.last&&s.last.seat===i?'slide':''}" style="transform:translate(${x+o[0]}px,${y+o[1]}px)"><circle r=".27" fill="${BGLU[i]}"/></g>`}).join('');
   morphHTML(box,`<svg class="sl-svg" viewBox="-.6 -.1 10.7 10.2">${cells}${SL_ART}${toks}</svg>`);
   ctl.innerHTML=`<div class="bg-dice">${dieHtml(s.dice,'big')}${rollBtn(act)}</div>`;
@@ -5516,7 +5530,7 @@ function luXY(s,seat,i){const col=s.col[seat],r=s.tok[seat][i];
 const LU_BOARD=(()=>{let o='<rect x="0" y="0" width="15" height="15" rx=".4" class="lu-bg"/>';
   LU_BASE.forEach(([x,y],c)=>{o+=`<rect x="${x+.1}" y="${y+.1}" width="5.8" height="5.8" rx=".5" fill="${BGLU[c]}"/><rect x="${x+.9}" y="${y+.9}" width="4.2" height="4.2" rx=".4" class="lu-in"/>`;
     [[2,2],[4,2],[2,4],[4,4]].forEach(([a,b])=>o+=`<circle cx="${x+a}" cy="${y+b}" r=".55" fill="${BGLU[c]}" opacity=".35"/>`)});
-  LU_TRK.forEach(([x,y],i)=>{const st=[0,13,26,39].indexOf(i);o+=`<rect x="${x+.04}" y="${y+.04}" width=".92" height=".92" rx=".12" class="lu-cell" ${st>=0?`fill="${BGLU[st]}"`:''}/>`;
+  LU_TRK.forEach(([x,y],i)=>{const st=[0,13,26,39].indexOf(i);o+=`<rect x="${x+.04}" y="${y+.04}" width=".92" height=".92" rx=".12" class="lu-cell" ${st>=0?`style="fill:${BGLU[st]}"`:''}/>`;
     if([8,21,34,47].includes(i))o+=`<text x="${x+.5}" y="${y+.72}" class="lu-star">★</text>`});
   LU_HC.forEach(([x0,y0,dx,dy],c)=>{for(let k=0;k<5;k++)o+=`<rect x="${x0+dx*k+.04}" y="${y0+dy*k+.04}" width=".92" height=".92" rx=".12" fill="${BGLU[c]}" opacity=".85"/>`});
   o+=`<polygon points="6,6 7.5,7.5 6,9" fill="${BGLU[0]}"/><polygon points="6,6 9,6 7.5,7.5" fill="${BGLU[1]}"/><polygon points="9,6 9,9 7.5,7.5" fill="${BGLU[2]}"/><polygon points="6,9 9,9 7.5,7.5" fill="${BGLU[3]}"/>`;
@@ -5608,7 +5622,7 @@ const BGV={
    Live room: the host's phone runs bgDirect (like UNO), every phone draws the state it publishes and sends its own move;
    an empty seat, a player who left or ran out of time is played by the computer. */
 const BG2=['chess','dama','checkers','c4','backgammon'],BG_PLUS=['ludo','backgammon','domino'];
-const bgSeats=(g,d)=>BG2.includes(g.id)?2:(d&&d.n)||2;
+const bgSeats=(g,d,joined)=>BG2.includes(g.id)?2:Math.min(4,Math.max((d&&d.n)||2,joined||0));   // joined: players in the room; nobody is left watching
 async function gBoard(gid){
   if(M.net)return gBoardLive(gid);
   const id=M.id,d=M.diff,e=BGE[gid],local=M.cfg.mode==='local',lvl=d.lvl!=null?d.lvl:1;
@@ -5635,7 +5649,7 @@ async function gBoard(gid){
 function bgLiveSeats(g,n){const seats=g.order.slice(0,n).map(h=>({nm:String(h.nm||'?').slice(0,16),av:h.av||'🙂',pid:h.pid}));
   let k=0;while(seats.length<Math.max(2,n)){k++;seats.push({nm:n>2?t('f4_cpu',k):t('hf_cpu'),av:['🤖','🦾','👾'][(k-1)%3],bot:true})}return seats}
 async function bgDirect(g,gid){
-  const run=++BZD.run,{live,pub,here}=bzHelpers(g,run),gm=GAME(gid),d=gm.diffs[g.cfg.diffIdx]||gm.diffs[0],e=BGE[gid],R=mulberry(g.seed),n=bgSeats(gm,d);
+  const run=++BZD.run,{live,pub,here}=bzHelpers(g,run),gm=GAME(gid),d=gm.diffs[g.cfg.diffIdx]||gm.diffs[0],e=BGE[gid],R=mulberry(g.seed),n=bgSeats(gm,d,g.order.length);
   let s=e.init(n,d,R,bgLiveSeats(g,n));
   const mvOf=pid=>{const a=pid===NET.pid?BZL.my:(NET.pres[pid]||{}).ba;return a&&a.gid===g.gid&&a.mv&&a.mv.k===s.k?a.mv.m:null};
   BZD.st=null;await sleep(1200);
@@ -5920,7 +5934,7 @@ function mindStatus(st){return`<div class="ml-status">${st.teams.map((tm,k)=>{co
 async function gMind(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>mindDirect(g),0);
   let sig='';
-  return bzLive(g,t('g_mind'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('ml_word',st.r+1,st.n);
+  return bzLive(g,t('g_mind'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('ml_word',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
     if(st.ph==='tp'){sig='';pxTeamsView(st,v,who,me,tv,!tv);return}
     const word=pxL(MIND_W[st.w]);
@@ -5971,7 +5985,7 @@ function cpBoard(st,who,me){return`<div class="px-cards">${st.teams.map((tm,k)=>
     ${st.match?`<div class="cp-verdict">${ok?'✓ +'+PX.CP_PTS:'✗'}</div>`:''}</div>`}).join('')}</div>`}
 async function gCouple(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>cpDirect(g),0);
-  return bzLive(g,t('g_couple'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+  return bzLive(g,t('g_couple'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('qOf',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
     if(st.ph==='tp'){pxTeamsView(st,v,who,me,tv,!tv);return}
     const q=CP_Q[st.q],k=pxTeamOf(st.teams,me),seat=k>=0?st.teams[k].indexOf(me):-1,mine=seat>=0&&((seat===0)===(st.ab==='h'));
@@ -6047,7 +6061,7 @@ async function tdDirect(g){
   if(D.live())D.pub({ph:'e',lb:pxLb(ps).map(r=>[...r,r[1],o.tdm==='cpu'?t('td_doneN',r[1]):'🎉'])})}
 async function gTruthLive(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>tdDirect(g),0);
-  return bzLive(g,t('g_truth'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('td_turnN',st.r+1,st.n);
+  return bzLive(g,t('g_truth'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('td_turnN',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
     if(st.ph==='a'){const q=pxL(TD_TRUTH[st.q]);
       v.innerHTML=`<div class="px ${tv?'px-wide':''}">${tdCard('t',st.q,0,'')}<p class="px-sub">${t('td_secretHow')}</p>
@@ -6093,7 +6107,7 @@ const fdTeams=st=>st.teams?`<div class="ml-status">${st.teams.map((tm,k)=>`<span
 async function gFeudLive(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>fdDirect(g),0);
   let curR=-1;const mine=[];
-  return bzLive(g,t('g_feud'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+  return bzLive(g,t('g_feud'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('qOf',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];
     if(st.ph==='tp'){pxTeamsView(st,v,who,me,tv,!tv);return}
     const q=pxL(FEUD_BANK[st.q]);
@@ -6155,7 +6169,7 @@ async function rkDirect(g){
   if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
 async function gRankLive(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>rkDirect(g),0);
-  return bzLive(g,t('g_rank'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('qOf',st.r+1,st.n);
+  return bzLive(g,t('g_rank'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('qOf',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];const Q=st.Q;
     if(st.ph==='q'){v.innerHTML=`<div class="px ${tv?'px-wide':''}"><h2 class="px-q">${rkPrompt(Q)}</h2><p class="px-sub small">${t('rk_pts',rkPts(Q))}</p><p class="px-sub"><b class="tnum" id="rkclk"></b></p>
       ${tv?`<div class="rk-items tv">${Q.it.map(i=>`<div class="rk-it"><span>${esc(rkItem(Q,i))}</span></div>`).join('')}</div><p class="px-sub" id="rkcnt"></p>`:'<div id="rkpad"></div>'}</div>`;
@@ -6214,7 +6228,7 @@ async function xwDirect(g){
   if(D.live())D.pub({ph:'e',lb:pxLb(ps)})}
 async function gXword(){
   const g=NET.game,who=tvWho(g),tv=!!M.tvHost,me=tv?null:NET.pid;if(NET.isHost)setTimeout(()=>xwDirect(g),0);
-  return bzLive(g,t('g_xword'),(st,v)=>{const e=$('#qzn');if(e&&st.n)e.textContent='· '+t('xw_stage',st.r+1,st.n);
+  return bzLive(g,t('g_xword'),(st,v)=>{const e=$('#qzn');if(e&&st.n&&st.r>=0)e.textContent='· '+t('xw_stage',st.r+1,st.n);
     const sc=$('#qzme'),mi=(st.lb||[]).find(x=>x[0]===me);if(sc&&mi)sc.textContent=mi[1];const X=st.X;
     if(st.ph==='x'){
       if(tv){v.innerHTML=`<div class="px px-wide"><p class="px-sub"><b class="tnum" id="xwclk"></b></p><div class="xw-wrap tv">${xwGrid(X,[],null,false)}<div class="xw-clues">${xwClues(X,[],null)}</div></div><div class="xw-prog" id="xwprog"></div></div>`;
