@@ -399,6 +399,11 @@ table.lb tr:last-child td{border-bottom:0}
 .dr-p.a{background:radial-gradient(circle at 35% 30%,#fff,#E6DCC6);color:#B07A10}.dr-p.b{background:radial-gradient(circle at 35% 30%,#F06A6F,#B5242C);color:#FFD27A}
 .dr-sq.can .dr-p{animation:drPulse 1.2s infinite}.dr-p.gone{opacity:.3}.dr-p.mini{display:inline-block;width:14px;height:14px;vertical-align:middle}
 @keyframes drPulse{50%{transform:scale(1.08);box-shadow:0 0 0 4px rgba(255,181,71,.55)}}
+/* Turkish dama: white and black pieces, bigger board, no blinking or marked squares until a piece is picked */
+.bgv.bgv-dama{max-width:none}.bgv-dama .bg-dot,.bgv-dama .dr-p.mini{box-shadow:0 0 0 1.5px rgba(255,255,255,.65)}.dr-board.tr{width:min(100vw - 12px,74vh,680px);flex:none}
+.dr-board.tr .dr-sq.last,.dr-board.tr .dr-sq.hop{box-shadow:inset 0 0 0 1px rgba(80,50,20,.35)}.dr-board.tr .dr-sq.took::after{content:none}
+.dr-board.tr .dr-sq.can .dr-p{animation:none}.dr-board.tr .dr-p{width:80%;height:80%;font-size:min(6vw,4.4vh,36px)}
+.bgv-dama .dr-p.a{background:radial-gradient(circle at 35% 30%,#fff,#E4E2DC);color:#1B1D22}.bgv-dama .dr-p.b{background:radial-gradient(circle at 35% 30%,#54575F,#0F1013);color:#fff}
 .dr-count{display:flex;gap:18px;font-weight:700}
 /* connect four */
 .c4-board{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px;width:min(100%,58vh,480px);background:#2F6FE0;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
@@ -433,6 +438,7 @@ table.lb tr:last-child td{border-bottom:0}
 .dm-hand .dm-t{transform:scale(1.35);margin:6px 8px;cursor:pointer}.dm-hand .dm-t.dim{opacity:.4;cursor:default}.dm-hand .dm-t.ok{outline:2px solid var(--good)}.dm-hand .dm-t.sel{outline:3px solid var(--accent)}
 .dm-side{display:flex;gap:8px;align-items:center}.dm-res{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
 .qz-live .qzv{width:100%}
+.netw{margin:0;text-align:center;font-size:13px;font-weight:700;color:var(--accent);background:var(--surface);border-radius:10px;padding:6px 10px}
 .px{display:flex;flex-direction:column;gap:10px;max-width:640px;margin:0 auto;width:100%}.px.px-wide{max-width:1200px}
 .px-h{text-align:center;margin:4px 0 0;font-size:22px}.px-sub{text-align:center;margin:0;font-weight:700}.px-q{text-align:center;margin:4px 0;font-size:22px;line-height:1.4}
 .px-big{text-align:center;font-family:var(--f-display);font-size:22px;font-weight:800;background:var(--surface);border-radius:16px;padding:14px}.px-big.ok{color:var(--good)}.px-big.bad{color:var(--bad)}
@@ -1093,6 +1099,7 @@ r_domino:[['28 حجراً (دبل ستة)، 7 لكل لاعب. طابق أحد �
 bg_draw:['تعادل','Draw'],bg_youWin:['فزت! 🎉','You win! 🎉'],bg_wins:['فاز {0}','{0} wins'],bg_yourTurn:['دورك','Your turn'],bg_turnOf:['دور {0}','{0}’s turn'],bg_roll:['ارمِ النرد','Roll'],bg_rollQ:['دورك — ارمِ النرد','Your turn: roll the dice'],
 ch_your:['دورك — اختر قطعة ثم مربعاً','Your move: a piece, then a square'],ch_check:['كش! أنقذ ملكك','Check! Save your king'],ch_checkShort:['كش!','Check!'],ch_mate:['كش ملك!','Checkmate!'],ch_promo:['رقِّ الجندي إلى:','Promote to:'],
 ch_draw_stale:['تعادل: لا توجد حركة','Draw: stalemate'],ch_draw_rep:['تعادل: تكررت الوضعية 3 مرات','Draw: threefold repetition'],ch_draw_50:['تعادل: 50 نقلة بلا أكل','Draw: 50-move rule'],ch_draw_mat:['تعادل: لا قطع كافية للفوز','Draw: not enough material'],
+net_me:['📶 اتصالك ضعيف، نعيد الاتصال…','📶 Weak connection, reconnecting…'],net_peer:['📶 اتصال {0} ضعيف، ننتظر عودته…','📶 {0} has a weak connection, waiting…'],
 dr_your:['دورك — اختر حجراً','Your move: pick a piece'],dr_must:['الأكل إجباري: عليك أكل {0}','You must capture {0}'],dr_mustAny:['الأكل إجباري','You must capture'],
 c4_your:['دورك — اختر عموداً','Your move: pick a column'],
 sl_up:['{0} رمى {1} وصعد السلّم إلى {2} 🪜','{0} rolled {1} and climbed to {2} 🪜'],sl_down:['{0} رمى {1} ونزلت به الحيّة إلى {2} 🐍','{0} rolled {1}; a snake took them to {2} 🐍'],sl_moved:['{0} رمى {1} ← {2}','{0} rolled {1} → {2}'],
@@ -1685,7 +1692,7 @@ ART.unof=unoArt([['#F2C200','⟲',-16,38],['#7B3FE4','+5',0,60,'#111'],['#11A8A0
 
 ART.feud=`<svg viewBox="0 0 120 80" font-family="Baloo Bhaijaan 2,sans-serif" font-weight="800" font-size="9">${[0,1,2,3,4].flatMap(r=>[0,1].map(c=>`<rect x="${22+c*40}" y="${10+r*13}" width="36" height="10" rx="3" fill="${r<2&&c===0||r===0?'#FFB547':'#1F2E4D'}"/>`)).join('')}<text x="52" y="18" fill="#2B1900" text-anchor="end">100</text></svg>`;
 ART.chess=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3].map(c=>`<rect x="${32+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#2A3B5E':'#F4EFE3'}"/>`)).join('')}<text x="60" y="60" font-size="46" text-anchor="middle" fill="#FFB547" stroke="#17223A" stroke-width="2">♞&#xFE0E;</text></svg>`;
-ART.dama=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#9C7148':'#CFA477'}"/>`)).join('')}${[[32,19,'#C8333A'],[46,19,'#C8333A'],[74,19,'#C8333A'],[46,47,'#F4EFE3'],[60,61,'#F4EFE3'],[88,61,'#F4EFE3']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="#17223A" stroke-width="1.2"/>`).join('')}<path d="M46 33l14 0" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>`;
+ART.dama=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#9C7148':'#CFA477'}"/>`)).join('')}${[[32,19,'#15161A'],[46,19,'#15161A'],[74,19,'#15161A'],[46,47,'#FFFFFF'],[60,61,'#FFFFFF'],[88,61,'#FFFFFF']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="#17223A" stroke-width="1.2"/>`).join('')}<path d="M46 33l14 0" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>`;
 ART.checkers=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>`<rect x="${25+c*14}" y="${12+r*14}" width="14" height="14" fill="${(r+c)%2?'#2A3B5E':'#E9DFC9'}"/>`)).join('')}${[[46,19,'#C8333A'],[74,19,'#C8333A'],[60,33,'#C8333A'],[32,47,'#F4EFE3'],[46,61,'#F4EFE3'],[74,61,'#F4EFE3']].map(([x,y,f])=>`<circle cx="${x}" cy="${y}" r="5.5" fill="${f}" stroke="#17223A" stroke-width="1.2"/>`).join('')}<path d="M32 47l26-26" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 3"/></svg>`;
 ART.c4=`<svg viewBox="0 0 120 80"><rect x="26" y="10" width="68" height="60" rx="8" fill="#2F6FE0"/>${[0,1,2,3].flatMap(r=>[0,1,2,3,4].map(c=>{const f=[[3,1],[3,2],[2,2],[3,3],[2,3],[1,3],[3,4]].some(([a,b])=>a===r&&b===c)?((r+c)%2?'#F2C200':'#E5484D'):'#17223A';return`<circle cx="${36+c*12}" cy="${20+r*13}" r="4.6" fill="${f}"/>`})).join('')}</svg>`;
 ART.snakes=`<svg viewBox="0 0 120 80">${[0,1,2,3].flatMap(r=>[0,1,2,3,4,5].map(c=>`<rect x="${24+c*12}" y="${10+r*15}" width="12" height="15" fill="${(r+c)%2?'#2A3B5E':'#1F2E4D'}"/>`)).join('')}<path d="M40 64L58 18M48 66L66 20" stroke="#CFA477" stroke-width="3" stroke-linecap="round"/><path d="M44 54L62 58M47 45L65 49M51 36L69 40M54 27L72 31" stroke="#CFA477" stroke-width="2.2"/><path d="M88 16c-14 6 8 16-6 24s6 16-8 24" stroke="#35D07F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="88" cy="16" r="4.5" fill="#35D07F"/></svg>`;
@@ -2250,12 +2257,18 @@ const ACH=[
 let actx=null;
 function ac(){if(!actx){try{actx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){actx=null}}if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});return actx}
 function tone(f,d,type,v,when){const a=ac();if(!a)return;when=when||0;const o=a.createOscillator(),g=a.createGain(),t0=a.currentTime+when;o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.07,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.05)}
+/* a wooden piece set down on a wooden board: a very short filtered knock with a low body */
+function knock(f,v,when){const a=ac();if(!a)return;const t0=a.currentTime+(when||0),n=Math.floor(a.sampleRate*.05),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,6);
+  const s=a.createBufferSource(),q=a.createBiquadFilter(),g=a.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f*4.5;q.Q.value=1.2;g.gain.value=v*2.2;s.connect(q);q.connect(g);g.connect(a.destination);s.start(t0);
+  const o=a.createOscillator(),h=a.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.5,t0);o.frequency.exponentialRampToValueAtTime(f,t0+.03);h.gain.setValueAtTime(v,t0);h.gain.exponentialRampToValueAtTime(.0001,t0+.11);o.connect(h);h.connect(a.destination);o.start(t0);o.stop(t0+.13)}
 const PADF=[330,415,494,587,659,740,880,988,1109,1175,1319];
 function sfx(k,i){if(!settings.sound)return;switch(k){
 case'tap':tone(520,.06,'triangle',.05);break;case'flip':tone(380,.09,'triangle',.06);break;
 case'good':tone(660,.1,'sine',.08);tone(880,.16,'sine',.08,.08);break;case'bad':tone(220,.18,'square',.035);tone(170,.22,'square',.035,.1);break;
 case'roll':for(let j=0;j<6;j++)tone(300+j*70,.05,'triangle',.04,j*.07);break;case'turn':tone(440,.08,'sine',.05);break;
 case'win':[523,659,784,1046].forEach((f,j)=>tone(f,.25,'sine',.08,j*.12));break;case'tick':tone(880,.04,'sine',.04);break;
+case'wood':knock(210,.22);break;case'woodcap':knock(210,.22);knock(320,.16,.075);break;
 case'pad':tone(PADF[i%PADF.length],.28,'sine',.08);break;}}
 let musicTimer=null;
 function musicSync(){clearInterval(musicTimer);musicTimer=null;if(!settings.music)return;const notes=[262,294,330,392,440,523,440,392];let n=0;musicTimer=setInterval(()=>{if(document.hidden)return;tone(notes[n%8],.9,'sine',.025);if(n%4===0)tone(notes[n%8]/2,1.6,'triangle',.02);n++},620)}
@@ -2288,6 +2301,13 @@ function seedSocial(){
 }
 const nameOf=o=>NAMES[o.n%NAMES.length][L()];
 
+/* keep the screen on during a game: a phone that locks itself freezes the match for everybody */
+let wakeL=null,wakeOn=false;
+setInterval(()=>{const on=current==='game'&&!document.hidden;
+  if(CAP&&CAP.Plugins&&CAP.Plugins.KeepAwake){if(on!==wakeOn){wakeOn=on;try{CAP.Plugins.KeepAwake.set({on}).catch(()=>{})}catch(e){}}return}
+  if(!navigator.wakeLock)return;
+  if(on&&!wakeL&&!wakeOn){wakeOn=true;navigator.wakeLock.request('screen').then(l=>{wakeL=l;wakeOn=false;l.addEventListener('release',()=>{if(wakeL===l)wakeL=null})}).catch(()=>{setTimeout(()=>{wakeOn=false},20000)})}
+  else if(!on&&wakeL){const l=wakeL;wakeL=null;l.release().catch(()=>{})}},2000);
 /* ========= leaderboard data ========= */
 function lbPlayers(){const r=mulberry(77);const out=[];for(let i=0;i<70;i++){const c=COUNTRIES[Math.floor(r()*COUNTRIES.length*0.8)][0];const m=Math.floor(20+r()*900);const w=Math.floor(m*(.25+r()*.5));out.push({id:'lb'+i,u:handleOf(i+3),n:i+3,avatar:AVATARS[Math.floor(r()*AVATARS.length)],country:c,points:Math.floor(w*(14+r()*10)+m*3),matches:m,wins:w})}return out}
 const LBP=lbPlayers();
@@ -2309,7 +2329,7 @@ const myRank=scope=>lbRows(scope,'all',null,'points').find(r=>r.me).rank;
    The only thing sent is each player's own list of picks (in their presence),
    so all screens stay identical. Host starts games; nobody else has authority. */
 const NET={api:null,ok:false,pid:null,nr:null,code:null,isHost:false,peers:[],lobbyPeers:[],
-  cache:{},used:{},res:{},gone:{},waiters:[],myActs:[],game:null,lastGid:null,pending:null,autoStart:null,lobbyCfg:null,autoStartU:null,joinedAt:0,
+  cache:{},used:{},res:{},gone:{},heard:{},waiters:[],myActs:[],game:null,lastGid:null,pending:null,autoStart:null,lobbyCfg:null,autoStartU:null,joinedAt:0,
   readyP:null};
 NET.pid=store.get('pid',null);if(!NET.pid){NET.pid=Math.random().toString(36).slice(2,12);store.set('pid',NET.pid)}
 const me0=()=>({pid:NET.pid,uid:ACC.user?ACC.user.id:null,nm:profile?profile.name:'',av:profile?profile.avatar:'🙂',cc:profile?profile.country:''});
@@ -2323,13 +2343,14 @@ NET.readyP=new Promise(res=>{
     res(true)}).catch(()=>res(false));
   setTimeout(()=>res(NET.ok),11000)});
 const P=pr=>pr&&pr.presence||{};
-NET.players=()=>{const seen={};return NET.peers.filter(p=>{const x=P(p);if(!x.pid||seen[x.pid])return false;seen[x.pid]=1;return true}).map(p=>P(p)).sort((a,b)=>(a.t||0)-(b.t||0)||String(a.pid).localeCompare(b.pid))};
+/* a player who re-opened the page can be listed twice for a while: use the copy heard from last, never the dead one */
+NET.players=()=>{const best={};NET.peers.forEach(p=>{const x=P(p),b=x.pid&&best[x.pid];if(x.pid&&(!b||(!b.isMe&&(p.isMe||(p.seenAt||0)>(b.seenAt||0)))))best[x.pid]=p});return Object.values(best).map(p=>P(p)).sort((a,b)=>(a.t||0)-(b.t||0)||String(a.pid).localeCompare(b.pid))};
 NET.host=()=>NET.players().find(x=>x.host);
 NET.join=async function(code,asHost,cfg,autoReady){
   if(!NET.ok)return false;code=code.toUpperCase();
   if(NET.nr&&NET.code===code)return true;if(NET.nr)await NET.leave();
   let nr;try{nr=await NET.api.join('zk-'+code.toLowerCase())}catch(e){toast(t('noLiveT'));return false}
-  NET.nr=nr;NET.code=code;NET.isHost=!!asHost;NET.joinedAt=Date.now();NET.lobbyCfg=cfg||null;NET.lastGid=null;NET.game=null;NET.pending=null;
+  NET.nr=nr;NET.code=code;NET.isHost=!!asHost;NET.heard={};NET.joinedAt=Date.now();NET.lobbyCfg=cfg||null;NET.lastGid=null;NET.game=null;NET.pending=null;
   await nr.presence({...me0(),t:Date.now(),host:!!asHost,tv:!!(asHost&&cfg&&cfg.tv),rdy:!!(asHost||autoReady),lobby:asHost?cfg:null,game:null,acts:null,res:null,kick:null,qz:null,qa:null}).catch(()=>{});
   nr.onPeers(ch=>NET.onPeers(ch),()=>{});
   setTimeout(()=>{if(NET.nr!==nr)return;const all=NET.players(),h=all.find(x=>x.host),cap=(h&&h.lobby&&h.lobby.cap)||4,list=all.filter(x=>!(x.host&&x.tv));const i=list.findIndex(x=>x.pid===NET.pid);if(i>=cap){toast(t('roomFullT'));NET.leave();if(current==='lobby')go('home')}},2500);
@@ -2344,6 +2365,7 @@ NET.onPeers=function(ch){
   if(g)g.order.forEach(o=>{if(o.pid===NET.pid)return;if(list.some(x=>x.pid===o.pid))delete NET.gone[o.pid];else if(!NET.gone[o.pid])NET.gone[o.pid]=now});
   NET.pump();
   NET.pres={};list.forEach(x=>{NET.pres[x.pid]=x});
+  ch.peers.forEach(p=>{const x=P(p);if(x.pid&&p.seenAt)NET.heard[x.pid]=Math.max(NET.heard[x.pid]||0,p.seenAt)});
   if(NET.onTick)try{NET.onTick()}catch(e){console.error(e)}
   let host=list.find(x=>x.host);
   if(!host&&list.length&&list[0].pid===NET.pid&&now-NET.joinedAt>3000){NET.isHost=true;NET.set({host:true,rdy:true,lobby:NET.lobbyCfg||{game:'stones',diffIdx:1,opts:{}}});if(!(NET.lobbyCfg&&NET.lobbyCfg.tour))toast(t('nowHost'));host=null}
@@ -3741,9 +3763,14 @@ const rxMsTxt=v=>v>0?v+' '+t('ms'):v===-1?t('rx_early'):t('rx_miss');
 const BZD={st:null,run:0,skip:false};const BZL={my:null,subs:new Set()};
 const bzNotify=()=>BZL.subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
 const bzState=()=>{if(NET.isHost)return BZD.st;const h=NET.host();return h&&h.bz};
+/* say whose connection is weak, so nobody is blamed for being slow (every phone is heard from at least every 3 s) */
+function netWarn(g){const e=$('#netw');if(!e)return;const now=Date.now(),nr=NET.nr;let h='';
+  if(nr&&nr.silence&&nr.silence()>5000)h=t('net_me');
+  else{const w=g.order.filter(o=>o.pid!==NET.pid&&NET.pres&&NET.pres[o.pid]&&NET.heard[o.pid]&&now-NET.heard[o.pid]>7500);if(w.length)h=t('net_peer',w.map(o=>esc(o.nm)).join(L()?', ':'، '))}
+  setHTML(e,h);e.hidden=!h}
 function bzLive(g,title,onState){
   const id=M.id;BZL.my={gid:g.gid,a:{}};NET.set({ba:{gid:g.gid,a:{}}});
-  app.innerHTML=`<section class="game qz-live"><header class="gtop"><button class="icon-btn" id="gquit" aria-label="${t('quit')}">${ic('x')}</button><div class="gtitle">${title} <span class="small muted" id="qzn"></span></div><div class="gtimer tnum" id="qzme">0</div></header><div class="qzv" id="qzv"><p class="qz-wait">${t('qzReady')}</p></div></section>`;
+  app.innerHTML=`<section class="game qz-live"><header class="gtop"><button class="icon-btn" id="gquit" aria-label="${t('quit')}">${ic('x')}</button><div class="gtitle">${title} <span class="small muted" id="qzn"></span></div><div class="gtimer tnum" id="qzme">0</div></header><p class="netw" id="netw" aria-live="polite" hidden></p><div class="qzv" id="qzv"><p class="qz-wait">${t('qzReady')}</p></div></section>`;
   $('#gquit').onclick=async()=>{if(await confirmBox(t('quitQ'),t('quit'))){M.alive=false;if(NET.isHost)BZD.run++;NET.leave();go('home')}};
   let key='',lastLb=null,lost=0;
   const end=lb=>{if(!alive(id))return;lb=lb||lastLb||[];if(M.tvHost){tvFinal($('#qzv'),lb,tvWho(g));return}M.players.forEach(p=>{const r=lb.find(x=>x[0]===p.pid);p.score=r?r[1]:0;p.scoreText=r&&r[6]!=null?r[6]:p.score;p.rv=r&&r[5]!=null?r[5]:p.score});finish({order:M.players.map(p=>({p,val:p.rv,txt:String(p.scoreText)}))})};
@@ -3752,7 +3779,7 @@ function bzLive(g,title,onState){
     const onCh=()=>{if(!alive(id)){stop();done();return}const st=bzState();if(!st||st.gid!==g.gid)return;if(st.lb)lastLb=st.lb;
       const k=st.ph+':'+st.i;if(k===key)return;key=k;if(st.ph==='e'){stop();end(st.lb);done();return}onState(st,$('#qzv'))};
     BZL.subs.add(onCh);NET.onTick=onCh;
-    const wd=setInterval(()=>{if(!alive(id)){stop();done();return}if(NET.isHost)return;if(NET.host())lost=0;else if(!lost)lost=Date.now();else if(Date.now()-lost>15000){toast(t('qzHostLost'));stop();end(lastLb);done()}},1000);
+    const wd=setInterval(()=>{if(!alive(id)){stop();done();return}netWarn(g);if(NET.isHost)return;if(NET.host())lost=0;else if(!lost)lost=Date.now();else if(Date.now()-lost>15000){toast(t('qzHostLost'));stop();end(lastLb);done()}},1000);
     onCh()})}
 const bzSend=(g,i,v)=>{BZL.my.a[i]=v;NET.set({ba:{gid:g.gid,a:{...BZL.my.a}}});if(NET.isHost)bzNotify()};
 function bzHelpers(g,run){
@@ -5432,7 +5459,7 @@ function bgView(v,s,me,act,ui){ui={...(ui||{})};const V=BGV[s.g];if(BGU.k!==s.k|
   $$('.bg-board [data-sq],.bg-board [data-c],.bg-board [data-tk],.bg-board [data-pt]',root).forEach(e=>e.onclick=null);
   const vt=++BGU.vt,redraw=()=>{if(vt===BGU.vt)bgView(v,s,me,act,{...ui,anim:false,fresh:false})};
   V.draw($('.bg-board',root),$('.bg-ctl',root),s,me,myTurn?act:null,ui,redraw);
-  if(ui.fresh){if(myTurn)sfx('turn');else if(!s.over)sfx('tap')}}
+  if(ui.fresh&&!(s.g==='dama'&&s.last)){if(myTurn)sfx('turn');else if(!s.over)sfx('tap')}}
 
 /* ----- chess ----- */
 const CHG={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
@@ -5464,7 +5491,7 @@ function chDraw(box,ctl,s,me,act,ui,redraw){const flip=me===1&&!ui.local,p=chPos
 function drDraw(box,ctl,s,me,act,ui,redraw){const l=s.last;
   if(ui.anim&&l&&l.cv){const b0=s.b.slice();b0[l.p[l.p.length-1]]=0;b0[l.p[0]]=l.pv;l.c.forEach((q,k)=>b0[q]=l.cv[k]);
     const frames=l.p.map((sq,k)=>{const b=b0.slice();b[l.p[0]]=0;b[sq]=l.pv;l.c.slice(0,k).forEach(q=>b[q]=0);return{b,at:sq,gone:l.c.slice(0,k)}});
-    bgPlay(frames,(f,k)=>{drPaint(box,ctl,s,me,null,ui,redraw,f);if(k)sfx(f.gone.length>(frames[k-1].gone.length)?'good':'tap')},frames.map((_,k)=>k?340:260),()=>drPaint(box,ctl,s,me,act,ui,redraw,null));return}
+    bgPlay(frames,(f,k)=>{drPaint(box,ctl,s,me,null,ui,redraw,f);if(k){const cap=f.gone.length>frames[k-1].gone.length;sfx(s.v==='tr'?(cap?'woodcap':'wood'):cap?'good':'tap')}},frames.map((_,k)=>k?340:260),()=>drPaint(box,ctl,s,me,act,ui,redraw,null));return}
   drPaint(box,ctl,s,me,act,ui,redraw,null)}
 function drPaint(box,ctl,s,me,act,ui,redraw,fr){const flip=me===1&&!ui.local,ck=s.v==='ck',B=fr?fr.b:s.b;
   const legal=act?drMoves(s.b,s.turn,s.v):[],path=BGU.path,cand=legal.filter(m=>path.every((q,i)=>m.p[i]===q));
@@ -5479,10 +5506,12 @@ function drPaint(box,ctl,s,me,act,ui,redraw,fr){const flip=me===1&&!ui.local,ck=
   ctl.innerHTML=`<div class="dr-count"><span><i class="dr-p a mini"></i> ${cnt(0)}</span><span><i class="dr-p b mini"></i> ${cnt(1)}</span></div>`;
   if(!act)return;
   $$('[data-sq]',box).forEach(b=>b.onclick=()=>{const i=+b.dataset.sq;
-    if(!path.length){if(starts.includes(i)){BGU.path=[i];sfx('tick');redraw()}return}
+    if(!path.length){if(starts.includes(i)){BGU.path=[i];if(ck)sfx('tick');redraw()}
+      else if(!ck&&drOwn(s.b[i],s.turn)&&legal[0]&&legal[0].c.length)toast(t('dr_must',legal[0].c.length));   // nothing is marked, so say why this piece can't move
+      return}
     if(next.includes(i)){const np=path.concat(i),full=legal.find(m=>m.p.length===np.length&&m.p.every((q,k)=>q===np[k]));
-      if(full&&!legal.some(m=>m.p.length>np.length&&np.every((q,k)=>m.p[k]===q))){sfx('tap');act({p:np});return}BGU.path=np;sfx('tick');redraw();return}
-    if(path.length===1&&legal.some(m=>m.p[0]===i)&&i!==path[0]){BGU.path=[i];sfx('tick');redraw();return}
+      if(full&&!legal.some(m=>m.p.length>np.length&&np.every((q,k)=>m.p[k]===q))){if(ck)sfx('tap');act({p:np});return}BGU.path=np;sfx(ck?'tick':'wood');redraw();return}
+    if(path.length===1&&legal.some(m=>m.p[0]===i)&&i!==path[0]){BGU.path=[i];if(ck)sfx('tick');redraw();return}
     BGU.path=[];redraw()})}
 
 /* ----- connect four ----- */
@@ -5604,7 +5633,7 @@ function doDraw(box,ctl,s,me,act,ui,redraw){
 const BGV={
   chess:{draw:chDraw,col:(s,i)=>i?'#2B2F3A':'#F4EFE3',stat:(s,i)=>s.caps[i].split('').reduce((a,c)=>a+({p:1,n:3,b:3,r:5,q:9}[c.toLowerCase()]||0),0)||'',
     prompt:s=>s.check?t('ch_check'):t('ch_your'),drawTxt:s=>t('ch_draw_'+(s.why||'stale')),ev:(s,me)=>s.over&&s.why==='mate'?t('ch_mate'):s.check?`<b class="warn">${t('ch_checkShort')}</b>`:''},
-  dama:{draw:drDraw,col:(s,i)=>i?'#C8333A':'#F4EFE3',prompt:s=>{const m=drMoves(s.b,s.turn,s.v);return m.length&&m[0].c.length?t('dr_must',m[0].c.length):t('dr_your')}},
+  dama:{draw:drDraw,col:(s,i)=>i?'#15161A':'#FFFFFF',prompt:s=>{const m=drMoves(s.b,s.turn,s.v);return m.length&&m[0].c.length?t('dr_must',m[0].c.length):t('dr_your')}},
   checkers:{draw:drDraw,col:(s,i)=>i?'#C8333A':'#F4EFE3',prompt:s=>{const m=drMoves(s.b,s.turn,s.v);return m.length&&m[0].c.length?t('dr_mustAny'):t('dr_your')}},
   c4:{draw:c4Draw,col:(s,i)=>BGC4[i],prompt:()=>t('c4_your')},
   snakes:{draw:slDraw,col:(s,i)=>BGLU[i],stat:(s,i)=>s.pos[i]||'',prompt:()=>t('bg_rollQ'),
