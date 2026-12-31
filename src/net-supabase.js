@@ -23,6 +23,19 @@
       reconnectAfterMs: function (n) { return [300, 800, 1500, 3000][n - 1] || 5000; } }
   });
   window.ZK_SB = sb;   // shared with voice.js (voice chat signalling)
+  /* the move log of a live match (supabase/setup.sql: live_moves). Plain web requests, so it works even while the
+     realtime connection is down. Both calls answer with the moves from number n on. */
+  function rpc(fn, body, ms) {
+    var c = new AbortController(), tm = setTimeout(function () { c.abort(); }, ms || 3500);
+    return fetch(cfg.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST', signal: c.signal, cache: 'no-store',
+      headers: { apikey: cfg.supabaseKey, Authorization: 'Bearer ' + cfg.supabaseKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .finally(function () { clearTimeout(tm); });
+  }
+  window.ZK_LOG = {
+    get: function (gid, from) { return rpc('live_get', { p_gid: gid, p_from: from }); },
+    put: function (gid, n, m) { return rpc('live_put', { p_gid: gid, p_n: n, p_m: m }); }
+  };
   var tab = Math.random().toString(36).slice(2, 12);
   var ver = Date.now();
   var TRACK_GAP = 10500;         // ≥ 10.5 s between Presence updates → never more than 3 per 30 s

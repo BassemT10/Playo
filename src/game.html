@@ -2342,6 +2342,7 @@ NET.readyP=new Promise(res=>{
     r.presence(me0()).catch(()=>{});
     res(true)}).catch(()=>res(false));
   setTimeout(()=>res(NET.ok),11000)});
+const logProbe=()=>{if(!NET.logOk&&window.ZK_LOG)window.ZK_LOG.get('probe0',0).then(()=>{NET.logOk=true;if(NET.nr)NET.set({lv:1})}).catch(()=>{})};logProbe();
 const P=pr=>pr&&pr.presence||{};
 /* a player who re-opened the page can be listed twice for a while: use the copy heard from last, never the dead one */
 NET.players=()=>{const best={};NET.peers.forEach(p=>{const x=P(p),b=x.pid&&best[x.pid];if(x.pid&&(!b||(!b.isMe&&(p.isMe||(p.seenAt||0)>(b.seenAt||0)))))best[x.pid]=p});return Object.values(best).map(p=>P(p)).sort((a,b)=>(a.t||0)-(b.t||0)||String(a.pid).localeCompare(b.pid))};
@@ -2351,7 +2352,8 @@ NET.join=async function(code,asHost,cfg,autoReady){
   if(NET.nr&&NET.code===code)return true;if(NET.nr)await NET.leave();
   let nr;try{nr=await NET.api.join('zk-'+code.toLowerCase())}catch(e){toast(t('noLiveT'));return false}
   NET.nr=nr;NET.code=code;NET.isHost=!!asHost;NET.heard={};NET.joinedAt=Date.now();NET.lobbyCfg=cfg||null;NET.lastGid=null;NET.game=null;NET.pending=null;
-  await nr.presence({...me0(),t:Date.now(),host:!!asHost,tv:!!(asHost&&cfg&&cfg.tv),rdy:!!(asHost||autoReady),lobby:asHost?cfg:null,game:null,acts:null,res:null,kick:null,qz:null,qa:null}).catch(()=>{});
+  logProbe();
+  await nr.presence({...me0(),lv:NET.logOk?1:null,t:Date.now(),host:!!asHost,tv:!!(asHost&&cfg&&cfg.tv),rdy:!!(asHost||autoReady),lobby:asHost?cfg:null,game:null,acts:null,res:null,kick:null,qz:null,qa:null}).catch(()=>{});
   nr.onPeers(ch=>NET.onPeers(ch),()=>{});
   setTimeout(()=>{if(NET.nr!==nr)return;const all=NET.players(),h=all.find(x=>x.host),cap=(h&&h.lobby&&h.lobby.cap)||4,list=all.filter(x=>!(x.host&&x.tv));const i=list.findIndex(x=>x.pid===NET.pid);if(i>=cap){toast(t('roomFullT'));NET.leave();if(current==='lobby')go('home')}},2500);
   return true};
@@ -2388,6 +2390,8 @@ NET.hostStart=function(cfg){
   const extra=cfg.opts&&cfg.opts.extraTurn!=null?cfg.opts.extraTurn:settings.extraTurn;
   const ho=hostOpts(cfg,extra);if(Array.isArray(ho.qids)&&!ho.qids.length&&!(ho.uqs&&ho.uqs.length))return;   // this section has run out (toast already shown)
   const g={gid:Date.now().toString(36)+Math.floor(Math.random()*1e4),seed:Math.floor(Math.random()*2**31),cfg:{game:cfg.game,diffIdx:cfg.diffIdx,opts:{...ho,tv}},order,tour:cfg.tour||null};
+  /* 400 runs on the server's move log when every phone in the room can use it (older app versions cannot) */
+  if(cfg.game==='c400'&&!tv&&NET.logOk&&order.every(o=>o.pid===NET.pid||(NET.players().find(x=>x.pid===o.pid)||{}).lv))g.log=1;
   NET.lastGid=g.gid;NET.set({game:g,lobby:{...cfg,cap,tv}});
   if(tv&&g.cfg.game==='quiz'){NET.game=g;NET.cache={};NET.used={};NET.res={};NET.gone={};NET.pending=null;go('tv',{g})}else NET.startLocal(g)};
 NET.startLocal=function(g){
@@ -3760,16 +3764,16 @@ const rxPts=ms=>ms>0?Math.max(1,Math.round((900-Math.min(ms,880))/9)):0;
 const rxMsTxt=v=>v>0?v+' '+t('ms'):v===-1?t('rx_early'):t('rx_miss');
 
 /* ----- shared live-room plumbing for the speed games (host state "bz", players "ba") ----- */
-const BZD={st:null,run:0,skip:false};const BZL={my:null,subs:new Set()};
+const BZD={st:null,run:0,skip:false};const BZL={my:null,loc:null,subs:new Set()};
 const bzNotify=()=>BZL.subs.forEach(f=>{try{f()}catch(e){console.error(e)}});
-const bzState=()=>{if(NET.isHost)return BZD.st;const h=NET.host();return h&&h.bz};
+const bzState=()=>{if(BZL.loc)return BZL.loc;if(NET.isHost)return BZD.st;const h=NET.host();return h&&h.bz};
 /* say whose connection is weak, so nobody is blamed for being slow (every phone is heard from at least every 3 s) */
 function netWarn(g){const e=$('#netw');if(!e)return;const now=Date.now(),nr=NET.nr;let h='';
   if(nr&&nr.silence&&nr.silence()>5000)h=t('net_me');
   else{const w=g.order.filter(o=>o.pid!==NET.pid&&NET.pres&&NET.pres[o.pid]&&NET.heard[o.pid]&&now-NET.heard[o.pid]>7500);if(w.length)h=t('net_peer',w.map(o=>esc(o.nm)).join(L()?', ':'، '))}
   setHTML(e,h);e.hidden=!h}
 function bzLive(g,title,onState){
-  const id=M.id;BZL.my={gid:g.gid,a:{}};NET.set({ba:{gid:g.gid,a:{}}});
+  const id=M.id;BZL.my={gid:g.gid,a:{}};if(BZL.loc&&BZL.loc.gid!==g.gid)BZL.loc=null;NET.set({ba:{gid:g.gid,a:{}}});
   app.innerHTML=`<section class="game qz-live"><header class="gtop"><button class="icon-btn" id="gquit" aria-label="${t('quit')}">${ic('x')}</button><div class="gtitle">${title} <span class="small muted" id="qzn"></span></div><div class="gtimer tnum" id="qzme">0</div></header><p class="netw" id="netw" aria-live="polite" hidden></p><div class="qzv" id="qzv"><p class="qz-wait">${t('qzReady')}</p></div></section>`;
   $('#gquit').onclick=async()=>{if(await confirmBox(t('quitQ'),t('quit'))){M.alive=false;if(NET.isHost)BZD.run++;NET.leave();go('home')}};
   let key='',lastLb=null,lost=0;
@@ -3779,7 +3783,7 @@ function bzLive(g,title,onState){
     const onCh=()=>{if(!alive(id)){stop();done();return}const st=bzState();if(!st||st.gid!==g.gid)return;if(st.lb)lastLb=st.lb;
       const k=st.ph+':'+st.i;if(k===key)return;key=k;if(st.ph==='e'){stop();end(st.lb);done();return}onState(st,$('#qzv'))};
     BZL.subs.add(onCh);NET.onTick=onCh;
-    const wd=setInterval(()=>{if(!alive(id)){stop();done();return}netWarn(g);if(NET.isHost)return;if(NET.host())lost=0;else if(!lost)lost=Date.now();else if(Date.now()-lost>15000){toast(t('qzHostLost'));stop();end(lastLb);done()}},1000);
+    const wd=setInterval(()=>{if(!alive(id)){stop();done();return}netWarn(g);if(NET.isHost||g.log)return;if(NET.host())lost=0;else if(!lost)lost=Date.now();else if(Date.now()-lost>15000){toast(t('qzHostLost'));stop();end(lastLb);done()}},1000);
     onCh()})}
 const bzSend=(g,i,v)=>{BZL.my.a[i]=v;NET.set({ba:{gid:g.gid,a:{...BZL.my.a}}});if(NET.isHost)bzNotify()};
 function bzHelpers(g,run){
@@ -4796,6 +4800,8 @@ function f4Seats(g){const o=g.cfg.opts||{},hum=g.order.slice(0,4),seats=[null,nu
   const order=rest.length===2&&free.length===4&&o.f4t!=='vs'?[0,2]:free;     // two friends play together unless they chose to face each other
   rest.forEach((h,k)=>{if(order[k]!=null)put(h,order[k])});
   let n=0;return seats.map(x=>x||{nm:t('f4_cpu',++n),av:['🤖','🦾','👾'][n-1],bot:true})}
+const f4Lb=(g,s)=>g.order.map(x=>{const i=s.seats.findIndex(z=>z.pid===x.pid);if(i<0)return[x.pid,0,0,0,0,-1e4,'–'];
+    return[x.pid,s.sc[i],0,0,0,(i%2===s.win?1000:0)+s.sc[i],(i%2===s.win?'🏆 ':'')+s.sc[i]]}).sort((a,b)=>b[5]-a[5]);
 async function f4Direct(g){
   const run=++BZD.run,{live,pub,here}=bzHelpers(g,run),d=GAME('c400').diffs[g.cfg.diffIdx],R=mulberry(g.seed);
   const s=f4New(d.target,Math.floor(R()*4));s.seats=f4Seats(g);
@@ -4807,13 +4813,59 @@ async function f4Direct(g){
       let m=null;await until(()=>{if(!live())return true;m=mvOf(pid);return !!m||!here(pid)},F4.TURN*1000);return m},
     wait:x=>x==='sum'?until(()=>!live()||s.seats.every(z=>!z.pid||!here(z.pid)||nextOf(z.pid)),s.win>=0?3000:F4.SUM*2):sleep(x)});
   if(!live())return;
-  pub({ph:'e',i:s.k+1,s,lb:g.order.map(x=>{const i=s.seats.findIndex(z=>z.pid===x.pid);if(i<0)return[x.pid,0,0,0,0,-1e4,'–'];
-    return[x.pid,s.sc[i],0,0,0,(i%2===s.win?1000:0)+s.sc[i],(i%2===s.win?'🏆 ':'')+s.sc[i]]}).sort((a,b)=>b[5]-a[5])})}
+  pub({ph:'e',i:s.k+1,s,lb:f4Lb(g,s)})}
+/* ----- live 400 on the server's move log -----
+   No phone runs the table. The deal comes from the match seed and every move is stored on the server as number 0, 1, 2…
+   (the first one stored under a number is the one that counts), so each phone plays the same list forward by itself and
+   all of them always agree. A move travels two ways at once: a direct web request, and the room's realtime channel, where
+   any other phone also stores it. A phone that slept or lost its connection reads the list and catches up in one step.
+   Computer seats, and players who left or ran out of time, are played by the first phone that is awake; the next one
+   takes over if that phone goes quiet. */
+const F4L={POLL:1300,BOT:500,TRICK:1100,BACKUP:2200,AWAY:10000};
+async function f4LogRun(g){
+  const run=++BZD.run,{live}=bzHelpers(g,run),LOG=window.ZK_LOG,d=GAME('c400').diffs[g.cfg.diffIdx],R=mulberry(g.seed);
+  const s=f4New(d.target,Math.floor(R()*4));s.seats=f4Seats(g);
+  const log=[];let n=0,asked=0,polling=false,gone={};
+  const L4={mine:null,nx:-1};BZL.log=L4;BZL.loc=null;
+  const have=()=>log.length;                                  // moves known so far, without gaps
+  const take=rows=>{if(Array.isArray(rows))rows.forEach(x=>{if(x&&x.n===log.length&&x.m)log.push(x.m)})};
+  const tell=()=>{const a=Math.max(0,have()-6);NET.set({lg:{gid:g.gid,a,l:log.slice(a)}})};
+  const putting={};
+  const put=(i,m)=>{if(putting[i]||have()>i)return;putting[i]=1;
+    LOG.put(g.gid,i,m).then(rows=>{const b=have();take(rows);if(have()>b)tell()}).catch(()=>{}).finally(()=>{setTimeout(()=>{delete putting[i]},have()>i?0:250)})};
+  const poll=()=>{if(polling||Date.now()-asked<F4L.POLL)return;polling=true;asked=Date.now();LOG.get(g.gid,have()).then(take).catch(()=>{}).finally(()=>{polling=false})};
+  /* what the other phones pass on over the room */
+  const listen=()=>{Object.values(NET.pres||{}).forEach(x=>{const l=x.lg;if(x.pid!==NET.pid&&l&&l.gid===g.gid&&Array.isArray(l.l))take(l.l.map((m,j)=>({n:l.a+j,m})))})};
+  const heard=pid=>pid===NET.pid||(!!(NET.pres||{})[pid]&&Date.now()-(NET.heard[pid]||0)<7500);
+  const rank=()=>Math.max(0,s.seats.filter(z=>z.pid&&heard(z.pid)).findIndex(z=>z.pid===NET.pid));
+  const away=pid=>{if(pid===NET.pid||(NET.pres||{})[pid]){delete gone[pid];return false}if(!gone[pid])gone[pid]=Date.now();return Date.now()-gone[pid]>F4L.AWAY};
+  const auto=seat=>s.ph==='bid'?{t:'bid',n:f4BotBid(s,seat)}:{t:'play',c:f4BotPlay(s,seat)};
+  const show=()=>{if(!live()||have()>n+1)return;BZL.loc={gid:g.gid,ph:'p',i:s.k,s};bzNotify()};   // far behind: skip to the present
+  const pause=ms=>until(()=>!live()||have()>n+1,ms);
+  const ask=async seat=>{const pid=s.seats[seat].pid,t0=Date.now();let bot=null;
+    for(;;){
+      await until(()=>{if(!live())return true;listen();if(have()>n)return true;
+        const el=Date.now()-t0,k=s.k;
+        if(pid===NET.pid&&L4.mine&&L4.mine.k===k)put(n,L4.mine.m);
+        else{const a=pid&&pid!==NET.pid?((NET.pres||{})[pid]||{}).ba:null;
+          if(a&&a.gid===g.gid&&a.mv&&a.mv.k===k)put(n,a.mv.m);      // their move reached me over the room: store it for them too
+          else if(el>(!pid?F4L.BOT:away(pid)?0:F4.TURN*1000)+rank()*F4L.BACKUP){if(!bot)bot=auto(seat);put(n,bot)}}
+        poll();return false},36e5);
+      if(!live())return null;
+      const m=log[n++],c=f4Clone(s);if(f4Apply(c,seat,m))return m}};   // an impossible move is skipped the same way on every phone
+  await sleep(1000);
+  const nextOf=pid=>pid===NET.pid?L4.nx===s.k:(((NET.pres||{})[pid]||{}).ba||{}).nx===s.k;
+  await f4Run({s,R,ok:live,show,ask,
+    wait:x=>x==='sum'?until(()=>{if(!live())return true;listen();poll();return have()>n||s.seats.every(z=>!z.pid||away(z.pid)||nextOf(z.pid))},s.win>=0?3000:F4.SUM*2):pause(x===F4.TRICK?F4L.TRICK:x)});
+  if(!live())return;
+  BZL.loc={gid:g.gid,ph:'e',i:s.k+1,s,lb:f4Lb(g,s)};bzNotify()}
 async function gC400Live(){
   const g=NET.game;F4V.k=-1;F4V.sent=-1;
-  if(NET.isHost)setTimeout(()=>f4Direct(g),0);
+  if(g.log)setTimeout(()=>f4LogRun(g),0);
+  else if(NET.isHost)setTimeout(()=>f4Direct(g),0);
   return bzLive(g,t('g_c400'),(st,v)=>{const s=st.s,me=s.seats.findIndex(x=>x.pid===NET.pid),sc=$('#qzme');if(sc&&me>=0)sc.textContent=s.sc[me];
     f4View(v,s,me,m=>{if((bzState()||{}).i!==st.i)return;
+      if(g.log&&BZL.log){if(m.t==='next')BZL.log.nx=s.k;else BZL.log.mine={k:s.k,m}}
       if(m.t==='next'){BZL.my.nx=s.k;NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv,nx:s.k}});if(NET.isHost)bzNotify();const b=$('[data-f4="next"]',v);if(b){b.disabled=true;b.textContent=t('f4_waitOthers')}return}
       BZL.my.mv={k:s.k,m};NET.set({ba:{gid:g.gid,a:{},mv:BZL.my.mv,nx:BZL.my.nx}});if(NET.isHost)bzNotify()})})}
 

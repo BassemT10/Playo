@@ -785,3 +785,27 @@ create or replace function public.my_scores() returns jsonb language sql stable 
 $$;
 grant execute on function public.score_bonus(), public.score_add(text, text, boolean, int, numeric, numeric), public.lb(text, text, text, int), public.my_scores() to authenticated;
 revoke execute on function public.score_base(text) from anon;
+
+-- ===== live move log: every move of a live card game is stored here, first one in wins, so a match never
+-- depends on one player's phone. Only reachable through the two functions; old matches are cleaned up. =====
+create table if not exists public.live_moves (
+  gid text not null, n int not null, m jsonb not null, at timestamptz not null default now(), primary key (gid, n));
+create index if not exists live_moves_at on public.live_moves (at);
+alter table public.live_moves enable row level security;
+revoke all on public.live_moves from anon, authenticated;
+create or replace function public.live_get(p_gid text, p_from int default 0) returns table(n int, m jsonb)
+language sql stable security definer set search_path = public as $$
+  select l.n, l.m from public.live_moves l where l.gid = p_gid and l.n >= p_from order by l.n limit 400 $$;
+create or replace function public.live_put(p_gid text, p_n int, p_m jsonb) returns table(n int, m jsonb)
+language plpgsql volatile security definer set search_path = public as $$
+#variable_conflict use_column
+begin
+  if p_gid is null or p_gid !~ '^[a-z0-9]{6,24}$' or p_n is null or p_n < 0 or p_n > 3000
+     or p_m is null or jsonb_typeof(p_m) <> 'object' or length(p_m::text) > 200 then raise exception 'bad move'; end if;
+  if p_n = 0 then delete from public.live_moves l where l.at < now() - interval '12 hours'; end if;
+  if p_n = 0 or exists (select 1 from public.live_moves l where l.gid = p_gid and l.n = p_n - 1) then
+    insert into public.live_moves (gid, n, m) values (p_gid, p_n, p_m) on conflict do nothing; end if;
+  return query select l.n, l.m from public.live_moves l where l.gid = p_gid and l.n >= p_n order by l.n limit 400;
+end $$;
+revoke all on function public.live_get(text, int), public.live_put(text, int, jsonb) from public;
+grant execute on function public.live_get(text, int), public.live_put(text, int, jsonb) to anon, authenticated;
